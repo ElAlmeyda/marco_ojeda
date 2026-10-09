@@ -1,95 +1,206 @@
+// ════════════════════════════════════════════════════════
+// ACCOUNT — mismo lenguaje (oro sobre oscuro), filas en tarjeta
+// ════════════════════════════════════════════════════════
+
+:host {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+button { font-family: inherit; }
+
 // ── Toolbar ───────────────────────────────────────────────
 .main-toolbar {
-  background: var(--ion-card-background);
-  --border-width: 0;
+  --background: var(--ion-background-color);
+  --border-color: transparent;
   padding-top: var(--ion-safe-area-top);
-  padding-inline: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  padding-inline: 10px;
 }
 
 .back-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  background: transparent;
+  border: none;
   color: #C9A86A;
-  font-size: 20px;
-  transition: background 0.2s;
+  font-size: 22px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 
-  &:hover { background: rgba(201, 168, 106, 0.1); }
+  &:active { opacity: 0.6; }
 }
 
 .toolbar-title {
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #C9A86A;
+  color: var(--ion-text-color);
+  letter-spacing: 0.01em;
 }
 
-// ── Content ───────────────────────────────────────────────
-.account-content {
-  --background: var(--ion-card-background);
-}
-
+// ── Contenedor ────────────────────────────────────────────
 .account-wrapper {
-  padding: 28px 20px 48px;
-  max-width: 480px;
+  padding: 8px 16px calc(var(--ion-safe-area-bottom, 0px) + 32px);
+  max-width: 520px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
-// ── Sección principal ─────────────────────────────────────
-.account-section {
-  background: var(--ion-card-background);
-  border-radius: 14px;
-  border: 1px solid #2E2E2E;
-  overflow: hidden;
+.account-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .section-label { margin: 0; } // el h2 trae margen por defecto
 }
 
-.section-block {
-  padding: 18px 18px 14px;
-  border-bottom: 1px solid #2E2E2E;
+// ── Icono en recuadro (comparte estilo con ajustes) ───────
+.icon-tile {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: rgba(201, 168, 106, 0.1);
+  border: 1px solid rgba(201, 168, 106, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon { font-size: 16px; color: #C9A86A; }
 }
 
-.section-label {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #C9A86A;
-  margin-bottom: 10px;
-}
-
+// ── Correo ────────────────────────────────────────────────
 .email-display {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   background: var(--ion-card-background);
-  border: 1px solid #2E2E2E;
-  border-radius: 10px;
-  padding: 11px 14px;
-}
-
-.email-icon {
-  font-size: 16px;
-  color: #808080;
-  flex-shrink: 0;
+  border: 1px solid var(--ion-border-color);
+  border-radius: 14px;
+  padding: 14px 16px;
 }
 
 .email-text {
   font-size: 0.9rem;
+  font-weight: 600;
   color: var(--ion-text-color);
-  word-break: break-all;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+// ── Filas de acción en tarjeta ────────────────────────────
+.actions-card {
+  background: var(--ion-card-background);
+  border: 1px solid var(--ion-border-color);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.account-row {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ion-text-color);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease;
+
+  &:active { background: rgba(255, 255, 255, 0.04); }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: -2px;
+  }
+}
+
+.row-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.row-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.row-chevron {
+  font-size: 15px;
+  color: #5A5A5A;
+  flex-shrink: 0;
+}
+
+.actions-card .row-divider { margin: 0 16px; }
+
+// ── Cerrar sesión ─────────────────────────────────────────
+.session-block { padding: 0; }
+
+.logout-btn {
+  --background: transparent;
+  --color: var(--ion-text-color);
+  --border-color: var(--ion-border-color);
+  --border-width: 1.5px;
+  --border-style: solid;
+  --border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  height: 48px;
+  margin: 0;
+}
+
+// ── Zona peligrosa ────────────────────────────────────────
+.danger-block {
+  background: rgba(177, 74, 68, 0.06);
+  border: 1px solid rgba(177, 74, 68, 0.25);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+.danger-label {
+  margin: 0;
+  color: #C4605A; // más claro que #B14A44 para contraste sobre fondo oscuro
+}
+
+.danger-row {
+  min-height: 52px;
+  box-sizing: border-box;
+  color: #D0706A;
+  transition: background 0.15s ease;
+
+  &:active { background: rgba(177, 74, 68, 0.1); }
+
+  &:focus-visible {
+    outline: 2px solid #B14A44;
+    outline-offset: -2px;
+  }
+}
+
+// ── Verificación ──────────────────────────────────────────
+.verification-card {
+  animation: card-in 260ms ease-out both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+// ── Movimiento reducido ───────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .verification-card { animation: none; }
+}

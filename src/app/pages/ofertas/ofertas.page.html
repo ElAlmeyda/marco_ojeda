@@ -1,9 +1,10 @@
 <ion-header [translucent]="true">
   <ion-toolbar class="main-toolbar">
-    <button class="close-btn" slot="start" [routerLink]="['/tabs/folder', usuario.uid]">
-      <ion-icon name="close-outline"></ion-icon>
+    <button type="button" class="close-btn" slot="start" aria-label="Close"
+      [routerLink]="['/tabs/folder', usuario.uid]">
+      <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
     </button>
-    <span class="toolbar-title">Ofertas</span>
+    <h1 class="toolbar-title">{{ 'OFFERS.TITLE' | translate }}</h1>
   </ion-toolbar>
 </ion-header>
 
@@ -13,31 +14,31 @@
     <!-- Empty state -->
     <div class="empty-state" *ngIf="!ofertas || ofertas.length === 0">
       <div class="empty-icon-wrap">
-        <ion-icon name="pricetag-outline"></ion-icon>
+        <ion-icon name="pricetag-outline" aria-hidden="true"></ion-icon>
       </div>
-      <p class="empty-text">No hay ofertas disponibles</p>
+      <p class="empty-text">{{ 'OFFERS.NO_OFFERS' | translate }}</p>
     </div>
 
     <!-- Grid -->
     <div class="offers-grid" *ngIf="ofertas && ofertas.length > 0">
-      <div class="offer-card" *ngFor="let oferta of ofertas"
+      <a class="offer-card" *ngFor="let oferta of ofertas"
         [routerLink]="['/tatuador', oferta.uidTatuador]">
 
         <div class="offer-img-wrap">
-          <ion-img [src]="oferta.imagenUrl" class="offer-img"></ion-img>
+          <ion-img [src]="oferta.imagenUrl" [alt]="oferta.titulo" class="offer-img"></ion-img>
           <div class="offer-img-overlay"></div>
           <div class="offer-badge">
-            <ion-icon name="pricetag-outline"></ion-icon>
-            Oferta
+            <ion-icon name="pricetag-outline" aria-hidden="true"></ion-icon>
+            {{ 'OFFERS.BADGE' | translate }}
           </div>
         </div>
 
         <div class="offer-body">
-          <h3 class="offer-title">{{ oferta.titulo }}</h3>
+          <h2 class="offer-title">{{ oferta.titulo }}</h2>
           <p class="offer-desc">{{ oferta.descripcion }}</p>
         </div>
 
-      </div>
+      </a>
     </div>
 
   </div>

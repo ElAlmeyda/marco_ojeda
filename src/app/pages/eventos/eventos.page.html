@@ -1,13 +1,13 @@
 <ion-header [translucent]="true">
   <ion-toolbar class="main-toolbar">
-    <button class="back-btn" slot="start"
+    <button type="button" class="back-btn" slot="start" aria-label="Back"
       (click)="tatuadorSeleccionado ? volverEvento() : volver()">
-      <ion-icon name="chevron-back-outline"></ion-icon>
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
     </button>
-    <span class="toolbar-title">
+    <h1 class="toolbar-title">
       <ng-container *ngIf="!eventoSeleccionado">{{ 'EVENTS.TITLE' | translate }}</ng-container>
       <ng-container *ngIf="eventoSeleccionado">{{ eventoSeleccionado.nombre }}</ng-container>
-    </span>
+    </h1>
   </ion-toolbar>
 </ion-header>
 
@@ -17,18 +17,20 @@
 
     <div *ngIf="evento.length === 0" class="empty-state">
       <div class="empty-icon-wrap">
-        <ion-icon name="calendar-outline"></ion-icon>
+        <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
       </div>
       <p class="empty-text">{{ 'EVENTS.NO_EVENTS' | translate }}</p>
     </div>
 
     <div class="grid-2col" *ngIf="evento.length > 0">
-      <div class="event-card" *ngFor="let tipo of evento" (click)="seleccionarEvento(tipo)">
-        <div class="card-img-wrap">
-          <img [src]="tipo.avatar?.[0] || 'assets/icon/sin_avatar.png'" class="card-img" />
-          <div class="card-img-overlay"></div>
-        </div>
-      </div>
+      <button type="button" class="event-card" *ngFor="let tipo of evento" (click)="seleccionarEvento(tipo)">
+        <span class="card-img-wrap">
+          <img [src]="tipo.avatar?.[0] || 'assets/icon/sin_avatar.png'" [alt]="tipo.nombre" class="card-img" loading="lazy" />
+          <span class="card-img-overlay"></span>
+          <!-- El nombre del evento ahora se ve también en la lista -->
+          <span class="artist-name-tag">{{ tipo.nombre }}</span>
+        </span>
+      </button>
     </div>
 
   </div>
@@ -41,12 +43,12 @@
     <!-- Info del evento -->
     <div class="event-info-card">
       <p class="event-desc">{{ eventoSeleccionado.descripcion }}</p>
-      <div class="event-meta-row" (click)="abrirMaps(eventoSeleccionado.ubicacion)">
-        <ion-icon name="location-outline" class="meta-icon"></ion-icon>
+      <button type="button" class="event-meta-row meta-link" (click)="abrirMaps(eventoSeleccionado.ubicacion)">
+        <ion-icon name="location-outline" class="meta-icon" aria-hidden="true"></ion-icon>
         <span class="meta-text location-link">{{ eventoSeleccionado.ubicacion }}</span>
-      </div>
+      </button>
       <div class="event-meta-row">
-        <ion-icon name="calendar-outline" class="meta-icon"></ion-icon>
+        <ion-icon name="calendar-outline" class="meta-icon" aria-hidden="true"></ion-icon>
         <span class="meta-text">{{ eventoSeleccionado.fecha }}</span>
       </div>
     </div>
@@ -54,19 +56,19 @@
     <!-- Artistas -->
     <div *ngIf="tatuadoresDelEvento.length === 0" class="empty-state">
       <div class="empty-icon-wrap">
-        <ion-icon name="people-outline"></ion-icon>
+        <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
       </div>
       <p class="empty-text">{{ 'EVENTS.NO_ARTISTS' | translate }}</p>
     </div>
 
     <div class="grid-2col" *ngIf="tatuadoresDelEvento.length > 0">
-      <div class="event-card artist-card" *ngFor="let tipo of tatuadoresDelEvento" (click)="seleccionarTatuador(tipo)">
-        <div class="card-img-wrap">
-          <img [src]="tipo.avatar || 'assets/icon/sin_avatar.png'" class="card-img" />
-          <div class="card-img-overlay"></div>
-          <span class="artist-name-tag" >{{ tipo.nombreTienda }}</span>
-        </div>
-      </div>
+      <button type="button" class="event-card artist-card" *ngFor="let tipo of tatuadoresDelEvento" (click)="seleccionarTatuador(tipo)">
+        <span class="card-img-wrap">
+          <img [src]="tipo.avatar || 'assets/icon/sin_avatar.png'" alt="" class="card-img" loading="lazy" />
+          <span class="card-img-overlay"></span>
+          <span class="artist-name-tag">{{ tipo.nombreTienda }}</span>
+        </span>
+      </button>
     </div>
 
   </div>
@@ -78,33 +80,37 @@
 
     <!-- Header artista -->
     <div class="artist-header">
-      <h2 class="artist-shop-name" (click)="irAlTatuador(tatuadorSeleccionado)">{{ tatuadorSeleccionado.nombreTienda }}</h2>
+      <h2 class="artist-shop-name">
+        <button type="button" class="artist-shop-link" (click)="irAlTatuador(tatuadorSeleccionado)">
+          {{ tatuadorSeleccionado.nombreTienda }}
+        </button>
+      </h2>
 
       <!-- Redes sociales -->
       <div class="social-row">
-        <button class="social-btn" *ngIf="tatuadorSeleccionado.instagram"
+        <button type="button" class="social-btn" *ngIf="tatuadorSeleccionado.instagram" aria-label="Instagram"
           (click)="abrirRedSocial('instagram', tatuadorSeleccionado.instagram)">
-          <ion-icon name="logo-instagram"></ion-icon>
+          <ion-icon name="logo-instagram" aria-hidden="true"></ion-icon>
         </button>
-        <button class="social-btn" *ngIf="tatuadorSeleccionado.facebook"
+        <button type="button" class="social-btn" *ngIf="tatuadorSeleccionado.facebook" aria-label="Facebook"
           (click)="abrirRedSocial('facebook', tatuadorSeleccionado.facebook)">
-          <ion-icon name="logo-facebook"></ion-icon>
+          <ion-icon name="logo-facebook" aria-hidden="true"></ion-icon>
         </button>
-        <button class="social-btn whatsapp-btn" *ngIf="tatuadorSeleccionado.telefono"
+        <button type="button" class="social-btn whatsapp-btn" *ngIf="tatuadorSeleccionado.telefono" aria-label="WhatsApp"
           (click)="abrirWhatsapp(tatuadorSeleccionado.telefono)">
-          <ion-icon name="logo-whatsapp"></ion-icon>
+          <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
         </button>
-        <button class="social-btn" *ngIf="tatuadorSeleccionado.tiktok"
+        <button type="button" class="social-btn" *ngIf="tatuadorSeleccionado.tiktok" aria-label="TikTok"
           (click)="abrirRedSocial('tiktok', tatuadorSeleccionado.tiktok)">
-          <ion-icon name="logo-tiktok"></ion-icon>
+          <ion-icon name="logo-tiktok" aria-hidden="true"></ion-icon>
         </button>
-        <button class="social-btn" *ngIf="tatuadorSeleccionado.twitter"
+        <button type="button" class="social-btn" *ngIf="tatuadorSeleccionado.twitter" aria-label="Twitter"
           (click)="abrirRedSocial('twitter', tatuadorSeleccionado.twitter)">
-          <ion-icon name="logo-twitter"></ion-icon>
+          <ion-icon name="logo-twitter" aria-hidden="true"></ion-icon>
         </button>
-        <button class="social-btn" *ngIf="tatuadorSeleccionado.web"
+        <button type="button" class="social-btn" *ngIf="tatuadorSeleccionado.web" aria-label="Web"
           (click)="abrirSitioWeb(tatuadorSeleccionado.web)">
-          <ion-icon name="globe-outline"></ion-icon>
+          <ion-icon name="globe-outline" aria-hidden="true"></ion-icon>
         </button>
       </div>
     </div>
@@ -121,27 +127,33 @@
         <div class="field-group">
           <ion-item fill="outline" class="form-item">
             <ion-label position="floating">{{ 'APPOINTMENT.USER_NAME' | translate }}</ion-label>
-            <ion-input [(ngModel)]="usuario.nombre" [ngModelOptions]="{standalone: true}"></ion-input>
+            <ion-input type="text" autocomplete="name" enterkeyhint="next"
+              [(ngModel)]="usuario.nombre" [ngModelOptions]="{standalone: true}"></ion-input>
           </ion-item>
 
           <ion-item fill="outline" class="form-item">
             <ion-label position="floating">{{ 'APPOINTMENT.USER_PHONE' | translate }}</ion-label>
-            <ion-input [(ngModel)]="usuario.movil" [ngModelOptions]="{standalone: true}"></ion-input>
+            <ion-input type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"
+              [(ngModel)]="usuario.movil" [ngModelOptions]="{standalone: true}"></ion-input>
           </ion-item>
 
           <ion-item fill="outline" class="form-item">
             <ion-label position="floating">{{ 'APPOINTMENT.USER_EMAIL' | translate }}</ion-label>
-            <ion-input [(ngModel)]="usuario.correo" [ngModelOptions]="{standalone: true}"></ion-input>
+            <ion-input type="email" inputmode="email" autocomplete="email" enterkeyhint="next"
+              [(ngModel)]="usuario.correo" [ngModelOptions]="{standalone: true}"></ion-input>
           </ion-item>
 
           <ion-item fill="outline" class="form-item">
-            <ion-select label="{{ 'APPOINTMENT.STYLE' | translate }}" [(ngModel)]="estilo" [ngModelOptions]="{standalone: true}" interface="action-sheet" interfaceOptions="{ cssClass: 'custom-action-sheet' }">
-              <ion-select-option *ngFor="let estilos of tatuadorSeleccionado.estilos">{{ estilos }}</ion-select-option>
+            <!-- [interfaceOptions] va con corchetes; sin ellos Ionic recibe un texto y se ignora -->
+            <ion-select label="{{ 'APPOINTMENT.STYLE' | translate }}" [(ngModel)]="estilo" [ngModelOptions]="{standalone: true}"
+              interface="action-sheet" [interfaceOptions]="{ cssClass: 'custom-action-sheet' }">
+              <ion-select-option *ngFor="let e of tatuadorSeleccionado.estilos" [value]="e">{{ e }}</ion-select-option>
             </ion-select>
           </ion-item>
 
           <ion-item fill="outline" class="form-item">
-            <ion-select label="{{ 'APPOINTMENT.BODY_ZONE' | translate }}" [(ngModel)]="zona" [ngModelOptions]="{standalone: true}" interface="action-sheet" interfaceOptions="{ cssClass: 'custom-action-sheet' }">
+            <ion-select label="{{ 'APPOINTMENT.BODY_ZONE' | translate }}" [(ngModel)]="zona" [ngModelOptions]="{standalone: true}"
+              interface="action-sheet" [interfaceOptions]="{ cssClass: 'custom-action-sheet' }">
               <ion-select-option value="Brazo">{{ 'APPOINTMENT.ZONE_ARM' | translate }}</ion-select-option>
               <ion-select-option value="Pierna">{{ 'APPOINTMENT.ZONE_LEG' | translate }}</ion-select-option>
               <ion-select-option value="Espalda">{{ 'APPOINTMENT.ZONE_BACK' | translate }}</ion-select-option>
@@ -153,21 +165,24 @@
 
           <ion-item fill="outline" class="form-item">
             <ion-label position="floating">{{ 'APPOINTMENT.ADD_COMMENTS' | translate }}</ion-label>
-            <ion-textarea autoGrow="true" [(ngModel)]="mensaje" name="comentarios" [ngModelOptions]="{standalone: true}"></ion-textarea>
+            <ion-textarea [autoGrow]="true" name="comentarios"
+              [(ngModel)]="mensaje" [ngModelOptions]="{standalone: true}"></ion-textarea>
           </ion-item>
         </div>
 
         <!-- Términos -->
         <div class="terms-block">
           <div class="terms-row">
-            <ion-checkbox [(ngModel)]="acepto" [ngModelOptions]="{standalone: true}" class="custom-check"></ion-checkbox>
+            <ion-checkbox [(ngModel)]="acepto" [ngModelOptions]="{standalone: true}" class="custom-check"
+              [attr.aria-label]="'APPOINTMENT.ACCEPT_TERMS' | translate"></ion-checkbox>
             <span class="terms-text">{{ 'APPOINTMENT.ACCEPT_TERMS' | translate }}</span>
           </div>
           <div class="terms-row">
-            <ion-checkbox [(ngModel)]="aceptoTatuador" [ngModelOptions]="{standalone: true}" class="custom-check"></ion-checkbox>
-            <span class="terms-text terms-link" (click)="abrirPDF()">
+            <ion-checkbox [(ngModel)]="aceptoTatuador" [ngModelOptions]="{standalone: true}" class="custom-check"
+              [attr.aria-label]="'APPOINTMENT.ACCEPT_TATTOO_TERMS' | translate"></ion-checkbox>
+            <button type="button" class="terms-text terms-link terms-link-btn" (click)="abrirPDF()">
               {{ 'APPOINTMENT.ACCEPT_TATTOO_TERMS' | translate }}
-            </span>
+            </button>
           </div>
         </div>
 

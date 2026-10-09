@@ -1,35 +1,47 @@
+// ════════════════════════════════════════════════════════
+// PREMIUM / SUSCRIPCIÓN — hero, planes y pie fijo
+// ════════════════════════════════════════════════════════
+
+:host {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+button { font-family: inherit; }
+
 // ── Toolbar ───────────────────────────────────────────────
 .pay-toolbar {
-  background: var(--ion-card-background);
+  --background: var(--ion-background-color);
   --border-color: transparent;
   padding-top: var(--ion-safe-area-top);
   padding-inline: 10px;
 }
 
 .pay-close-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--ion-card-background);
-  border: 1px solid #2E2E2E;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
+  border: none;
+  color: #C9A86A;
+  font-size: 24px;
   cursor: pointer;
-  color: #808080;
-  font-size: 18px;
-  margin-left: 4px;
-  transition: border-color 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease;
 
-  &:hover {
-    border-color: #B14A44;
-    color: #B14A44;
+  &:active { opacity: 0.6; }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: -4px;
+    border-radius: 10px;
   }
 }
 
-// ── Page wrapper ──────────────────────────────────────────
+// ── Contenedor ────────────────────────────────────────────
 .pay-wrapper {
-  padding: 8px 20px 120px;
+  padding: 8px 20px 32px;
   max-width: 480px;
   margin: 0 auto;
   display: flex;
@@ -43,8 +55,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-top: 12px;
-  gap: 6px;
+  gap: 8px;
 }
 
 .pay-hero-icon {
@@ -52,40 +63,107 @@
   height: 72px;
   border-radius: 50%;
   border: 2px solid #C9A86A;
+  background: rgba(201, 168, 106, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 8px;
-  background: var(--ion-card-background);
 
-  ion-icon {
-    font-size: 32px;
-    color: #C9A86A;
-  }
-}
-
-.explore-eyebrow {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #C9A86A;
+  ion-icon { font-size: 32px; color: #C9A86A; }
 }
 
 .pay-title {
+  margin: 4px 0 0;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--ion-text-color);
-  margin: 2px 0 0;
+  line-height: 1.25;
   letter-spacing: 0.01em;
-  line-height: 1.2;
+  color: var(--ion-text-color);
 }
 
 .pay-subtitle {
-  font-size: 0.88rem;
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: #808080;
-  line-height: 1.5;
-  margin: 4px 0 0;
-  max-width: 300px;
 }
 
+// ── Planes ────────────────────────────────────────────────
+.plan-card {
+  min-height: 72px;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 160ms var(--ease-out);
+
+  &:active { transform: scale(0.98); }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { border-color: rgba(201, 168, 106, 0.4); }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+  }
+}
+
+.plan-name { margin: 0; }
+
+// El texto secundario del precio sube de contraste (#3A3A3A casi no se leía)
+.plan-duration { color: #808080; }
+
+// ── Pie fijo ──────────────────────────────────────────────
+.pay-footer-wrap {
+  box-shadow: none;
+
+  &::before { display: none; } // quita la sombra superior de ion-footer
+}
+
+.pay-legal-block {
+  padding: 14px 20px calc(var(--ion-safe-area-bottom, 0px) + 16px);
+  background: var(--ion-card-background);
+  border-top: 1px solid var(--ion-border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.pay-legal {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  text-align: center;
+  color: #808080; // antes #3A3A3A: no cumplía contraste legible
+}
+
+.pay-legal-link {
+  display: inline-block;
+  padding: 2px 0; // más fácil de acertar con el dedo
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+}
+
+.pay-cta-btn {
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 3px;
+  }
+}
+
+// ── Movimiento reducido ───────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .plan-card,
+  .pay-cta-btn,
+  .pay-close-btn { transition: none; }
+
+  .plan-card:active,
+  .pay-cta-btn:active { transform: none; }
+}

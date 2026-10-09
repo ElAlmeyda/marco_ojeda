@@ -1,86 +1,214 @@
+// ════════════════════════════════════════════════════════
+// EVENTOS — lista, detalle y formulario de cita
+// ════════════════════════════════════════════════════════
+
+:host {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+button { font-family: inherit; }
+
 // ── Toolbar ───────────────────────────────────────────────
 .main-toolbar {
-  background: var(--ion-card-background);
-  --border-width: 0;
+  --background: var(--ion-background-color);
+  --border-color: transparent;
   padding-top: var(--ion-safe-area-top);
-  padding-inline: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  padding-inline: 10px;
 }
 
 .back-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  background: transparent;
+  border: none;
   color: #C9A86A;
-  font-size: 20px;
-  transition: background 0.2s;
+  font-size: 22px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease;
 
-  &:hover { background: rgba(201, 168, 106, 0.1); }
+  &:active { opacity: 0.6; }
 }
 
 .toolbar-title {
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #C9A86A;
+  color: var(--ion-text-color);
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-// ── Content ───────────────────────────────────────────────
-.events-content {
-  background: var(--ion-background-color);
-}
-
+// ── Contenedor y grid ─────────────────────────────────────
 .events-wrapper {
-  padding: 16px 16px 48px;
+  padding: 8px 16px calc(var(--ion-safe-area-bottom, 0px) + 32px);
   max-width: 520px;
   margin: 0 auto;
 }
 
-// ── Empty state ───────────────────────────────────────────
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 64px 24px;
-  text-align: center;
-}
-
-.empty-icon-wrap {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  border: 2px solid #C9A86A;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
-
-  ion-icon {
-    font-size: 28px;
-    color: #C9A86A;
-  }
-}
-
-.empty-text {
-  font-size: 0.9rem;
-  color: #808080;
-  margin: 0;
-}
-
-// ── Grid 2 columnas ───────────────────────────────────────
 .grid-2col {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 
+// ── Tarjeta de evento / artista (ahora <button>) ──────────
+.event-card {
+  padding: 0;
+  background: var(--ion-card-background);
+  text-align: left;
+  color: var(--ion-text-color);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s ease, transform 160ms var(--ease-out);
+
+  &:active { transform: scale(0.97); }
+
+  // El hover de "levantar" solo con ratón
+  &:hover { transform: none; }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: #C9A86A;
+      transform: translateY(-2px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+  }
+
+  .card-img-wrap { display: block; }
+  .card-img-overlay { display: block; }
+}
+
+.artist-name-tag {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ── Info del evento ───────────────────────────────────────
+.meta-link {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 8px 0;
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active .location-link { color: #C9A86A; }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+// ── Cabecera del artista ──────────────────────────────────
+.artist-shop-name { margin: 0 0 16px; }
+
+.artist-shop-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: var(--ion-text-color);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active { color: #C9A86A; }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+// Redes sociales: 44px de zona táctil
+.social-btn {
+  width: 44px;
+  height: 44px;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 160ms var(--ease-out);
+
+  &:active { transform: scale(0.94); }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+  }
+}
+
+// ── Formulario ────────────────────────────────────────────
+.form-wrapper { padding-top: 16px; }
+
+.form-block { gap: 12px; }
+
+.form-fields { gap: 16px; }
+
+.field-group { gap: 12px; }
+
+.form-item {
+  --background: var(--ion-card-background);
+  --min-height: 56px;
+}
+
+// ── Términos ──────────────────────────────────────────────
+.terms-text {
+  flex: 1;
+  min-width: 0;
+}
+
+// El enlace al PDF ahora es <button>: reset del botón nativo
+.terms-link-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-height: 24px;
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+// ── Botón de reserva ──────────────────────────────────────
+.submit-btn {
+  margin-top: 4px;
+  transition: transform 160ms var(--ease-out);
+
+  &:active:not([disabled]) { transform: scale(0.98); }
+}
+
+// ── Movimiento reducido ───────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .social-btn,
+  .submit-btn { transition: none; }
+
+  .event-card:active,
+  .social-btn:active,
+  .submit-btn:active { transform: none; }
+}

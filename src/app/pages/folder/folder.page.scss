@@ -1,3 +1,16 @@
+// ════════════════════════════════════════════════════════
+// EXPLORE — mismo lenguaje visual (oro #C9A86A sobre oscuro),
+// con mejor ritmo, estados táctiles y accesibilidad.
+// ════════════════════════════════════════════════════════
+
+:host {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --explore-border: color-mix(in srgb, var(--ion-border-color) 70%, transparent);
+}
+
+// Los botones nativos heredan la tipografía de la app
+button, input { font-family: inherit; }
+
 // ── Toolbar ───────────────────────────────────────────────
 .explore-toolbar {
   color: var(--ion-text-color);
@@ -16,23 +29,9 @@
 
 .explore-hero-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-}
-
-.explore-hero-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.explore-eyebrow {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #C9A86A;
 }
 
 .explore-title {
@@ -52,7 +51,7 @@
   background: rgba(201, 168, 106, 0.1);
   border: 1px solid rgba(201, 168, 106, 0.35);
   border-radius: 20px;
-  padding: 7px 13px;
+  padding: 8px 14px;
   color: #C9A86A;
   font-size: 0.78rem;
   font-weight: 700;
@@ -60,10 +59,15 @@
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background 0.2s;
+  transition: background 0.2s ease, transform 160ms var(--ease-out);
 
   ion-icon { font-size: 14px; }
-  &:hover { background: rgba(201, 168, 106, 0.2); }
+
+  &:active { transform: scale(0.97); }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { background: rgba(201, 168, 106, 0.2); }
+  }
 }
 
 // ── Search ────────────────────────────────────────────────
@@ -84,24 +88,51 @@
 
 .explore-search-input {
   width: 100%;
-  color: var(--ion-text-color);
-  border: 1px solid #2E2E2E;
+  background: var(--ion-card-background);
+  border: 1px solid var(--ion-border-color);
   border-radius: 12px;
-  padding: 12px 14px 12px 42px;
+  padding: 13px 42px 13px 42px;
   color: var(--ion-text-color);
-  font-size: 0.9rem;
-  font-family: 'Montserrat', sans-serif;
+  font-size: 16px; // ≥16px evita el zoom automático de iOS al enfocar
   outline: none;
-  transition: border-color 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &::placeholder { color: #808080; }
-  &:focus { border-color: rgba(201, 168, 106, 0.5); }
+
+  &:focus {
+    border-color: rgba(201, 168, 106, 0.55);
+    box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.12);
+  }
+
+  // Quita la "x" nativa; usamos la nuestra
+  &::-webkit-search-cancel-button { display: none; }
+}
+
+.search-clear {
+  position: absolute;
+  right: 6px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #808080;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: color 0.2s ease;
+
+  &:active { color: #C9A86A; }
 }
 
 // ── Filters block ─────────────────────────────────────────
 .filters-block {
   padding: 4px 16px 8px;
-  border-bottom: 1px solid #1E1E1E;
+  border-bottom: 1px solid var(--explore-border);
 }
 
 .filters-toggle {
@@ -113,9 +144,35 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 0;
-  transition: opacity 0.2s;
+  min-height: 44px; // área táctil mínima
+  text-align: left;
+  transition: opacity 0.2s ease;
 
-  &:hover { opacity: 0.8; }
+  &:active { opacity: 0.7; }
+}
+
+.filters-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+
+  .section-label { margin-bottom: 0; }
+}
+
+// Estilo seleccionado visible aunque el panel esté cerrado
+.filters-active-pill {
+  background: rgba(201, 168, 106, 0.12);
+  border: 1px solid rgba(201, 168, 106, 0.4);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #C9A86A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
 }
 
 .filters-chevron {
@@ -123,3 +180,160 @@
   color: #C9A86A;
 }
 
+// Chips de estilo (ahora <button>: reset del botón nativo)
+.style-chip {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+
+  .style-avatar {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 160ms var(--ease-out);
+  }
+
+  &:active .style-avatar { transform: scale(0.95); }
+}
+
+// Los chips se "pegan" al deslizar
+.styles-scroll {
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  padding-inline: 0;
+
+  .style-chip { scroll-snap-align: start; }
+}
+
+// ── Secciones ─────────────────────────────────────────────
+.section-block { padding: 22px 0 4px; }
+
+.section-header { padding: 0 16px 12px; }
+
+.section-header .section-label {
+  margin: 0; // el h2 trae margen por defecto
+}
+
+// ── Scroll horizontal de tarjetas ─────────────────────────
+.artists-scroll {
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+// ── Tarjeta (ahora <a>) ───────────────────────────────────
+.artist-card {
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  // Solo propiedades concretas, nunca "all"
+  transition: border-color 0.2s ease, transform 160ms var(--ease-out);
+
+  &:active { transform: scale(0.97); }
+
+  // El "levantar" al pasar el ratón solo donde existe hover real
+  &:hover { transform: none; }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: #C9A86A;
+      transform: translateY(-2px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+  }
+}
+
+.artist-name { color: var(--ion-text-color); }
+
+// Entrada suave de las tarjetas: solo opacidad, escalonada y corta
+@keyframes card-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.artists-scroll:not(.artists-scroll-skeleton) .artist-card {
+  animation: card-in 260ms ease-out both;
+
+  @for $i from 1 through 6 {
+    &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 40}ms; }
+  }
+}
+
+// ── Skeleton de carga ─────────────────────────────────────
+.loading-state {
+  padding: 22px 0 8px;
+  gap: 14px;
+}
+
+.artist-card-skeleton {
+  pointer-events: none;
+  border-color: var(--explore-border);
+
+  .sk-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    border-radius: 0;
+    --background-rgb: 201, 168, 106;
+  }
+
+  .sk-line {
+    height: 12px;
+    border-radius: 6px;
+    margin: 0;
+    --background-rgb: 201, 168, 106;
+  }
+
+  .sk-line-short { width: 55%; }
+}
+
+// ── FABs ──────────────────────────────────────────────────
+.fab-map,
+.fab-offers {
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--ease-out), box-shadow 0.2s ease;
+
+  &:hover { transform: none; }
+  &:active { transform: scale(0.94); }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { transform: scale(1.08); }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 3px;
+  }
+}
+
+.bottom-spacer {
+  height: calc(var(--ion-safe-area-bottom, 0px) + 100px);
+}
+
+// ── Estados vacío / error ─────────────────────────────────
+.retry-btn {
+  transition: background 0.2s ease, transform 160ms var(--ease-out);
+  &:active { transform: scale(0.97); }
+}
+
+// ── Movimiento reducido ───────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .artists-scroll .artist-card { animation: none; }
+
+  .artist-card,
+  .events-btn,
+  .fab-map,
+  .fab-offers,
+  .style-chip .style-avatar { transition: none; }
+
+  .artist-card:active,
+  .events-btn:active,
+  .fab-map:active,
+  .fab-offers:active { transform: none; }
+}

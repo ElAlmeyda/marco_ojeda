@@ -3,58 +3,61 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="false">
+<ion-content [fullscreen]="false" class="map-content">
 
   <!-- Back button -->
-  <button class="map-back-btn" [routerLink]="['/tabs/folder', usuario.uid]">
-    <ion-icon name="arrow-back-outline"></ion-icon>
-  </button>
+  <a class="map-back-btn" aria-label="Back" [routerLink]="['/tabs/folder', usuario.uid]">
+    <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+  </a>
 
   <div id="map"></div>
 
   <!-- Artist card -->
-  <div class="map-artist-card" *ngIf="tatuadorSeleccionado">
+  <div class="map-artist-card" *ngIf="tatuadorSeleccionado" role="dialog" [attr.aria-label]="tatuadorSeleccionado.nombreTienda">
 
     <!-- Close -->
-    <button class="map-card-close" (click)="tatuadorSeleccionado = null">
-      <ion-icon name="close-outline"></ion-icon>
+    <button type="button" class="map-card-close" aria-label="Close" (click)="tatuadorSeleccionado = null">
+      <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
     </button>
 
-    <!-- Image -->
-    <div class="map-card-img-wrap" [routerLink]="['/tatuador', tatuadorSeleccionado.uid]">
-      <ion-skeleton-text *ngIf="!imagenCargada" animated class="map-card-skeleton"></ion-skeleton-text>
+    <!-- Image (decorativa: el enlace real es el nombre y el botón) -->
+    <a class="map-card-img-wrap" tabindex="-1" aria-hidden="true" [routerLink]="['/tatuador', tatuadorSeleccionado.uid]">
+      <ion-skeleton-text *ngIf="!imagenCargada" [animated]="true" class="map-card-skeleton"></ion-skeleton-text>
       <ion-img
         [src]="tatuadorSeleccionado.avatar || 'assets/icon/sin_avatar.png'"
+        alt=""
         class="map-card-img"
         (ionImgDidLoad)="imagenCargada = true">
       </ion-img>
-      <div class="map-card-img-overlay"></div>
-    </div>
+      <span class="map-card-img-overlay"></span>
+    </a>
 
     <!-- Info -->
     <div class="map-card-body">
-      <p class="map-card-label">TATTOO ARTIST</p>
-      <h2 class="map-card-name" [routerLink]="['/tatuador', tatuadorSeleccionado.uid]">
-        {{ tatuadorSeleccionado.nombreTienda }}
+      <p class="map-card-label">{{ 'TATTOO_ARTIST' | translate }}</p>
+      <h2 class="map-card-title">
+        <a class="map-card-name" [routerLink]="['/tatuador', tatuadorSeleccionado.uid]">
+          {{ tatuadorSeleccionado.nombreTienda }}
+        </a>
       </h2>
       <div class="map-card-meta">
         <span class="map-card-meta-item" *ngIf="tatuadorSeleccionado.distancia">
-          <ion-icon name="location-outline"></ion-icon>
+          <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
           {{ tatuadorSeleccionado.distancia | number:'1.0-1' }} km
         </span>
-        <span class="map-card-divider" *ngIf="tatuadorSeleccionado.distancia">·</span>
+        <span class="map-card-divider" *ngIf="tatuadorSeleccionado.distancia" aria-hidden="true">·</span>
         <span class="map-card-meta-item map-card-rating">
-          <ion-icon name="star"></ion-icon>
+          <ion-icon name="star" aria-hidden="true"></ion-icon>
           {{ tatuadorSeleccionado.promedio?.toFixed(1) || 'S/V' }}
         </span>
       </div>
     </div>
 
     <!-- CTA -->
-    <button class="map-card-cta" [routerLink]="['/tatuador', tatuadorSeleccionado.uid]">
-      Ver perfil
-      <ion-icon name="arrow-forward-outline"></ion-icon>
-    </button>
+    <a class="map-card-cta" [routerLink]="['/tatuador', tatuadorSeleccionado.uid]">
+      {{ 'MAP.VIEW_PROFILE' | translate }}
+      <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+    </a>
 
   </div>
 

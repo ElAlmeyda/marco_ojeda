@@ -1,47 +1,102 @@
+// ════════════════════════════════════════════════════════
+// OFERTAS — grid de tarjetas, mismo lenguaje oro/oscuro
+// ════════════════════════════════════════════════════════
+
+:host {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 // ── Toolbar ───────────────────────────────────────────────
 .main-toolbar {
-  background: var(--ion-card-background);
-  --border-width: 0;
+  --background: var(--ion-background-color);
+  --border-color: transparent;
   padding-top: var(--ion-safe-area-top);
-  padding-inline: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  padding-inline: 10px;
 }
 
 .close-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  background: transparent;
+  border: none;
   color: #C9A86A;
-  font-size: 22px;
-  transition: background 0.2s;
+  font-size: 24px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease;
 
-  &:hover { background: rgba(201, 168, 106, 0.1); }
+  &:active { opacity: 0.6; }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: -4px;
+    border-radius: 10px;
+  }
 }
 
 .toolbar-title {
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #C9A86A;
+  color: var(--ion-text-color);
+  letter-spacing: 0.01em;
 }
 
-// ── Content ───────────────────────────────────────────────
-.offers-content {
-  background: var(--ion-card-background);
-}
-
+// ── Contenedor y grid ─────────────────────────────────────
 .offers-wrapper {
-  padding: 16px 12px 48px;
+  padding: 8px 16px calc(var(--ion-safe-area-bottom, 0px) + 32px);
   max-width: 520px;
   margin: 0 auto;
 }
 
+// ── Tarjeta (ahora <a>) ───────────────────────────────────
+.offer-card {
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  // Solo propiedades concretas, nunca "all"
+  transition: border-color 0.2s ease, transform 160ms var(--ease-out);
+
+  &:active { transform: scale(0.97); }
+
+  // El "levantar" solo donde existe hover real (ratón)
+  &:hover { transform: none; }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: #C9A86A;
+      transform: translateY(-2px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+  }
+}
+
+.offer-title { margin: 0; }
+
+// Entrada suave de las primeras tarjetas: solo opacidad
+@keyframes card-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.offer-card {
+  animation: card-in 260ms ease-out both;
+
+  @for $i from 1 through 6 {
+    &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 40}ms; }
+  }
+}
+
+// ── Movimiento reducido ───────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .offer-card { animation: none; transition: none; }
+  .offer-card:active { transform: none; }
+  .close-btn { transition: none; }
+}

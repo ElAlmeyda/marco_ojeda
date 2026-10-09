@@ -1,11 +1,11 @@
 <ion-header [translucent]="true">
   <ion-toolbar class="main-toolbar">
-    <button class="back-btn" slot="start" (click)="volver()">
-      <ion-icon name="chevron-back-outline"></ion-icon>
+    <button type="button" class="back-btn" slot="start" aria-label="Back" (click)="volver()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
     </button>
-    <span class="toolbar-title">{{ tatuador.nombreTienda }}</span>
-    <button class="menu-btn" slot="end" (click)="abrirMenu()">
-      <ion-icon name="ellipsis-vertical-outline"></ion-icon>
+    <h1 class="toolbar-title">{{ tatuador.nombreTienda }}</h1>
+    <button type="button" class="menu-btn" slot="end" aria-label="Menu" (click)="abrirMenu()">
+      <ion-icon name="ellipsis-vertical-outline" aria-hidden="true"></ion-icon>
     </button>
   </ion-toolbar>
 </ion-header>
@@ -14,7 +14,7 @@
 
   <!-- Segmento -->
   <div class="segment-wrapper">
-    <ion-segment [(ngModel)]="segmentoSeleccionado" value="info" class="custom-segment">
+    <ion-segment [(ngModel)]="segmentoSeleccionado" class="custom-segment">
       <ion-segment-button value="info" class="custom-segment-btn">
         <ion-label>{{ 'INFO' | translate }}</ion-label>
       </ion-segment-button>
@@ -29,18 +29,18 @@
 
     <!-- Avatar + bio -->
     <div class="artist-hero">
-      <div class="hero-avatar" (click)="verImagen(avatarUrl)">
-        <ion-img [src]="avatarUrl" alt="Avatar"></ion-img>
-      </div>
+      <button type="button" class="hero-avatar" aria-label="Avatar" (click)="verImagen(avatarUrl)">
+        <ion-img [src]="avatarUrl" alt=""></ion-img>
+      </button>
       <div class="hero-info">
 
-        <div class="hero-city" *ngIf="tatuador.ciudad" (click)="abrirMaps(tatuador.ciudad)">
-          <ion-icon name="location-outline"></ion-icon>
+        <button type="button" class="hero-city" *ngIf="tatuador.ciudad" (click)="abrirMaps(tatuador.ciudad)">
+          <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
           <span>{{ tatuador.ciudad }}</span>
-        </div>
+        </button>
 
         <div class="hero-rating" *ngIf="valoracionMedia > 0">
-          <ion-icon name="star" class="rating-star-icon"></ion-icon>
+          <ion-icon name="star" class="rating-star-icon" aria-hidden="true"></ion-icon>
           <span class="rating-value">{{ valoracionMedia | number:'1.1-1' }}</span>
           <span class="rating-count" *ngIf="resenas?.length">({{ resenas.length }})</span>
         </div>
@@ -51,35 +51,35 @@
 
     <!-- Redes sociales -->
     <div class="social-row">
-      <button class="social-btn" *ngIf="tatuador.instagram"
+      <button type="button" class="social-btn" *ngIf="tatuador.instagram" aria-label="Instagram"
         (click)="abrirRedSocial('instagram', tatuador.instagram)">
-        <ion-icon name="logo-instagram"></ion-icon>
+        <ion-icon name="logo-instagram" aria-hidden="true"></ion-icon>
       </button>
-      <button class="social-btn" *ngIf="tatuador.facebook"
+      <button type="button" class="social-btn" *ngIf="tatuador.facebook" aria-label="Facebook"
         (click)="abrirRedSocial('facebook', tatuador.facebook)">
-        <ion-icon name="logo-facebook"></ion-icon>
+        <ion-icon name="logo-facebook" aria-hidden="true"></ion-icon>
       </button>
-      <button class="social-btn whatsapp-btn" *ngIf="tatuador.telefono"
+      <button type="button" class="social-btn whatsapp-btn" *ngIf="tatuador.telefono" aria-label="WhatsApp"
         (click)="abrirWhatsapp(tatuador.telefono)">
-        <ion-icon name="logo-whatsapp"></ion-icon>
+        <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
       </button>
-      <button class="social-btn" *ngIf="tatuador.tiktok"
+      <button type="button" class="social-btn" *ngIf="tatuador.tiktok" aria-label="TikTok"
         (click)="abrirRedSocial('tiktok', tatuador.tiktok)">
-        <ion-icon name="logo-tiktok"></ion-icon>
+        <ion-icon name="logo-tiktok" aria-hidden="true"></ion-icon>
       </button>
-      <button class="social-btn" *ngIf="tatuador.twitter"
+      <button type="button" class="social-btn" *ngIf="tatuador.twitter" aria-label="Twitter"
         (click)="abrirRedSocial('twitter', tatuador.twitter)">
-        <ion-icon name="logo-twitter"></ion-icon>
+        <ion-icon name="logo-twitter" aria-hidden="true"></ion-icon>
       </button>
-      <button class="social-btn" *ngIf="tatuador.web"
+      <button type="button" class="social-btn" *ngIf="tatuador.web" aria-label="Web"
         (click)="abrirSitioWeb(tatuador.web)">
-        <ion-icon name="globe-outline"></ion-icon>
+        <ion-icon name="globe-outline" aria-hidden="true"></ion-icon>
       </button>
     </div>
 
-    <!-- Estilos -->
-    <div class="styles-section" *ngIf="tatuador.estilos?.length">
-      <span class="section-label">Estilos</span>
+    <!-- Estilos (siempre visible: antes el chip "no especificado" nunca se mostraba) -->
+    <div class="styles-section">
+      <h2 class="section-label">{{ 'PROFILE.STYLES' | translate }}</h2>
       <div class="styles-chips">
         <span class="style-chip" *ngFor="let estilo of tatuador.estilos">
           {{ ('STYLE.' + estilo) | translate }}
@@ -94,11 +94,11 @@
     <!-- Badges -->
     <div class="badges-row" *ngIf="objetivos.length > 0">
       <ng-container *ngFor="let objetivo of objetivos">
-        <img *ngIf="objetivo.alcanzado"
-          [src]="objetivo.img"
-          class="badge-img"
-          [alt]="objetivo.nombre"
-          (click)="mostrarToast(objetivo.nombre)" />
+        <button type="button" class="badge-btn" *ngIf="objetivo.alcanzado"
+          [attr.aria-label]="objetivo.nombre"
+          (click)="mostrarToast(objetivo.nombre)">
+          <img [src]="objetivo.img" class="badge-img" [alt]="objetivo.nombre" />
+        </button>
       </ng-container>
     </div>
 
@@ -118,42 +118,43 @@
 
     <!-- Reseñas -->
     <div class="reviews-section">
-      <span class="section-label">{{ 'REVIEWS' | translate }}</span>
+      <h2 class="section-label">{{ 'REVIEWS' | translate }}</h2>
 
       <!-- Carrusel -->
       <div class="review-carousel" *ngIf="resenas && resenas.length > 0">
-        <button class="carousel-arrow" (click)="anteriorResena()" *ngIf="resenas.length > 1">
-          <ion-icon name="chevron-back-outline"></ion-icon>
+        <button type="button" class="carousel-arrow" aria-label="Previous" (click)="anteriorResena()" *ngIf="resenas.length > 1">
+          <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
         </button>
 
-        <div class="review-card" *ngIf="resenas[resenaActual] as resena">
+        <div class="review-card" *ngIf="resenas[resenaActual] as resena" aria-live="polite">
           <div class="review-header">
             <span class="review-author">{{ resena.nombreUsuario }}</span>
             <!-- Estrellas con *ngIf en lugar de [name] dinamico -->
-            <div class="review-stars">
+            <div class="review-stars" role="img" [attr.aria-label]="(resena.estrella ?? 0) + ' / 5'">
               <ng-container *ngFor="let star of [1,2,3,4,5]">
-                <ion-icon *ngIf="(resena.estrella ?? 0) >= star" name="star"         class="star-icon"></ion-icon>
-                <ion-icon *ngIf="(resena.estrella ?? 0) <  star" name="star-outline" class="star-icon"></ion-icon>
+                <ion-icon *ngIf="(resena.estrella ?? 0) >= star" name="star"         class="star-icon" aria-hidden="true"></ion-icon>
+                <ion-icon *ngIf="(resena.estrella ?? 0) <  star" name="star-outline" class="star-icon" aria-hidden="true"></ion-icon>
               </ng-container>
             </div>
           </div>
           <p class="review-msg">{{ resena.mensaje }}</p>
           <div class="review-photos" *ngIf="resena.imagen?.length">
-            <div class="review-photo-tile" *ngFor="let foto of resena.imagen"
+            <button type="button" class="review-photo-tile" *ngFor="let foto of resena.imagen"
+              aria-label="Open photo"
               (click)="verImagen(foto)">
-              <ion-img [src]="foto"></ion-img>
-            </div>
+              <ion-img [src]="foto" alt=""></ion-img>
+            </button>
           </div>
         </div>
 
-        <button class="carousel-arrow" (click)="siguienteResena()" *ngIf="resenas.length > 1">
-          <ion-icon name="chevron-forward-outline"></ion-icon>
+        <button type="button" class="carousel-arrow" aria-label="Next" (click)="siguienteResena()" *ngIf="resenas.length > 1">
+          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
         </button>
       </div>
 
       <!-- Sin reseñas -->
       <div class="no-reviews" *ngIf="!resenas || resenas.length === 0">
-        <ion-icon name="chatbubbles-outline"></ion-icon>
+        <ion-icon name="chatbubbles-outline" aria-hidden="true"></ion-icon>
         <span>{{ 'NO_REVIEWS' | translate }}</span>
       </div>
 
@@ -161,40 +162,35 @@
 
       <!-- Formulario reseña -->
       <div class="review-form" *ngIf="!resenaExistente && usuario.uid">
-        <span class="section-label">{{ 'LEAVE_REVIEW' | translate }}</span>
+        <h2 class="section-label">{{ 'LEAVE_REVIEW' | translate }}</h2>
 
-        <!-- Selector de estrellas con *ngIf en lugar de [name] dinamico -->
-        <div class="star-picker">
+        <!-- Selector de estrellas: botones reales (antes eran iconos con click) -->
+        <div class="star-picker" role="group" aria-label="Rating">
           <ng-container *ngFor="let star of [1,2,3,4,5]">
-            <ion-icon
-              *ngIf="estrellaSeleccionada >= star"
-              name="star"
-              class="star-pick-icon"
+            <button type="button" class="star-pick-btn"
+              [attr.aria-label]="star + ' / 5'"
+              [attr.aria-pressed]="estrellaSeleccionada >= star"
               (click)="seleccionarEstrella(star)">
-            </ion-icon>
-            <ion-icon
-              *ngIf="estrellaSeleccionada < star"
-              name="star-outline"
-              class="star-pick-icon"
-              (click)="seleccionarEstrella(star)">
-            </ion-icon>
+              <ion-icon *ngIf="estrellaSeleccionada >= star" name="star"         class="star-pick-icon" aria-hidden="true"></ion-icon>
+              <ion-icon *ngIf="estrellaSeleccionada < star"  name="star-outline" class="star-pick-icon" aria-hidden="true"></ion-icon>
+            </button>
           </ng-container>
         </div>
 
         <ion-textarea
           [(ngModel)]="mensajeResena"
           placeholder="{{ 'COMMENT_PLACEHOLDER' | translate }}"
-          autoGrow="true"
+          [autoGrow]="true"
           class="review-textarea">
         </ion-textarea>
 
         <div class="photo-picker-row">
-          <button class="photo-pick-btn" (click)="fileInput.click()">
-            <ion-icon name="image-outline"></ion-icon>
+          <button type="button" class="photo-pick-btn" (click)="fileInput.click()">
+            <ion-icon name="image-outline" aria-hidden="true"></ion-icon>
             {{ 'SELECT_PHOTO' | translate }}
           </button>
           <div class="preview-thumb" *ngIf="previewImage">
-            <img [src]="previewImage" />
+            <img [src]="previewImage" alt="" />
           </div>
           <input #fileInput type="file" accept="image/*" hidden (change)="onImagenSeleccionada($event)" />
         </div>
@@ -214,27 +210,31 @@
 
     <div class="empty-state" *ngIf="!fotosTatuador || fotosTatuador.length === 0">
       <div class="empty-icon-wrap">
-        <ion-icon name="images-outline"></ion-icon>
+        <ion-icon name="images-outline" aria-hidden="true"></ion-icon>
       </div>
       <p class="empty-text">{{ 'NO_PHOTOS' | translate }}</p>
     </div>
 
     <div class="photos-grid" *ngIf="fotosTatuador && fotosTatuador.length > 0">
       <div class="photo-tile" *ngFor="let foto of fotosTatuador; let i = index">
-        <div class="photo-skeleton" *ngIf="!imagenCargada[i]">
-          <ion-spinner name="crescent"></ion-spinner>
+        <div class="photo-skeleton" *ngIf="!imagenCargada[i]" aria-hidden="true">
+          <ion-skeleton-text [animated]="true" class="photo-sk"></ion-skeleton-text>
         </div>
         <ion-img
           [src]="foto.url"
+          alt=""
           (ionImgWillLoad)="onImgWillLoad(i)"
           (ionImgDidLoad)="onImgDidLoad(i)"
-          (click)="verImagen(foto.url)"
           class="photo-img">
         </ion-img>
+        <!-- Capa clicable sobre la foto; el corazón queda por encima -->
+        <button type="button" class="photo-open" aria-label="Open photo" (click)="verImagen(foto.url)"></button>
         <!-- Heart con *ngIf en lugar de [name] y [class] dinamicos -->
-        <button class="heart-btn" (click)="toggleFavoritoFoto(foto, $event)">
-          <ion-icon *ngIf=" foto.favorita" name="heart"         class="heart-active"></ion-icon>
-          <ion-icon *ngIf="!foto.favorita" name="heart-outline"                     ></ion-icon>
+        <button type="button" class="heart-btn" aria-label="Favorite"
+          [attr.aria-pressed]="foto.favorita"
+          (click)="toggleFavoritoFoto(foto, $event)">
+          <ion-icon *ngIf=" foto.favorita" name="heart"         class="heart-active" aria-hidden="true"></ion-icon>
+          <ion-icon *ngIf="!foto.favorita" name="heart-outline" aria-hidden="true"></ion-icon>
         </button>
       </div>
     </div>
@@ -245,7 +245,10 @@
   <ion-modal [isOpen]="imagenSeleccionada !== null" (didDismiss)="imagenSeleccionada = null">
     <ng-template>
       <div class="img-modal-bg" (click)="cerrarImagen()">
-        <img [src]="imagenSeleccionada" class="img-modal-img" />
+        <button type="button" class="img-modal-close" aria-label="Close" (click)="cerrarImagen()">
+          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+        </button>
+        <img [src]="imagenSeleccionada" alt="" class="img-modal-img" />
       </div>
     </ng-template>
   </ion-modal>

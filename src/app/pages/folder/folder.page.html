@@ -6,134 +6,133 @@
 <ion-content [fullscreen]="true">
 
   <!-- ── Hero header ──────────────────────────────────── -->
-  <div class="explore-hero">
+  <header class="explore-hero">
     <div class="explore-hero-top">
-      <div class="explore-hero-text">
-        <span class="explore-eyebrow">iTattoo</span>
-      </div>
+      <h1 class="explore-title">iTattoo</h1>
       <a class="events-btn" routerLink="/eventos">
-        <ion-icon name="calendar-outline"></ion-icon>
+        <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
         <span>{{ 'EVENTS' | translate }}</span>
       </a>
     </div>
 
     <!-- Searchbar -->
     <div class="explore-search-wrap">
-      <ion-icon name="search-outline" class="search-icon"></ion-icon>
+      <ion-icon name="search-outline" class="search-icon" aria-hidden="true"></ion-icon>
       <input
         class="explore-search-input"
+        type="search"
+        enterkeyhint="search"
+        autocomplete="off"
+        autocapitalize="off"
+        [attr.aria-label]="'PLACEHOLDER' | translate"
         [placeholder]="'PLACEHOLDER' | translate"
         [(ngModel)]="searchTerm"
         (input)="buscarTatuador()" />
+      <button
+        type="button"
+        class="search-clear"
+        *ngIf="searchTerm"
+        aria-label="Clear"
+        (click)="searchTerm = ''; buscarTatuador()">
+        <ion-icon name="close-circle" aria-hidden="true"></ion-icon>
+      </button>
     </div>
-  </div>
+  </header>
 
   <!-- ── Filtros de estilo ─────────────────────────────── -->
   <div class="filters-block">
-    <button class="filters-toggle" (click)="toggleFormulario()">
-      <span class="section-label">{{ 'MORE_FILTERS' | translate }}</span>
-      <ion-icon [name]="mostrarFormulario ? 'chevron-up-outline' : 'chevron-down-outline'" class="filters-chevron"></ion-icon>
+    <button
+      type="button"
+      class="filters-toggle"
+      [attr.aria-expanded]="mostrarFormulario"
+      (click)="toggleFormulario()">
+      <span class="filters-toggle-left">
+        <span class="section-label">{{ 'MORE_FILTERS' | translate }}</span>
+        <!-- Estilo activo visible aunque el panel esté plegado -->
+        <span class="filters-active-pill" *ngIf="estiloSeleccionado && !mostrarFormulario">
+          {{ ('STYLE.' + estiloSeleccionado) | translate }}
+        </span>
+      </span>
+      <ion-icon
+        [name]="mostrarFormulario ? 'chevron-up-outline' : 'chevron-down-outline'"
+        class="filters-chevron"
+        aria-hidden="true"></ion-icon>
     </button>
 
     <div class="styles-scroll" *ngIf="mostrarFormulario" #scrollContainer>
-      <div
+      <button
+        type="button"
         class="style-chip"
         [class.style-chip-active]="estiloSeleccionado === estilo.nombre"
+        [attr.aria-pressed]="estiloSeleccionado === estilo.nombre"
         *ngFor="let estilo of estilos"
         (click)="seleccionarEstilo(estilo)">
-        <div class="style-avatar">
-          <img [src]="estilo.imagen" />
-        </div>
+        <span class="style-avatar">
+          <img [src]="estilo.imagen" alt="" loading="lazy" />
+        </span>
         <span class="style-label">{{ ('STYLE.' + estilo.nombre) | translate }}</span>
-      </div>
+      </button>
     </div>
 
     <div class="no-style-result" *ngIf="resultadosBusqueda && resultadosBusqueda.length === 0 && estiloSeleccionado">
-      <ion-icon name="color-palette-outline"></ion-icon>
+      <ion-icon name="color-palette-outline" aria-hidden="true"></ion-icon>
       <span>{{ 'NO_RESULTS_STYLE' | translate }}</span>
     </div>
   </div>
 
-  <!-- ── Loading ──────────────────────────────────────── -->
-  <div class="loading-state" *ngIf="isLoading">
-    <ion-spinner name="crescent" class="gold-spinner"></ion-spinner>
+  <!-- ── Loading (skeleton) ───────────────────────────── -->
+  <div class="loading-state" *ngIf="isLoading" role="status" aria-live="polite">
+    <div class="artists-scroll artists-scroll-skeleton" aria-hidden="true">
+      <div class="artist-card artist-card-skeleton" *ngFor="let n of [1, 2, 3]">
+        <ion-skeleton-text [animated]="true" class="sk-img"></ion-skeleton-text>
+        <div class="artist-card-body">
+          <ion-skeleton-text [animated]="true" class="sk-line"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="sk-line sk-line-short"></ion-skeleton-text>
+        </div>
+      </div>
+    </div>
     <span>{{ 'LOADING_TATTOO_ARTISTS' | translate }}</span>
   </div>
 
   <!-- ── Error ────────────────────────────────────────── -->
-  <div class="error-state" *ngIf="isError && !isLoading">
+  <div class="error-state" *ngIf="isError && !isLoading" role="alert">
     <div class="empty-icon-wrap">
-      <ion-icon name="wifi-outline"></ion-icon>
+      <ion-icon name="wifi-outline" aria-hidden="true"></ion-icon>
     </div>
     <p class="empty-text">{{ 'ERROR_LOADING_TATTOO_ARTISTS' | translate }}</p>
-    <button class="retry-btn" (click)="reintentarCarga()">
-      <ion-icon name="refresh-outline"></ion-icon>
+    <button type="button" class="retry-btn" (click)="reintentarCarga()">
+      <ion-icon name="refresh-outline" aria-hidden="true"></ion-icon>
       {{ 'RETRY' | translate }}
     </button>
   </div>
 
   <!-- ── Resultados búsqueda ──────────────────────────── -->
-  <div class="section-block" *ngIf="resultadosBusqueda && resultadosBusqueda.length > 0">
-    <div class="section-header">
-      <span class="section-label">{{ 'SEARCH_RESULTS' | translate }}</span>
-    </div>
-    <div class="artists-scroll">
-      <div
-        class="artist-card"
-        *ngFor="let tipo of resultadosBusqueda"
-        [routerLink]="['/tatuador', tipo.uid]">
-        <ng-container *ngTemplateOutlet="artistCardTpl; context: { tipo: tipo }"></ng-container>
-      </div>
-    </div>
-  </div>
+  <ng-container *ngIf="resultadosBusqueda && resultadosBusqueda.length > 0">
+    <ng-container
+      *ngTemplateOutlet="sectionTpl; context: { label: 'SEARCH_RESULTS', items: resultadosBusqueda }">
+    </ng-container>
+  </ng-container>
 
-  <!-- ── Recomendados ─────────────────────────────────── -->
-  <div class="section-block"
-    *ngIf="recomendado.length > 0 && (!resultadosBusqueda || resultadosBusqueda.length === 0)">
-    <div class="section-header">
-      <span class="section-label">{{ 'RECOMMENDED' | translate }}</span>
-    </div>
-    <div class="artists-scroll">
-      <div
-        class="artist-card"
-        *ngFor="let tipo of recomendado"
-        [routerLink]="['/tatuador', tipo.uid]">
-        <ng-container *ngTemplateOutlet="artistCardTpl; context: { tipo: tipo }"></ng-container>
-      </div>
-    </div>
-  </div>
+  <!-- ── Secciones por defecto (sin búsqueda activa) ──── -->
+  <ng-container *ngIf="!resultadosBusqueda || resultadosBusqueda.length === 0">
+    <ng-container *ngIf="recomendado.length > 0">
+      <ng-container
+        *ngTemplateOutlet="sectionTpl; context: { label: 'RECOMMENDED', items: recomendado }">
+      </ng-container>
+    </ng-container>
 
-  <!-- ── Cerca de ti ──────────────────────────────────── -->
-  <div class="section-block"
-    *ngIf="cerca.length > 0 && (!resultadosBusqueda || resultadosBusqueda.length === 0)">
-    <div class="section-header">
-      <span class="section-label">{{ 'NEAR_YOU' | translate }}</span>
-    </div>
-    <div class="artists-scroll">
-      <div
-        class="artist-card"
-        *ngFor="let tipo de cerca"
-        [routerLink]="['/tatuador', tipo.uid]">
-        <ng-container *ngTemplateOutlet="artistCardTpl; context: { tipo: tipo }"></ng-container>
-      </div>
-    </div>
-  </div>
+    <ng-container *ngIf="cerca.length > 0">
+      <ng-container
+        *ngTemplateOutlet="sectionTpl; context: { label: 'NEAR_YOU', items: cerca }">
+      </ng-container>
+    </ng-container>
 
-  <!-- ── Top valorados ────────────────────────────────── -->
-  <div class="section-block"
-    *ngIf="valoracion.length > 0 && (!resultadosBusqueda || resultadosBusqueda.length === 0)">
-    <div class="section-header">
-      <span class="section-label">{{ 'TOP_RATED' | translate }}</span>
-    </div>
-    <div class="artists-scroll">
-      <div
-        class="artist-card"
-        *ngFor="let tipo of valoracion"
-        [routerLink]="['/tatuador', tipo.uid]">
-        <ng-container *ngTemplateOutlet="artistCardTpl; context: { tipo: tipo }"></ng-container>
-      </div>
-    </div>
-  </div>
+    <ng-container *ngIf="valoracion.length > 0">
+      <ng-container
+        *ngTemplateOutlet="sectionTpl; context: { label: 'TOP_RATED', items: valoracion }">
+      </ng-container>
+    </ng-container>
+  </ng-container>
 
   <!-- ── Sin resultados ───────────────────────────────── -->
   <div class="empty-state" *ngIf="
@@ -143,43 +142,61 @@
     (!resultadosBusqueda || resultadosBusqueda.length === 0) &&
     !isLoading && !isError">
     <div class="empty-icon-wrap">
-      <ion-icon name="search-outline"></ion-icon>
+      <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
     </div>
     <h2 class="empty-title">{{ 'NO_TATTOO_ARTISTS_FOUND' | translate }}</h2>
     <p class="empty-text">{{ 'CLICK_MAP_ICON' | translate }}</p>
   </div>
 
-  <!-- Spacer bottom -->
-  <div style="height: 100px;"></div>
+  <!-- Spacer bottom (deja sitio a los FABs) -->
+  <div class="bottom-spacer"></div>
 
   <!-- ── FABs ─────────────────────────────────────────── -->
-  <div class="fab-map" routerLink="/mapa">
-    <ion-icon name="navigate-circle-outline"></ion-icon>
-  </div>
+  <a class="fab-map" routerLink="/mapa" aria-label="Map">
+    <ion-icon name="navigate-circle-outline" aria-hidden="true"></ion-icon>
+  </a>
 
-  <div class="fab-offers" *ngIf="ofertas.length !== 0" routerLink="/ofertas">
-    <ion-icon name="pricetag-outline"></ion-icon>
-  </div>
+  <a class="fab-offers" *ngIf="ofertas.length !== 0" routerLink="/ofertas" aria-label="Offers">
+    <ion-icon name="pricetag-outline" aria-hidden="true"></ion-icon>
+  </a>
 
 </ion-content>
+
+<!-- ── Sección reutilizable (título + scroll de tarjetas) ── -->
+<ng-template #sectionTpl let-label="label" let-items="items">
+  <section class="section-block">
+    <div class="section-header">
+      <h2 class="section-label">{{ label | translate }}</h2>
+    </div>
+    <div class="artists-scroll">
+      <a
+        class="artist-card"
+        *ngFor="let tipo of items"
+        [routerLink]="['/tatuador', tipo.uid]">
+        <ng-container *ngTemplateOutlet="artistCardTpl; context: { tipo: tipo }"></ng-container>
+      </a>
+    </div>
+  </section>
+</ng-template>
 
 <!-- ── Artist card template ─────────────────────────────── -->
 <ng-template #artistCardTpl let-tipo="tipo">
   <div class="artist-img-wrap">
     <ion-img
       [src]="tipo.avatar || 'assets/icon/sin_avatar.png'"
+      [alt]="tipo.nombreTienda"
       class="artist-img">
     </ion-img>
     <div class="artist-img-overlay"></div>
     <div class="artist-rating-badge" *ngIf="tipo.promedio">
-      <ion-icon name="star"></ion-icon>
+      <ion-icon name="star" aria-hidden="true"></ion-icon>
       <span>{{ tipo.promedio?.toFixed(1) || 'SV' }}</span>
     </div>
   </div>
   <div class="artist-card-body">
     <h3 class="artist-name">{{ tipo.nombreTienda }}</h3>
     <div class="artist-meta" *ngIf="tipo.distancia">
-      <ion-icon name="location-outline"></ion-icon>
+      <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
       <span>{{ tipo.distancia | number:'1.0-1' }} km</span>
     </div>
     <div class="artist-chips" *ngIf="tipo.estilos && tipo.estilos.length > 0">

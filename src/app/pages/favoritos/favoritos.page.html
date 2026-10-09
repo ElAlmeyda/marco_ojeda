@@ -6,7 +6,7 @@
 
   <!-- Segmentos -->
   <div class="segment-wrapper">
-    <ion-segment [(ngModel)]="segmentoSeleccionado" value="tatuadores" class="custom-segment">
+    <ion-segment [(ngModel)]="segmentoSeleccionado" class="custom-segment">
       <ion-segment-button value="tatuadores" class="custom-segment-btn">
         <ion-label>{{ 'FAVS.TATTOO_ARTISTS' | translate }}</ion-label>
       </ion-segment-button>
@@ -21,24 +21,37 @@
 
     <div class="empty-state" *ngIf="usuario.uid === '' || (favoritos && favoritos.length === 0)">
       <div class="empty-icon-wrap">
-        <ion-icon name="star-outline"></ion-icon>
+        <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
       </div>
       <p class="empty-text">{{ 'FAVS.NO_FAVORITES' | translate }}</p>
     </div>
 
-    <div class="favs-list" *ngIf="favoritos && favoritos.length !== 0">
-      <div class="fav-row" *ngFor="let fav of favoritos" (click)="irAlTatuador(fav)">
-        <div class="fav-avatar">
-          <ion-img [src]="fav.avatar || 'assets/icon/sin_avatar.png'"></ion-img>
-        </div>
-        <span class="fav-name">{{ fav.nombreTienda }}</span>
-        <button class="star-btn"
-          (click)="fav.fav ? disfav(fav) : like(fav); $event.stopPropagation()">
-          <ion-icon [name]="fav.fav ? 'star' : 'star-outline'"
-            [class.star-active]="fav.fav"></ion-icon>
+    <ul class="favs-list" *ngIf="favoritos && favoritos.length !== 0">
+      <li class="fav-row" *ngFor="let fav of favoritos">
+
+        <!-- Zona principal: abre el perfil -->
+        <button type="button" class="fav-main" (click)="irAlTatuador(fav)">
+          <span class="fav-avatar">
+            <ion-img [src]="fav.avatar || 'assets/icon/sin_avatar.png'" [alt]="fav.nombreTienda"></ion-img>
+          </span>
+          <span class="fav-name">{{ fav.nombreTienda }}</span>
         </button>
-      </div>
-    </div>
+
+        <!-- Estrella: botón aparte, sin stopPropagation -->
+        <button
+          type="button"
+          class="star-btn"
+          [attr.aria-pressed]="fav.fav"
+          [attr.aria-label]="fav.nombreTienda"
+          (click)="fav.fav ? disfav(fav) : like(fav)">
+          <ion-icon
+            [name]="fav.fav ? 'star' : 'star-outline'"
+            [class.star-active]="fav.fav"
+            aria-hidden="true"></ion-icon>
+        </button>
+
+      </li>
+    </ul>
 
   </ng-container>
 
@@ -47,7 +60,7 @@
 
     <div class="empty-state" *ngIf="!fotosFavoritas || fotosFavoritas.length === 0">
       <div class="empty-icon-wrap">
-        <ion-icon name="heart-outline"></ion-icon>
+        <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
       </div>
       <p class="empty-text">{{ 'NO_PHOTOS' | translate }}</p>
     </div>
@@ -55,23 +68,37 @@
     <div class="photos-grid" *ngIf="fotosFavoritas && fotosFavoritas.length > 0">
       <div class="photo-tile" *ngFor="let foto of fotosFavoritas; let i = index">
 
-        <!-- Skeleton loader -->
-        <div class="photo-skeleton" *ngIf="!imagenCargada[i]">
-          <ion-spinner name="crescent"></ion-spinner>
+        <!-- Skeleton mientras carga -->
+        <div class="photo-skeleton" *ngIf="!imagenCargada[i]" aria-hidden="true">
+          <ion-skeleton-text [animated]="true" class="photo-sk"></ion-skeleton-text>
         </div>
 
         <ion-img
           [src]="foto.url"
+          alt=""
           (ionImgWillLoad)="onImgWillLoad(i)"
           (ionImgDidLoad)="onImgDidLoad(i)"
-          (click)="irAlTatuadorFav(foto.tatuadorId)"
           class="photo-img">
         </ion-img>
 
-        <!-- Heart button -->
-        <button class="heart-btn" (click)="toggleFavoritoFoto(foto, $event)">
-          <ion-icon [name]="foto.favorita ? 'heart' : 'heart-outline'"
-            [class.heart-active]="foto.favorita"></ion-icon>
+        <!-- Capa clicable sobre la foto: abre el perfil -->
+        <button
+          type="button"
+          class="photo-open"
+          aria-label="Open artist"
+          (click)="irAlTatuadorFav(foto.tatuadorId)"></button>
+
+        <!-- Corazón -->
+        <button
+          type="button"
+          class="heart-btn"
+          [attr.aria-pressed]="foto.favorita"
+          aria-label="Favorite"
+          (click)="toggleFavoritoFoto(foto, $event)">
+          <ion-icon
+            [name]="foto.favorita ? 'heart' : 'heart-outline'"
+            [class.heart-active]="foto.favorita"
+            aria-hidden="true"></ion-icon>
         </button>
 
       </div>

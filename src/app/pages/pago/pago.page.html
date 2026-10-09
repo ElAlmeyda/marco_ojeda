@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar class="pay-toolbar">
-    <button class="pay-close-btn" slot="start" (click)="volver()">
-      <ion-icon name="close-outline"></ion-icon>
+    <button type="button" class="pay-close-btn" slot="start" aria-label="Close" (click)="volver()">
+      <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
     </button>
   </ion-toolbar>
 </ion-header>
@@ -12,23 +12,28 @@
     <!-- ── Hero ─────────────────────────────────────────── -->
     <div class="pay-hero">
       <div class="pay-hero-icon">
-        <ion-icon name="diamond-outline"></ion-icon>
+        <ion-icon name="diamond-outline" aria-hidden="true"></ion-icon>
       </div>
       <span class="explore-eyebrow">PREMIUM</span>
       <h1 class="pay-title">{{ 'PAY_GO_PREMIUM_TITLE' | translate }}</h1>
       <p class="pay-subtitle">{{ 'PAY_GO_PREMIUM_DESC' | translate }}</p>
     </div>
 
-    <!-- ── Plan cards ────────────────────────────────────── -->
-    <div class="plans-list">
+    <!-- ── Plan cards (grupo de opciones: una sola seleccionable) ── -->
+    <div class="plans-list" role="radiogroup" [attr.aria-label]="'PLAN.NO_ADS' | translate">
       <div
         class="plan-card"
+        role="radio"
+        tabindex="0"
         *ngFor="let producto of productos"
         [class.plan-card-active]="selectedPlanId === producto.id"
-        (click)="selectPlan(producto)">
+        [attr.aria-checked]="selectedPlanId === producto.id"
+        (click)="selectPlan(producto)"
+        (keydown.enter)="selectPlan(producto)"
+        (keydown.space)="selectPlan(producto); $event.preventDefault()">
 
         <!-- Selected indicator -->
-        <div class="plan-check" [class.plan-check-active]="selectedPlanId === producto.id">
+        <div class="plan-check" [class.plan-check-active]="selectedPlanId === producto.id" aria-hidden="true">
           <ion-icon name="checkmark-outline"></ion-icon>
         </div>
 
@@ -38,7 +43,7 @@
           <!-- Features -->
           <div class="plan-features" *ngIf="producto.id === 'sinanuncios'">
             <div class="plan-feature-row">
-              <ion-icon name="ban-outline" class="feature-icon"></ion-icon>
+              <ion-icon name="ban-outline" class="feature-icon" aria-hidden="true"></ion-icon>
               <span>{{ 'PLAN.NO_ADS' | translate }}</span>
             </div>
           </div>
@@ -46,29 +51,30 @@
 
         <div class="plan-price-block">
           <span class="plan-price">{{ producto.precio }}</span>
-          <span class="plan-period">/ mes</span>
-          <span class="plan-duration">1 mes</span>
+          <span class="plan-period">{{ 'PLAN.PER_MONTH' | translate }}</span>
+          <span class="plan-duration">{{ 'PLAN.ONE_MONTH' | translate }}</span>
         </div>
 
       </div>
     </div>
 
   </div>
-
-  <!-- ── Footer ───────────────────────────────────────────── -->
-   <div class="pay-legal-block">
-      <p class="pay-legal">
-        • {{ 'PLANS.RENEWAL_POLICY' | translate }}<br/>
-        {{ 'PLANS.ACCEPT_TERMS' | translate }}
-        <a class="pay-legal-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">
-          {{ 'PLANS.TERMS_OF_USE' | translate }}
-        </a>
-        {{ 'PLANS.AND' | translate }}
-        <a class="pay-legal-link" href="https://almeyda-studio.web.app/privacidad?app=itattoo" target="_blank">
-          {{ 'PLANS.PRIVACY_POLICY' | translate }}
-        </a>.
-      </p>
-      <button class="pay-cta-btn" (click)="pagar()">{{ buyText }}</button>
-    </div>
-
 </ion-content>
+
+<!-- ── Footer fijo (ion-footer respeta el área segura y no tapa el contenido) ── -->
+<ion-footer class="pay-footer-wrap">
+  <div class="pay-legal-block">
+    <p class="pay-legal">
+      • {{ 'PLANS.RENEWAL_POLICY' | translate }}<br/>
+      {{ 'PLANS.ACCEPT_TERMS' | translate }}
+      <a class="pay-legal-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">
+        {{ 'PLANS.TERMS_OF_USE' | translate }}
+      </a>
+      {{ 'PLANS.AND' | translate }}
+      <a class="pay-legal-link" href="https://almeyda-studio.web.app/privacidad?app=itattoo" target="_blank" rel="noopener noreferrer">
+        {{ 'PLANS.PRIVACY_POLICY' | translate }}
+      </a>.
+    </p>
+    <button type="button" class="pay-cta-btn" (click)="pagar()">{{ buyText }}</button>
+  </div>
+</ion-footer>

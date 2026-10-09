@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iTattoo – Asistente de mensajes para tatuadores</title>
+<meta name="description" content="iTattoo responde los mensajes de WhatsApp e Instagram de tatuadores y estudios con la información que ellos mismos cargan.">
+<style>
+:root{--bg:#f3f5f7;--ink:#12202e;--muted:#4a5966;--line:#c9d2d9;--red:#b3312f;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e161e;--ink:#e8edf1;--muted:#a3b0bb;--line:#2a3846;--red:#e0605d;--card:#16212b}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Iowan Old Style",serif}
+a{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+header{border-bottom:2px solid var(--ink);padding:18px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.logo{font-weight:700;font-size:1.4rem;letter-spacing:.02em}
+nav a{margin-left:18px;font:.95rem system-ui,sans-serif;color:var(--ink)}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.12;margin:48px 0 16px;max-width:16em}
+h2{font-size:1.6rem;margin:0 0 12px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font-size:1.1rem;margin:22px 0 4px}
+p,li{max-width:66ch}
+.lead{font-size:1.2rem;color:var(--muted)}
+section{padding:36px 0}
+.steps{padding-left:1.2em}
+.steps li{margin-bottom:10px}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);padding:16px 20px;margin:20px 0}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.stores a{font:600 .95rem system-ui,sans-serif;text-decoration:none;color:var(--bg);background:var(--ink);padding:10px 18px}
+footer{border-top:2px solid var(--ink);padding:24px 0 48px;font:.9rem system-ui,sans-serif;color:var(--muted)}
+footer a{margin-right:16px}
+.todo{background:#fff3a8;color:#222;padding:0 4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="logo">iTattoo</span>
+    <nav aria-label="Principal">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="https://almeydastudio.com/privacidad?app=itattoo">Privacidad</a>
+      <a href="https://almeydastudio.com/privacidad?app=terminos">Términos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<h1>Tus clientes escriben. iTattoo responde con tu información.</h1>
+<p class="lead">iTattoo es un asistente de atención al cliente para tatuadores profesionales y estudios de tatuaje. Contesta los mensajes de WhatsApp e Instagram con los precios, estilos, disponibilidad y cuidados que el propio tatuador ha cargado.</p>
+<div class="stores">
+  <a href="#" rel="noopener"><span class="todo">Enlace App Store</span></a>
+  <a href="#" rel="noopener"><span class="todo">Enlace Google Play</span></a>
+</div>
+
+<section id="como-funciona">
+  <h2>Cómo funciona</h2>
+  <ol class="steps">
+    <li><strong>El tatuador crea su cuenta</strong> en la app de iTattoo y conecta su propio WhatsApp Business e Instagram. Él mismo autoriza la conexión con Meta.</li>
+    <li><strong>Carga su información:</strong> precios, estilos, horarios, ubicación, cuidados posteriores y cómo reservar cita.</li>
+    <li><strong>El cliente escribe</strong> por WhatsApp o Instagram, como siempre.</li>
+    <li><strong>iTattoo responde</strong> con la información cargada por el tatuador y le deja la conversación disponible para que continúe él cuando quiera.</li>
+  </ol>
+  <h3>Para tatuadores y estudios</h3>
+  <p>Usan la app de iTattoo para conectar sus cuentas, gestionar su información y ver todas las conversaciones. Pueden desconectar su cuenta en cualquier momento.</p>
+  <h3>Para clientes de tatuadores</h3>
+  <p>Escriben al tatuador por su canal habitual y reciben respuestas rápidas sobre precios, disponibilidad y cuidados. También pueden ver la información del tatuador en la web de iTattoo.</p>
+  <div class="box"><strong>Qué datos usamos:</strong> solo los mensajes recibidos en las cuentas que cada tatuador conecta, para responder esa conversación en su nombre. No vendemos datos, no los compartimos con terceros para publicidad y no los usamos para entrenar modelos ajenos al servicio. Consulta la <a href="https://almeydastudio.com/privacidad?app=itattoo">política de privacidad</a> y los <a href="https://almeydastudio.com/privacidad?app=terminos">términos de servicio</a>.</div>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p>Darío Almeida García · <a href="https://almeydastudio.com/">Almeyda Studio</a><br>Email: <a href="mailto:almeyda.dw.studio@gmail.com">almeyda.dw.studio@gmail.com</a></p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://almeydastudio.com/privacidad?app=itattoo">Política de privacidad</a>
+    <a href="https://almeydastudio.com/privacidad?app=terminos">Términos de servicio</a>
+    <a href="#contacto">Contacto</a>
+    <p>© 2026 Darío Almeida García – Almeyda Studio. Última actualización: 29 de septiembre de 2026.</p>
+  </div>
+</footer>
+</body>
+</html>

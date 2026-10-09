@@ -9,7 +9,7 @@
 
     <!-- Segmento -->
     <div class="segment-wrapper">
-      <ion-segment [(ngModel)]="segmentoSeleccionado" value="recientes"
+      <ion-segment [(ngModel)]="segmentoSeleccionado"
         (ionChange)="onSegmentChange($event)" class="custom-segment">
         <ion-segment-button value="recientes" class="custom-segment-btn">
           <ion-label>{{ 'NOTICIA' | translate }}</ion-label>
@@ -22,16 +22,16 @@
 
     <!-- ── Noticias ── -->
     <div class="news-list" *ngIf="segmentoSeleccionado === 'recientes'">
-      <div class="news-card" *ngFor="let noticia of noticias" (click)="abrirModal(noticia)">
-        <div class="news-img-wrap" *ngIf="noticia.imagenes">
-          <ion-img [src]="noticia.imagenes" class="news-img"></ion-img>
-          <div class="news-img-overlay"></div>
-        </div>
-        <div class="news-body">
+      <button type="button" class="news-card" *ngFor="let noticia of noticias" (click)="abrirModal(noticia)">
+        <span class="news-img-wrap" *ngIf="noticia.imagenes">
+          <ion-img [src]="noticia.imagenes" [alt]="noticia.titulo" class="news-img"></ion-img>
+          <span class="news-img-overlay"></span>
+        </span>
+        <span class="news-body">
           <span class="news-date">{{ noticia.fecha?.toDate() | date:'shortDate' }}</span>
-          <h3 class="news-title">{{ noticia.titulo }}</h3>
-        </div>
-      </div>
+          <span class="news-title">{{ noticia.titulo }}</span>
+        </span>
+      </button>
     </div>
 
     <!-- Modal noticia -->
@@ -39,11 +39,11 @@
       <ng-template>
         <div class="modal-inner">
           <div class="modal-img-wrap" *ngIf="noticiaSeleccionada?.imagenes">
-            <ion-img [src]="noticiaSeleccionada.imagenes" class="modal-img"></ion-img>
+            <ion-img [src]="noticiaSeleccionada.imagenes" [alt]="noticiaSeleccionada?.titulo" class="modal-img"></ion-img>
             <div class="modal-img-overlay"></div>
           </div>
-          <button class="modal-close-btn" (click)="cerrarModal()">
-            <ion-icon name="close-outline"></ion-icon>
+          <button type="button" class="modal-close-btn" aria-label="Close" (click)="cerrarModal()">
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
           </button>
           <div class="modal-body">
             <span class="news-date">{{ noticiaSeleccionada?.fecha?.toDate() | date:'fullDate' }}</span>
@@ -59,63 +59,61 @@
 
       <!-- Filtros de estilo -->
       <div #scrollContainer class="styles-scroll">
-        <div class="style-chip" *ngFor="let estilo of estilos"
+        <button
+          type="button"
+          class="style-chip"
+          *ngFor="let estilo of estilos"
           [class.style-chip-active]="estiloSeleccionado === estilo.nombre"
+          [attr.aria-pressed]="estiloSeleccionado === estilo.nombre"
           (click)="seleccionarEstilo(estilo)">
-          <div class="style-avatar">
-            <img [src]="estilo.imagen" />
-          </div>
+          <span class="style-avatar">
+            <img [src]="estilo.imagen" alt="" loading="lazy" />
+          </span>
           <span class="style-label">{{ ('STYLE.' + estilo.nombre) | translate }}</span>
+        </button>
+      </div>
+
+      <!-- Loading (skeleton con la forma final del grid) -->
+      <div class="bocetos-grid" *ngIf="cargando" role="status" aria-live="polite" [attr.aria-label]="'SKETCHES.LOADING' | translate">
+        <div class="boceto-tile boceto-tile-skeleton" *ngFor="let n of [1, 2, 3, 4, 5, 6]">
+          <ion-skeleton-text [animated]="true" class="boceto-sk"></ion-skeleton-text>
         </div>
       </div>
 
-      <!-- Loading -->
-      <div class="loading-state" *ngIf="cargando">
-        <ion-spinner name="crescent" class="gold-spinner"></ion-spinner>
-        <span>{{ 'SKETCHES.LOADING' | translate }}</span>
-      </div>
+      <!-- Lista activa: filtrada si hay estilo seleccionado, completa si no -->
+      <ng-container *ngIf="!cargando && (estiloSeleccionado ? bocetosFiltrados : bocetos) as lista">
 
-      <!-- Grid bocetos -->
-      <div class="bocetos-grid" *ngIf="!cargando && !estiloSeleccionado && bocetos.length > 0">
-        <div class="boceto-tile" *ngFor="let boceto of bocetos"
-          (click)="seleccionarBoceto(boceto)">
-          <img [src]="boceto.imagenUrl" alt="boceto" class="boceto-img" />
-          <div class="boceto-overlay"></div>
-          <button class="heart-btn" (click)="toggleFavoritoBoceto(boceto, $event)">
-            <ion-icon [name]="boceto.favorito ? 'heart' : 'heart-outline'"
-              [class.heart-active]="boceto.favorito"></ion-icon>
-          </button>
+        <div class="bocetos-grid" *ngIf="lista.length > 0">
+          <div class="boceto-tile" *ngFor="let boceto of lista">
+            <button type="button" class="boceto-open" aria-label="Open sketch" (click)="seleccionarBoceto(boceto)">
+              <img [src]="boceto.imagenUrl" alt="" class="boceto-img" loading="lazy" />
+              <span class="boceto-overlay"></span>
+            </button>
+            <button
+              type="button"
+              class="heart-btn"
+              [attr.aria-pressed]="boceto.favorito"
+              aria-label="Favorite"
+              (click)="toggleFavoritoBoceto(boceto, $event)">
+              <ion-icon
+                [name]="boceto.favorito ? 'heart' : 'heart-outline'"
+                [class.heart-active]="boceto.favorito"
+                aria-hidden="true"></ion-icon>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Grid bocetos CON filtro (estilo seleccionado) -->
-      <div class="bocetos-grid" *ngIf="!cargando && estiloSeleccionado && bocetosFiltrados.length > 0">
-        <div class="boceto-tile" *ngFor="let boceto of bocetosFiltrados"
-          (click)="seleccionarBoceto(boceto)">
-          <img [src]="boceto.imagenUrl" alt="boceto" class="boceto-img" />
-          <div class="boceto-overlay"></div>
-          <button class="heart-btn" (click)="toggleFavoritoBoceto(boceto, $event)">
-            <ion-icon [name]="boceto.favorito ? 'heart' : 'heart-outline'"
-              [class.heart-active]="boceto.favorito"></ion-icon>
-          </button>
+        <!-- Sin resultados: mensaje según haya filtro o no -->
+        <div class="empty-state" *ngIf="lista.length === 0">
+          <div class="empty-icon-wrap">
+            <ion-icon name="image-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <p class="empty-text">
+            {{ (estiloSeleccionado ? 'SKETCHES.NO_MATCHING' : 'SKETCHES.NO_SKETCHES') | translate }}
+          </p>
         </div>
-      </div>
 
-      <!-- Empty state solo cuando hay filtro activo y no hay resultados -->
-      <div class="empty-state" *ngIf="!cargando && estiloSeleccionado && bocetosFiltrados.length === 0">
-        <div class="empty-icon-wrap">
-          <ion-icon name="image-outline"></ion-icon>
-        </div>
-        <p class="empty-text">{{ 'SKETCHES.NO_MATCHING' | translate }}</p>
-      </div>
-
-      <!-- Empty state general sin filtro -->
-      <div class="empty-state" *ngIf="!cargando && !estiloSeleccionado && bocetos.length === 0">
-        <div class="empty-icon-wrap">
-          <ion-icon name="image-outline"></ion-icon>
-        </div>
-        <p class="empty-text">{{ 'SKETCHES.NO_SKETCHES' | translate }}</p>
-      </div>
+      </ng-container>
 
     </div>
   </div>
@@ -125,20 +123,26 @@
 
     <!-- Toolbar -->
     <div class="detail-toolbar">
-      <button class="back-btn" (click)="volverLista()">
-        <ion-icon name="chevron-back-outline"></ion-icon>
+      <button type="button" class="back-btn" aria-label="Back" (click)="volverLista()">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
       </button>
-      <span class="detail-shop-name">{{ tatuador.nombreTienda }}</span>
-      <button class="heart-btn heart-btn-toolbar"
+      <h1 class="detail-shop-name">{{ tatuador.nombreTienda }}</h1>
+      <button
+        type="button"
+        class="heart-btn heart-btn-toolbar"
+        [attr.aria-pressed]="bocetoSeleccionado.favorito"
+        aria-label="Favorite"
         (click)="toggleFavoritoBoceto(bocetoSeleccionado, $event)">
-        <ion-icon [name]="bocetoSeleccionado.favorito ? 'heart' : 'heart-outline'"
-          [class.heart-active]="bocetoSeleccionado.favorito"></ion-icon>
+        <ion-icon
+          [name]="bocetoSeleccionado.favorito ? 'heart' : 'heart-outline'"
+          [class.heart-active]="bocetoSeleccionado.favorito"
+          aria-hidden="true"></ion-icon>
       </button>
     </div>
 
     <!-- Imagen principal -->
     <div class="detail-img-wrap">
-      <img [src]="bocetoSeleccionado.imagenUrl" alt="boceto" class="detail-img" />
+      <img [src]="bocetoSeleccionado.imagenUrl" [alt]="tatuador.nombreTienda" class="detail-img" />
       <div class="detail-img-overlay"></div>
     </div>
 
@@ -147,14 +151,14 @@
 
       <!-- Avatar + ciudad + estilo -->
       <div class="detail-artist-row">
-        <div class="detail-avatar" [routerLink]="['/tatuador', bocetoSeleccionado.uidTatuador]">
-          <ion-img [src]="avatarUrl" alt="Avatar"></ion-img>
-        </div>
+        <a class="detail-avatar" [routerLink]="['/tatuador', bocetoSeleccionado.uidTatuador]" [attr.aria-label]="tatuador.nombreTienda">
+          <ion-img [src]="avatarUrl" alt=""></ion-img>
+        </a>
         <div class="detail-artist-info">
-          <span class="detail-city" *ngIf="tatuador.ciudad" (click)="abrirMaps(tatuador.ciudad)">
-            <ion-icon name="location-outline"></ion-icon>
+          <button type="button" class="detail-city" *ngIf="tatuador.ciudad" (click)="abrirMaps(tatuador.ciudad)">
+            <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
             {{ tatuador.ciudad }}
-          </span>
+          </button>
           <span class="detail-style" *ngIf="bocetoSeleccionado.estilo?.length">
             {{ 'STYLE.' + bocetoSeleccionado.estilo | translate }}
           </span>

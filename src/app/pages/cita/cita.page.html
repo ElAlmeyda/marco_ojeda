@@ -8,7 +8,7 @@
   <!-- Estado vacío -->
   <div *ngIf="citas.length === 0" class="empty-state">
     <div class="empty-icon-wrap">
-      <ion-icon name="calendar-outline"></ion-icon>
+      <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
     </div>
     <h2 class="empty-title">{{ 'NO_APPOINTMENTS' | translate }}</h2>
     <div class="empty-actions">
@@ -27,8 +27,8 @@
   <div class="appointments-list" *ngIf="citas.length > 0">
     <ion-card *ngFor="let cita of citas" class="appointment-card">
 
-      <!-- Franja de estado superior -->
-      <div class="status-bar"
+      <!-- Franja de estado superior (decorativa; el estado va también en texto) -->
+      <div class="status-bar" aria-hidden="true"
         [class.status-pending]="cita.estado === 'Pendiente'"
         [class.status-accepted]="cita.estado === 'Aceptado'"
         [class.status-edited]="cita.estado === 'Editada'">
@@ -40,8 +40,10 @@
             <span class="label-tag">{{ 'TATTOO_ARTIST' | translate }}</span>
             <ion-card-title class="artist-name">{{ cita.nombreTatuador }}</ion-card-title>
           </div>
-          <button class="whatsapp-btn" *ngIf="cita.tatuador?.telefono" (click)="abrirWhatsapp(cita.tatuador!.telefono!)">
-            <ion-icon name="logo-whatsapp"></ion-icon>
+          <button type="button" class="whatsapp-btn" *ngIf="cita.tatuador?.telefono"
+            aria-label="WhatsApp"
+            (click)="abrirWhatsapp(cita.tatuador!.telefono!)">
+            <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
           </button>
         </div>
       </ion-card-header>
@@ -50,35 +52,35 @@
 
         <!-- Fecha y hora -->
         <div class="info-row date-row" *ngIf="cita.estado !== 'Editada'">
-          <ion-icon name="calendar-outline" class="row-icon"></ion-icon>
+          <ion-icon name="calendar-outline" class="row-icon" aria-hidden="true"></ion-icon>
           <span>{{ cita.dia | date:'dd/MM/yyyy' }} · {{ cita.hora }}</span>
         </div>
         <div class="info-row date-row date-edited" *ngIf="cita.estado === 'Editada'">
-          <ion-icon name="alert-circle-outline" class="row-icon"></ion-icon>
+          <ion-icon name="alert-circle-outline" class="row-icon" aria-hidden="true"></ion-icon>
           <span>{{ 'NEW_DATE' | translate }} {{ cita.dia | date:'dd/MM/yyyy' }} · {{ cita.hora }}</span>
         </div>
 
         <!-- Consulta -->
         <div class="info-row consult-row" *ngIf="cita.consulta">
-          <ion-icon name="chatbubble-outline" class="row-icon"></ion-icon>
+          <ion-icon name="chatbubble-outline" class="row-icon" aria-hidden="true"></ion-icon>
           <span>{{ cita.consulta }}</span>
         </div>
 
         <!-- Tipo / estilo -->
         <div class="info-row" *ngIf="cita.tipo !== 'Piercing'">
-          <ion-icon name="color-palette-outline" class="row-icon"></ion-icon>
+          <ion-icon name="color-palette-outline" class="row-icon" aria-hidden="true"></ion-icon>
           <span>{{ 'STYLE.' + cita.estilo | translate }} · {{ 'APPOINTMENT.' + tipoKey(cita.tipo) | translate }}</span>
         </div>
         <div class="info-row" *ngIf="cita.tipo === 'Piercing'">
-          <ion-icon name="disc-outline" class="row-icon"></ion-icon>
+          <ion-icon name="disc-outline" class="row-icon" aria-hidden="true"></ion-icon>
           <span>{{ cita.tipo }} · {{ 'APPOINTMENT.' + cita.zona | translate }}</span>
         </div>
 
-        <!-- Dirección -->
-        <div class="info-row address-row" *ngIf="cita.direccion" (click)="abrirMaps(cita.direccion)">
-          <ion-icon name="location-outline" class="row-icon"></ion-icon>
+        <!-- Dirección (botón: abre el mapa) -->
+        <button type="button" class="info-row address-row" *ngIf="cita.direccion" (click)="abrirMaps(cita.direccion)">
+          <ion-icon name="location-outline" class="row-icon" aria-hidden="true"></ion-icon>
           <span>{{ cita.direccion }}</span>
-        </div>
+        </button>
 
         <!-- Estado badge -->
         <div class="status-badge-wrap">

@@ -1,66 +1,149 @@
+// ════════════════════════════════════════════════════════
+// MAPA — mapa a pantalla completa + tarjeta del tatuador
+// ════════════════════════════════════════════════════════
+
+:host {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+// El mapa no debe hacer scroll dentro de ion-content
+.map-content {
+  --overflow: hidden;
+}
+
 #map {
-  height: 100%;
   width: 100%;
+  height: 100%;
+  background: var(--ion-background-color);
 }
 
-ion-content {
-  --background: transparent;
-}
-
-// ── Back button ───────────────────────────────────────────
+// ── Botón volver ──────────────────────────────────────────
 .map-back-btn {
   position: absolute;
-  top: calc(var(--ion-safe-area-top) + 14px);
-  left: 14px;
-  z-index: 1000;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(18, 18, 18, 0.75);
-  border: 1px solid rgba(201, 168, 106, 0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  top: 12px;
+  left: 16px;
+  z-index: 1100; // por encima de los paneles del mapa
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  background: var(--ion-card-background);
+  border: 1px solid var(--ion-border-color);
+  border-radius: 50%;
   color: #C9A86A;
-  font-size: 18px;
-  transition: background 0.2s, border-color 0.2s;
+  font-size: 22px;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--ease-out), border-color 0.2s ease;
 
-  &:hover {
-    background: rgba(201, 168, 106, 0.15);
-    border-color: #C9A86A;
+  &:active { transform: scale(0.94); }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 3px;
   }
 }
 
-// ── Artist card ───────────────────────────────────────────
+// ── Tarjeta del tatuador ──────────────────────────────────
 .map-artist-card {
-  position: fixed;
-  bottom: calc(var(--ion-safe-area-bottom) + 16px);
-  left: 14px;
-  right: 14px;
-  z-index: 9999;
-  background: rgba(18, 18, 18, 0.92);
-  border: 1px solid #2E2E2E;
-  border-radius: 16px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  display: flex;
+  position: absolute;
+  z-index: 1100;
+  inset-inline: 12px;
+  bottom: calc(var(--ion-safe-area-bottom, 0px) + 16px);
+  max-width: 496px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 14px;
   align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-  animation: cardSlideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 16px;
+  background: var(--ion-card-background);
+  border: 1px solid var(--ion-border-color);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: card-up 220ms var(--ease-out) both;
 }
 
-@keyframes cardSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
+@keyframes card-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// Cerrar: 28px visibles, 44px de zona táctil
+.map-card-close {
+  -webkit-tap-highlight-color: transparent;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
   }
+}
+
+.map-card-img-wrap {
+  display: block;
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.map-card-body {
+  grid-row: 1;
+  grid-column: 2;
+  padding-right: 28px; // deja sitio al botón de cerrar
+}
+
+.map-card-title { margin: 0; }
+
+// El nombre ahora es un enlace dentro de un h2
+.map-card-name {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active { color: #C9A86A; }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+// CTA a ancho completo bajo la información
+.map-card-cta {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 160ms var(--ease-out);
+
+  &:active { transform: scale(0.98); }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+  }
+}
+
+// ── Movimiento reducido ───────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .map-artist-card { animation: none; }
+
+  .map-back-btn,
+  .map-card-cta { transition: none; }
+
+  .map-back-btn:active,
+  .map-card-cta:active { transform: none; }
 }
