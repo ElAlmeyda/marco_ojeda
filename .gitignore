@@ -37,6 +37,9 @@ yarn-error.log
 # Android local config
 android/local.properties
 
+# Build output de Capacitor/Cordova con claves inyectadas (no versionar)
+android/app/src/main/assets/public/
+
 # IDEs and editors
 .idea/
 .project
