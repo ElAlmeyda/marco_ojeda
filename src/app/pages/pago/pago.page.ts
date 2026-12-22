@@ -5,6 +5,7 @@ import { FirestoreAuthService } from 'src/app/service/firestore-auth.service';
 import { FirestoreService } from 'src/app/service/firestore.service';
 import { CustomerInfo, LOG_LEVEL, Purchases } from '@revenuecat/purchases-capacitor';
 import { TranslateService } from '@ngx-translate/core';
+import { firstValueFrom, take } from 'rxjs';
 
 @Component({
   selector: 'app-pago',
@@ -95,6 +96,8 @@ export class PagoPage implements OnInit {
         return;
       }
 
+      await this.vincularRevenueCat();
+
       try {
         const { customerInfo }: { customerInfo: CustomerInfo } = await Purchases.purchasePackage({
           aPackage: this.selectedPackage
@@ -132,6 +135,23 @@ export class PagoPage implements OnInit {
         }
       }
       this.navCtrl.navigateForward(['/tabs/folder', this.usuarioActual.uid]);
+  }
+
+  /**
+   * Une la compra al usuario de la app (uid) y le pasa a RevenueCat su código de embajador,
+   * para que el webhook de Meowth sepa a qué código va cada pago. Si falla, se compra igual.
+   */
+  private async vincularRevenueCat() {
+    const uid = this.usuarioActual.uid;
+    if (!uid) return;
+    try {
+      await Purchases.logIn({ appUserID: uid });
+      const usuario = await firstValueFrom(this.firestore.getDoc<Usuario>('Usuarios', uid).pipe(take(1)));
+      const codigo = usuario?.codigoSorteo?.trim().toUpperCase();
+      if (codigo) await Purchases.setAttributes({ codigo_embajador: codigo });
+    } catch (e) {
+      console.error('No se ha podido vincular RevenueCat con el usuario:', e);
+    }
   }
 
   async presentToast(msg: string, color: string) {

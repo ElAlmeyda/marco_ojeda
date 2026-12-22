@@ -4,6 +4,7 @@ import { TiendaService } from 'src/app/backend/tienda.service';
 import { Tatuador, Usuario } from 'src/app/model';
 import { FirestoreAuthService } from 'src/app/service/firestore-auth.service';
 import { Geolocation } from '@capacitor/geolocation';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-mapa',
@@ -47,6 +48,17 @@ export class MapaPage implements OnInit {
         return;
       }
 
+      // Si ya hay un script de Google Maps en curso (p. ej. el de index.html), esperamos a que termine
+      const existing = document.querySelector('script[src*="maps.googleapis.com/maps/api/js"]') as HTMLScriptElement | null;
+      if (existing) {
+        existing.addEventListener('load', () => resolve());
+        existing.addEventListener('error', (error) => {
+          console.error('Error cargando Google Maps:', error);
+          reject(error);
+        });
+        return;
+      }
+
       // Creamos el script y lo cargamos
       const script = document.createElement('script');
       script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyD56x_KQnlq6lRZE_KgIw_pUKnNg1w4bi4'; // Reemplaza con tu API Key
@@ -67,6 +79,11 @@ export class MapaPage implements OnInit {
   async ngAfterViewInit() {
     try {
       await this.loadGoogleMaps(); // Esperamos que cargue la API de Google Maps
+
+      // Esperamos a que el estado de autenticación esté resuelto antes de
+      // consultar Firestore, para evitar un "permission-denied" por una
+      // petición que sale antes de que el token de sesión esté listo
+      await firstValueFrom(this.firestroreAuth.stateAuth());
 
       // Obtenemos la ubicación del usuario con alta precisión
       const position = await Geolocation.getCurrentPosition({

@@ -117,6 +117,14 @@ export class TiendaService {
     return this.firestrore.aceptarCita(uidCita, uidTatuador, userId, 'Aceptado');
   }
 
+  proponerCambioCita(cita: Cita, uidCliente: string, diaPropuesto: string, horaPropuesto: string, motivoPropuesta: string){
+    return this.firestrore.proponerCambioCita(cita.uidCita, cita.uidTatuador!, uidCliente, cita.estado || 'Pendiente', diaPropuesto, horaPropuesto, motivoPropuesta);
+  }
+
+  cancelarPropuestaCambio(cita: Cita, uidCliente: string){
+    return this.firestrore.cancelarPropuestaCambio(cita.uidCita, cita.uidTatuador!, uidCliente, cita.estadoAnterior || 'Pendiente');
+  }
+
   getFotosTatuador(estudioId: string){
     return this.firestrore.getFotosTatuador(estudioId);
   }

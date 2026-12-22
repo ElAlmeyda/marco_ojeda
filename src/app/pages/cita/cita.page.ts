@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { AlertController } from '@ionic/angular';
+import { AlertController, ToastController } from '@ionic/angular';
+import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { TiendaService } from 'src/app/backend/tienda.service';
 import { Cita, Tatuador, Usuario } from 'src/app/model';
@@ -22,7 +23,7 @@ export class CitaPage implements OnInit {
 
   tatuador: Tatuador | undefined;
 
-  constructor(public firestroreAuth: FirestoreAuthService, public translate: TranslateService, public tiendaService: TiendaService, private alertController: AlertController) {
+  constructor(public firestroreAuth: FirestoreAuthService, public translate: TranslateService, public tiendaService: TiendaService, private alertController: AlertController, private toastController: ToastController, private router: Router) {
     this.firestroreAuth.stateAuth().subscribe(async res => {
       if (res != null) {
         this.usuario.uid = res.uid;
@@ -128,6 +129,51 @@ export class CitaPage implements OnInit {
     return this.tiendaService.aceptarCita(cita.uidCita, cita.uidTatuador!, this.usuario.uid);
   }
 
+  proponerCambio(cita: Cita) {
+    this.router.navigate(['/proponer-cambio', cita.uidCita]);
+  }
+
+  async cancelarPropuestaCambio(cita: Cita) {
+    const header = await this.translate.get('CANCEL_PROPOSAL_CONFIRM_HEADER').toPromise();
+    const message = await this.translate.get('CANCEL_PROPOSAL_CONFIRM_MESSAGE').toPromise();
+    const cancelText = await this.translate.get('CANCEL').toPromise();
+    const confirmText = await this.translate.get('CANCEL_PROPOSAL').toPromise();
+
+    const alert = await this.alertController.create({
+      header,
+      message,
+      buttons: [
+        {
+          text: cancelText,
+          role: 'cancel',
+          cssClass: 'secondary'
+        },
+        {
+          text: confirmText,
+          handler: async () => {
+            try {
+              await this.tiendaService.cancelarPropuestaCambio(cita, this.usuario.uid);
+              const msg = await this.translate.get('PROPOSAL_CANCELLED').toPromise();
+              this.presentToast(msg);
+            } catch (error) {
+              console.error('Error al cancelar la propuesta:', error);
+            }
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
+  async presentToast(message: string) {
+    const toast = await this.toastController.create({
+      message,
+      duration: 2500,
+      position: 'bottom'
+    });
+    await toast.present();
+  }
 
   abrirMaps(direccion: string) {
     const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccion)}`;

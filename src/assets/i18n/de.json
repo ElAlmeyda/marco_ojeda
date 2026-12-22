@@ -50,7 +50,9 @@
     "NOT_RECEIVED": "Keine E-Mail erhalten?",
     "RESEND_EMAIL": "E-Mail erneut senden",
     "ALREADY_VERIFIED": "Ich habe meine E-Mail bereits verifiziert",
-    "DANGER_ZONE": "Unwiderrufliche Aktionen"
+    "DANGER_ZONE": "Unwiderrufliche Aktionen",
+    "EMAIL": "E-Mail",
+    "SECURITY": "Sicherheit"
   },
   "FAVS": {
     "LOGIN_REQUIRED": "Melde dich an, um Lieblingstätowierer zu haben",
@@ -67,7 +69,9 @@
   },
   "CLOSE": "Schließen",
   "PLAN": {
-    "NO_ADS": "Werbefreier Plan"
+    "NO_ADS": "Werbefreier Plan",
+    "ONE_MONTH": "1 Monat",
+    "PER_MONTH": "/ Monat"
   },
   "SUBSCRIPTION": {
     "RENEWAL": "Dein Abonnement verlängert sich automatisch zum gleichen Preis und Zeitraum, bis du es im Play Store oder App Store kündigst. Du akzeptierst unsere",
@@ -81,7 +85,11 @@
   "PRE_CONSULTATION": "Vorberatung",
   "BOOK_APPOINTMENT": "Termin buchen",
   "NO_PHOTOS": "Keine Fotos zum Anzeigen.",
-  "EVENTS": "Veranstaltungen",
+  "EVENTS": {
+    "TITLE": "Veranstaltungen",
+    "NO_EVENTS": "Keine Veranstaltungen verfügbar",
+    "NO_ARTISTS": "Keine Tätowierer bei dieser Veranstaltung"
+  },
   "REVIEWS": "Bewertungen",
   "NO_REVIEWS": "Dieser Tätowierer hat noch keine Bewertungen.",
   "LEAVE_REVIEW": "Bewertung hinterlassen",
@@ -157,6 +165,7 @@
     "BOOK": "Termin buchen",
     "NEXT": "Weiter",
     "NO_HOURS": "Keine verfügbaren Zeiten",
+    "NO_SCHEDULE": "Dieser Tätowierer hat noch keinen verfügbaren Terminplan, um einen Termin zu buchen.",
     "USER_NAME": "Dein Name",
     "USER_PHONE": "Deine Telefonnummer",
     "USER_EMAIL": "Deine E-Mail",
@@ -183,7 +192,8 @@
     "APPOINTMENT_TYPE": "Terminart:",
     "STYLES": "Stile:",
     "ZONE": "In welcher Zone:",
-    "COMMENTS": "Zusätzliche Kommentare:"
+    "COMMENTS": "Zusätzliche Kommentare:",
+    "SELECT_WORKER": "Wähle einen Tätowierer aus"
   },
   "NOTICIA": "Neuigkeit",
   "COMMENT_PLACEHOLDER": "Schreibe deine Meinung...",
@@ -419,8 +429,8 @@
     "AND": " und die ",
     "PRIVACY_POLICY": "Datenschutzrichtlinie"
   },
-  "TERMS_TITLE": "Nutzungsbedingungen und Datenschutzrichtlinie von iTattoo",
-  "TERMS_INTRO": "Durch die Nutzung unserer Anwendung bestätigst du, dass du über 18 Jahre alt bist und die Nutzungsbedingungen und Datenschutzrichtlinie von iTattoo akzeptierst. Die vollständige Version kannst du in den App-Einstellungen einsehen.",
+  "TERMS_TITLE": "Nutzungsbedingungen und Datenschutzrichtlinie von isInk",
+  "TERMS_INTRO": "Durch die Nutzung unserer Anwendung bestätigst du, dass du über 18 Jahre alt bist und die Nutzungsbedingungen und Datenschutzrichtlinie von isInk akzeptierst. Die vollständige Version kannst du in den App-Einstellungen einsehen.",
   "TERMS_KEY_POINTS": "Hauptpunkte:",
   "TERMS_POINT_1": "Du musst über 18 Jahre alt sein, um die App zu nutzen.",
   "TERMS_POINT_2": "Die Informationen in deinem Profil sind für Tätowierer sichtbar, bei denen du Termine buchst.",
@@ -431,11 +441,11 @@
   "TERMS_POINT_3D": "Pornografische, obszöne oder unangemessene Inhalte hinzuzufügen.",
   "TERMS_POINT_3E": "Material anderer Personen ohne deren Zustimmung hochzuladen.",
   "TERMS_POINT_3F": "Jede Form von Hassrede, einschließlich rassistischer, fremdenfeindlicher oder diskriminierender Beleidigungen.",
-  "TERMS_POINT_4": "iTattoo wird mit den Behörden bei jeder auf der Plattform festgestellten illegalen Aktivität zusammenarbeiten.",
-  "TERMS_POINT_5": "iTattoo wird deine persönlichen Daten ohne deine Zustimmung nicht an Dritte verkaufen oder weitergeben, es sei denn, es besteht eine gesetzliche Verpflichtung.",
+  "TERMS_POINT_4": "isInk wird mit den Behörden bei jeder auf der Plattform festgestellten illegalen Aktivität zusammenarbeiten.",
+  "TERMS_POINT_5": "isInk wird deine persönlichen Daten ohne deine Zustimmung nicht an Dritte verkaufen oder weitergeben, es sei denn, es besteht eine gesetzliche Verpflichtung.",
   "LEGAL_OWNER": "Dario Almeida",
   "LEGAL_INFO": "selbstständiger Unternehmer, registriert in Spanien. Für rechtliche Anfragen: almeyda.dw.studio@gmail.com.",
-  "LEGAL_APP_DESC": "iTattoo ist eine Anwendung, die Kunden mit Tätowierprofis verbindet, um die Suche, Terminbuchung und Verwaltung des Tätowierprozesses sicher und professionell zu erleichtern.",
+  "LEGAL_APP_DESC": "isInk ist eine Anwendung, die Kunden mit Tätowierprofis verbindet, um die Suche, Terminbuchung und Verwaltung des Tätowierprozesses sicher und professionell zu erleichtern.",
   "SUMMARY": "Zusammenfassung",
   "SUMMARY_AGE": "Die App ist nur für Personen über 18 Jahre.",
   "SUMMARY_CONTENT_RESPONSIBILITY": "Wir sind nicht verantwortlich für die Inhalte, die du veröffentlichst, können sie aber entfernen, wenn sie gegen diese Bedingungen verstoßen.",
@@ -443,7 +453,7 @@
   "SUMMARY_COMMUNITY_RULES": "Die Nutzung der App setzt die Akzeptanz dieser Bedingungen und der Verhaltensregeln voraus.",
   "SUMMARY_PRIVACY_POLICY": "Lies unsere Datenschutzrichtlinie, um zu erfahren, wie wir deine Daten behandeln.",
   "LEGAL_SECTION": "Rechtliche Bedingungen",
-  "WHO_CAN_USE": "Wer kann iTattoo nutzen?",
+  "WHO_CAN_USE": "Wer kann isInk nutzen?",
   "WHO_CAN_USE_DESC": "Nur Personen über 18 Jahre oder Personen, die in ihrem Land volljährig sind, können die App nutzen. Bei der Registrierung erklärst du, dass du diese Voraussetzung erfüllst.",
   "USER_GUARANTEE": "Du garantierst, dass die von dir angegebenen Informationen wahrheitsgemäß sind und dass du die App respektvoll und gesetzeskonform nutzen wirst.",
   "ALLOWED_CONTENT": "Erlaubte Nutzung",
@@ -468,11 +478,11 @@
   "ABUSE_1": "Wir behalten uns das Recht vor, Konten mit Aktivitäten, die gegen diese Bedingungen verstoßen, zu sperren oder zu löschen.",
   "ABUSE_2": "Wir werden mit den zuständigen Behörden bei auf der Plattform festgestellten illegalen Verhaltensweisen zusammenarbeiten.",
   "DISCLAIMER": "Haftungsbeschränkung",
-  "DISCLAIMER_DESC": "iTattoo erleichtert die Verbindung zwischen Kunden und Fachleuten, ist aber kein Teil der Beziehung zwischen beiden. Wir übernehmen keine Verantwortung für das Verhalten der Nutzer, das Ergebnis der durchgeführten Tätowierungen oder Vereinbarungen zwischen Kunden und Tätowierern. Diese Einschränkung berührt nicht die Haftung für grobe Fahrlässigkeit oder Verhaltensweisen, die gesetzlich nicht eingeschränkt werden können.",
+  "DISCLAIMER_DESC": "isInk erleichtert die Verbindung zwischen Kunden und Fachleuten, ist aber kein Teil der Beziehung zwischen beiden. Wir übernehmen keine Verantwortung für das Verhalten der Nutzer, das Ergebnis der durchgeführten Tätowierungen oder Vereinbarungen zwischen Kunden und Tätowierern. Diese Einschränkung berührt nicht die Haftung für grobe Fahrlässigkeit oder Verhaltensweisen, die gesetzlich nicht eingeschränkt werden können.",
   "MODIFICATION_TERMS": "Änderungen der Bedingungen",
   "MODIFICATION_TERMS_DESC": "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern, mit einer Ankündigung von mindestens 14 Tagen über die App oder per E-Mail.",
   "LAST_UPDATE": "Letzte Aktualisierung: 26. Juni 2025.",
-  "PRIVACY_INTRO": "Willkommen bei der Datenschutzrichtlinie von <strong>iTattoo</strong>. Diese Richtlinie erklärt, welche Daten wir erheben, wie wir sie verwenden, mit wem wir sie teilen und welche Rechte du als Nutzer hast. Die Einhaltung richtet sich nach der Datenschutz-Grundverordnung (DSGVO, EU 2016/679) und den geltenden spanischen Rechtsvorschriften.",
+  "PRIVACY_INTRO": "Willkommen bei der Datenschutzrichtlinie von <strong>isInk</strong>. Diese Richtlinie erklärt, welche Daten wir erheben, wie wir sie verwenden, mit wem wir sie teilen und welche Rechte du als Nutzer hast. Die Einhaltung richtet sich nach der Datenschutz-Grundverordnung (DSGVO, EU 2016/679) und den geltenden spanischen Rechtsvorschriften.",
   "PRIVACY_SECTION_1_TITLE": "1. Verantwortlicher für die Datenverarbeitung",
   "PRIVACY_SECTION_1_TEXT": "<strong>Dario Almeida</strong>, selbstständiger Unternehmer, registriert in Spanien. Zur Ausübung deiner Rechte oder für rechtliche Anfragen: almeyda.dw.studio@gmail.com.",
   "PRIVACY_SECTION_2_TITLE": "2. Daten, die wir erheben",
@@ -489,7 +499,7 @@
   "PRIVACY_SECTION_4_TITLE": "4. Rechtliche Grundlage der Verarbeitung",
   "PRIVACY_SECTION_4_TEXT": "Wir verarbeiten deine Daten auf folgenden Rechtsgrundlagen: (a) Vertragserfüllung: zur Erbringung der App-Dienste. (b) Einwilligung: für Push-Benachrichtigungen und Gesundheitsdaten — du kannst diese jederzeit widerrufen. (c) Gesetzliche Verpflichtung: zur Erfüllung steuerlicher oder rechtlicher Anforderungen. (d) Berechtigte Interessen: zur Verbesserung der App und zur Betrugsprävention.",
   "PRIVACY_SECTION_5_TITLE": "5. Geolokalisierungsdaten",
-  "PRIVACY_SECTION_5_TEXT": "Wenn du Standortberechtigungen erteilst, verwendet iTattoo deine Koordinaten, um dir nahegelegene Tätowierer anzuzeigen. Wir geben deinen Standort nicht an Dritte weiter. Du kannst diese Berechtigung jederzeit in den Einstellungen deines Geräts widerrufen.",
+  "PRIVACY_SECTION_5_TEXT": "Wenn du Standortberechtigungen erteilst, verwendet isInk deine Koordinaten, um dir nahegelegene Tätowierer anzuzeigen. Wir geben deinen Standort nicht an Dritte weiter. Du kannst diese Berechtigung jederzeit in den Einstellungen deines Geräts widerrufen.",
   "PRIVACY_SECTION_6_TITLE": "6. Verwendung deiner Informationen",
   "PRIVACY_SECTION_6_TEXT": "Wir verwenden deine Daten für:",
   "PRIVACY_SECTION_6_POINT_1": "Die Bereitstellung der Such- und Buchungsdienste für Tätowierer.",
@@ -510,8 +520,65 @@
   "PRIVACY_SECTION_11_TEXT_1": "Einige unserer Anbieter (wie Google/Firebase) können Daten auf Servern außerhalb des Europäischen Wirtschaftsraums verarbeiten.",
   "PRIVACY_SECTION_11_TEXT_2": "In diesen Fällen stellen wir sicher, dass angemessene Garantien gemäß der DSGVO bestehen: Standardvertragsklauseln oder andere von der Europäischen Kommission anerkannte Mechanismen.",
   "PRIVACY_SECTION_12_TITLE": "12. Minderjährige",
-  "PRIVACY_SECTION_12_TEXT": "iTattoo richtet sich ausschließlich an Personen über 18 Jahre. Wir erheben wissentlich keine Daten von Minderjährigen. Wenn wir feststellen, dass ein Nutzer minderjährig ist, werden wir sein Konto und seine Daten löschen.",
+  "PRIVACY_SECTION_12_TEXT": "isInk richtet sich ausschließlich an Personen über 18 Jahre. Wir erheben wissentlich keine Daten von Minderjährigen. Wenn wir feststellen, dass ein Nutzer minderjährig ist, werden wir sein Konto und seine Daten löschen.",
   "PRIVACY_SECTION_13_TITLE": "13. Änderungen dieser Richtlinie",
   "PRIVACY_SECTION_13_TEXT": "Wir können diese Richtlinie gelegentlich aktualisieren. Wir werden dich über relevante Änderungen über die App oder per E-Mail informieren. Die neueste Version ist immer in der App verfügbar.",
-  "PRIVACY_LAST_UPDATED": "Letzte Aktualisierung: 26. Juni 2025."
+  "PRIVACY_LAST_UPDATED": "Letzte Aktualisierung: 26. Juni 2025.",
+  "APPOINTMENT_STATUS": {
+    "Pendiente": "Ausstehend",
+    "Aceptado": "Akzeptiert",
+    "Editada": "Bearbeitet",
+    "CambioPropuesto": "Änderung vorgeschlagen"
+  },
+  "MAP": {
+    "VIEW_PROFILE": "Profil ansehen"
+  },
+  "PROFILE": {
+    "STYLES": "Stile"
+  },
+  "ALERT": {
+    "EMAIL_VERIFIED_HEADER": "E-Mail verifiziert!",
+    "ERROR": "Fehler",
+    "OK": "OK",
+    "SUCCESS": "Erfolg!"
+  },
+  "OFFERS": {
+    "BADGE": "Angebot",
+    "NO_OFFERS": "Keine Angebote verfügbar",
+    "TITLE": "Angebote"
+  },
+  "PAYMENT": {
+    "SELECT_PLAN_FIRST": "Wähle zuerst einen Plan aus",
+    "SUCCESS_PURCHASE": "Kauf erfolgreich abgeschlossen!"
+  },
+  "RESET_PASSWORD": {
+    "ERROR_MESSAGE": "Das Passwort konnte nicht zurückgesetzt werden. Bitte versuche es erneut.",
+    "SUCCESS_MESSAGE": "Dein Passwort wurde erfolgreich zurückgesetzt."
+  },
+  "VALIDATE_EMAIL": {
+    "ERROR_MESSAGE": "Die E-Mail konnte nicht verifiziert werden: {{errorMsg}}",
+    "SUCCESS_MESSAGE": "Deine E-Mail wurde erfolgreich verifiziert."
+  },
+  "EXPLORAR": "Entdecken",
+  "INFO": "Info",
+  "PHOTOS": "Fotos",
+  "SKETCHES": {
+    "LOADING": "Skizzen werden geladen"
+  },
+  "PROPOSE_CHANGE": "Änderung vorschlagen",
+  "CANCEL_PROPOSAL": "Vorschlag stornieren",
+  "PROPOSED_DATE": "Vorgeschlagenes Datum",
+  "PROPOSAL_PENDING_INFO": "Wir haben deinen Änderungsvorschlag gesendet. Wir informieren dich, sobald der Tätowierer antwortet.",
+  "PROPOSAL_SENT_SUCCESS": "Vorschlag erfolgreich gesendet",
+  "PROPOSAL_CANCELLED": "Vorschlag storniert",
+  "CANCEL_PROPOSAL_CONFIRM_HEADER": "Vorschlag stornieren",
+  "CANCEL_PROPOSAL_CONFIRM_MESSAGE": "Möchtest du den Terminänderungsvorschlag wirklich stornieren?",
+  "RESCHEDULE_TITLE": "Terminänderung vorschlagen",
+  "RESCHEDULE_CURRENT_APPOINTMENT": "Aktueller Termin",
+  "RESCHEDULE_NEW_DATE": "Neues Datum",
+  "RESCHEDULE_NEW_HOUR": "Neue Uhrzeit",
+  "RESCHEDULE_REASON_LABEL": "Grund für die Änderung",
+  "RESCHEDULE_REASON_PLACEHOLDER": "Erkläre dem Tätowierer, warum du den Termin ändern musst...",
+  "RESCHEDULE_SUBMIT": "Vorschlag senden",
+  "RESCHEDULE_REASON_REQUIRED": "Wähle eine Uhrzeit und gib den Grund für die Änderung an"
 }

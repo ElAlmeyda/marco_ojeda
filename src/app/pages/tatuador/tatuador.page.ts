@@ -523,7 +523,7 @@ export class TatuadorPage implements OnInit {
   }
 
   async compartirPerfil() {
-    const enlace = `https://itattoo-9f978.web.app/tatuador/${this.usuario.uid}`;
+    const enlace = `https://isink.web.app/tatuador/${this.usuario.uid}`;
     await Clipboard.write({ string: enlace });
     const toast = await this.toastCtrl.create({
       message: '🔗 Enlace copiado al portapapeles',

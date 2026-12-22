@@ -4,5 +4,38 @@
     left: 0;
     right: 0;
     z-index: 1000;
-    
+
+}
+
+// El logo del primer tab se pinta con el mismo color (currentColor) que
+// el resto de ion-icon de la tab-bar, en vez de usar un PNG con sus
+// propios colores fijos que no cambian al seleccionar/deseleccionar.
+// icon.png tiene bastante margen transparente alrededor del dibujo
+// (el trazo visible ocupa ~60% del ancho y ~73% del alto del PNG), así
+// que con mask-size: contain en una caja de 24px el dibujo queda
+// visualmente mucho más chico que los ion-icon de al lado. Se agranda
+// la caja para que el trazo visible iguale el tamaño percibido (~24px).
+.tab-logo-icon {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    background-color: currentColor;
+    -webkit-mask-image: url('/assets/icon/icon.png');
+    mask-image: url('/assets/icon/icon.png');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+// Avatar del usuario en el tab de perfil: mismo tamaño que el resto
+// de iconos de la tab-bar (24px) para que ninguno destaque. ion-avatar
+// trae su propio tamaño por defecto (64px) definido en su :host interno,
+// que gana por sobre un simple width/height desde afuera: hace falta
+// !important para pisarlo.
+.tab-avatar-icon {
+    width: 24px !important;
+    height: 24px !important;
 }

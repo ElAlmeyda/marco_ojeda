@@ -112,16 +112,14 @@ export class FolderPage implements OnInit {
               tatuador.latitude,
               tatuador.longitude
             );
-            console.log("Distancia",tatuador.distancia);
-            console.log("Nombre",tatuador.nombreTienda);
           } else {
             tatuador.distancia = null;
           }
-
-          // Obtener la primera foto como promesa
+          // Obtener la primera foto
           this.tiendaService.getAvataresDeTatuador(tatuador.uid).subscribe(fotos => {
-            tatuador.avatar = fotos ?? ''; 
+            tatuador.avatar = fotos ?? '';
           });
+
           return tatuador;
         })
       );
@@ -131,15 +129,8 @@ export class FolderPage implements OnInit {
 
       // Filtrar listas
       this.cerca = this.filtrarTatuadoresCercanos(tatuadoresConDistancia).slice(0, 10);
-
-      // 2️⃣ TOP 10 POR VALORACIÓN (dentro de los cercanos)
       this.valoracion = this.ordenarPorValoracionYDistancia(tatuadoresConDistancia).slice(0, 10);
-
-      // 3️⃣ TOP 10 RECOMENDADOS
-      this.recomendado = this.filtrarTatuadoresRecomendados(tatuadoresConDistancia)
-        .slice(0, 10);
-
-      console.log('Tatuadores cercanos:', this.cerca);
+      this.recomendado = this.filtrarTatuadoresRecomendados(tatuadoresConDistancia).slice(0, 10);
 
     } catch (error) {
       console.error('Error cargando tatuadores:', error);
@@ -253,11 +244,7 @@ export class FolderPage implements OnInit {
       );
 
     } else {
-      const todos = [...this.cerca, ...this.valoracion, ...this.recomendado];
-      this.resultadosBusqueda = todos.filter(
-        (t, index, self) =>
-        index === self.findIndex(s => s.uid === t.uid)
-      );
+      this.resultadosBusqueda = [];
     }
   }
 

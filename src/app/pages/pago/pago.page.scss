@@ -1,39 +1,52 @@
+// ════════════════════════════════════════════════════════
+// PREMIUM / SUSCRIPCIÓN — hero, planes y pie fijo
+// ════════════════════════════════════════════════════════
+
+:host {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+button { font-family: inherit; }
+
 // ── Toolbar ───────────────────────────────────────────────
 .pay-toolbar {
   --background: var(--ion-background-color);
   --border-color: transparent;
+  padding-top: var(--ion-safe-area-top);
   padding-inline: 10px;
 }
 
 .pay-close-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--ion-card-background);
-  border: 1px solid var(--ion-border-color);
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
+  border: none;
+  color: #C9A86A;
+  font-size: 24px;
   cursor: pointer;
-  color: #808080;
-  font-size: 18px;
-  margin-left: 4px;
-  transition: border-color 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease;
 
-  &:hover {
-    border-color: #B14A44;
-    color: #B14A44;
+  &:active { opacity: 0.6; }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: -4px;
+    border-radius: 10px;
   }
 }
 
-// ── Page wrapper ──────────────────────────────────────────
+// ── Contenedor ────────────────────────────────────────────
 .pay-wrapper {
   padding: 8px 20px 32px;
   max-width: 480px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
 }
 
 // ── Hero ──────────────────────────────────────────────────
@@ -42,8 +55,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-top: 12px;
-  gap: 6px;
+  gap: 8px;
 }
 
 .pay-hero-icon {
@@ -51,190 +63,107 @@
   height: 72px;
   border-radius: 50%;
   border: 2px solid #C9A86A;
+  background: rgba(201, 168, 106, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 8px;
-  background: var(--ion-card-background);
 
-  ion-icon {
-    font-size: 32px;
-    color: #C9A86A;
-  }
+  ion-icon { font-size: 32px; color: #C9A86A; }
 }
 
 .pay-title {
+  margin: 4px 0 0;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--ion-text-color);
-  margin: 2px 0 0;
+  line-height: 1.25;
   letter-spacing: 0.01em;
-  line-height: 1.2;
+  color: var(--ion-text-color);
 }
 
 .pay-subtitle {
-  font-size: 0.88rem;
-  color: #808080;
-  line-height: 1.5;
-  margin: 4px 0 0;
-  max-width: 300px;
-}
-
-// ── Plans list ────────────────────────────────────────────
-.plans-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.plan-card {
-  background: var(--ion-card-background);
-  border-radius: 14px;
-  border: 1px solid var(--ion-border-color);
-  padding: 16px 16px 16px 18px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
-
-  &:hover {
-    border-color: rgba(201, 168, 106, 0.4);
-  }
-
-  &.plan-card-active {
-    border-color: #C9A86A;
-    background: rgba(201, 168, 106, 0.06);
-  }
-}
-
-.plan-check {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid var(--ion-border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: border-color 0.2s, background 0.2s;
-
-  ion-icon {
-    font-size: 13px;
-    color: transparent;
-    transition: color 0.2s;
-  }
-
-  &.plan-check-active {
-    border-color: #C9A86A;
-    background: #C9A86A;
-
-    ion-icon { color: #121212; }
-  }
-}
-
-.plan-info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.plan-name {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--ion-text-color);
   margin: 0;
-}
-
-.plan-features {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.plan-feature-row {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.8rem;
+  max-width: 34ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
   color: #808080;
 }
 
-.feature-icon {
-  font-size: 13px;
-  color: #44E283;
-  flex-shrink: 0;
+// ── Planes ────────────────────────────────────────────────
+.plan-card {
+  min-height: 72px;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 160ms var(--ease-out);
+
+  &:active { transform: scale(0.98); }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { border-color: rgba(201, 168, 106, 0.4); }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+  }
 }
 
-.plan-price-block {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  flex-shrink: 0;
-  gap: 1px;
+.plan-name { margin: 0; }
+
+// El texto secundario del precio sube de contraste (#3A3A3A casi no se leía)
+.plan-duration { color: #808080; }
+
+// ── Pie fijo ──────────────────────────────────────────────
+.pay-footer-wrap {
+  box-shadow: none;
+
+  &::before { display: none; } // quita la sombra superior de ion-footer
 }
 
-.plan-price {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #C9A86A;
-}
-
-.plan-period {
-  font-size: 0.72rem;
-  color: #808080;
-  font-weight: 500;
-}
-
-.plan-duration {
-  font-size: 0.68rem;
-  color: #3A3A3A;
-  margin-top: 2px;
-}
-
-// ── Legal ─────────────────────────────────────────────────
 .pay-legal-block {
-  padding: 0 4px;
+  padding: 14px 20px calc(var(--ion-safe-area-bottom, 0px) + 16px);
+  background: var(--ion-card-background);
+  border-top: 1px solid var(--ion-border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
 }
 
 .pay-legal {
-  font-size: 0.7rem;
-  color: #808080;
-  line-height: 1.5;
-  text-align: center;
   margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  text-align: center;
+  color: #808080; // antes #3A3A3A: no cumplía contraste legible
 }
 
 .pay-legal-link {
-  color: #C9A86A;
-  text-decoration: underline;
-  text-decoration-color: rgba(201, 168, 106, 0.4);
-  transition: color 0.2s;
+  display: inline-block;
+  padding: 2px 0; // más fácil de acertar con el dedo
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
 }
 
-// ── CTA ───────────────────────────────────────────────────
 .pay-cta-btn {
-  width: 100%;
-  height: 50px;
-  background: #C9A86A;
-  color: #121212;
-  border: none;
-  border-radius: 14px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: opacity 0.2s, transform 0.15s;
-  margin-top: 8px;
+  -webkit-tap-highlight-color: transparent;
 
-  &:hover { opacity: 0.9; }
-  &:active { transform: scale(0.98); }
-
-  &:disabled {
-    background: var(--ion-border-color);
-    color: #808080;
-    cursor: not-allowed;
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 3px;
   }
+}
+
+// ── Movimiento reducido ───────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+  .plan-card,
+  .pay-cta-btn,
+  .pay-close-btn { transition: none; }
+
+  .plan-card:active,
+  .pay-cta-btn:active { transform: none; }
 }

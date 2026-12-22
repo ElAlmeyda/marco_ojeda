@@ -68,7 +68,12 @@
           </ion-select>
         </div>
 
-        <div class="form-block" *ngIf="fechasDisponibles.length > 0 && tipo">
+        <div class="no-schedule-msg" *ngIf="tipo && sinHorarioConfigurado">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>{{ 'APPOINTMENT.NO_SCHEDULE' | translate }}</span>
+        </div>
+
+        <div class="form-block" *ngIf="fechasDisponibles.length > 0 && tipo && !sinHorarioConfigurado">
           <div class="datetime-wrap">
             <ion-datetime
               presentation="date"
@@ -82,8 +87,13 @@
           </div>
         </div>
 
-        <div class="form-block" *ngIf="horasLibres.length > 0">
-          <div class="chips-scroll" #scrollContainer>
+        <div class="event-warning-banner" *ngIf="eventoActivo">
+          <ion-icon name="airplane-outline"></ion-icon>
+          <span>{{ 'TATTOOIST.EVENT_WARNING' | translate: { ciudad: eventoActivo.ciudad } }}</span>
+        </div>
+
+        <div class="form-block" *ngIf="tipo && fechaSeleccionada && horasConsultadas">
+          <div class="chips-scroll" #scrollContainer *ngIf="horasLibres.length > 0">
             <button
               class="hour-chip"
               [class.hour-chip-active]="horaSeleccionada === hora"
@@ -92,7 +102,7 @@
               {{ hora }}
             </button>
           </div>
-          <div class="no-hours-msg" *ngIf="!horasLibres">
+          <div class="no-hours-msg" *ngIf="horasLibres.length === 0">
             <ion-icon name="time-outline"></ion-icon>
             <span>{{ 'APPOINTMENT.NO_HOURS' | translate }}</span>
           </div>

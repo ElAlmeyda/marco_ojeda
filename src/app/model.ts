@@ -65,6 +65,10 @@ export interface Cita {
     consulta?: string;
     duracion: number;      // duración real en minutos
     descanso: number;
+    diaPropuesto?: string;
+    horaPropuesto?: string;
+    motivoPropuesta?: string;
+    estadoAnterior?: string;
 }
 
 export interface Resena {

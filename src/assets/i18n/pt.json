@@ -50,7 +50,9 @@
     "NOT_RECEIVED": "Não recebeste o e-mail?",
     "RESEND_EMAIL": "Reenviar e-mail",
     "ALREADY_VERIFIED": "Já verifiquei o meu e-mail",
-    "DANGER_ZONE": "Ações irreversíveis"
+    "DANGER_ZONE": "Ações irreversíveis",
+    "EMAIL": "E-mail",
+    "SECURITY": "Segurança"
   },
   "FAVS": {
     "LOGIN_REQUIRED": "Inicia sessão para poder ter tatuadores favoritos",
@@ -67,7 +69,9 @@
   },
   "CLOSE": "Fechar",
   "PLAN": {
-    "NO_ADS": "Plano Sem Anúncios"
+    "NO_ADS": "Plano Sem Anúncios",
+    "ONE_MONTH": "1 mês",
+    "PER_MONTH": "/ mês"
   },
   "SUBSCRIPTION": {
     "RENEWAL": "A tua subscrição será renovada automaticamente pelo mesmo preço e período, até que a canceles na Play Store ou App Store. Estarás a aceitar os nossos",
@@ -81,7 +85,11 @@
   "PRE_CONSULTATION": "Consulta Prévia",
   "BOOK_APPOINTMENT": "Marcar Consulta",
   "NO_PHOTOS": "Não tem fotos para mostrar.",
-  "EVENTS": "Eventos",
+  "EVENTS": {
+    "TITLE": "Eventos",
+    "NO_EVENTS": "Não há eventos disponíveis",
+    "NO_ARTISTS": "Não há tatuadores neste evento"
+  },
   "REVIEWS": "Avaliações",
   "NO_REVIEWS": "Este tatuador ainda não tem avaliações.",
   "LEAVE_REVIEW": "Deixa a tua avaliação",
@@ -157,6 +165,7 @@
     "BOOK": "Marcar consulta",
     "NEXT": "Seguinte",
     "NO_HOURS": "Não há horas disponíveis",
+    "NO_SCHEDULE": "Este tatuador ainda não tem horário disponível para marcar uma consulta.",
     "USER_NAME": "O seu nome",
     "USER_PHONE": "O seu telefone",
     "USER_EMAIL": "O seu e-mail",
@@ -183,7 +192,8 @@
     "APPOINTMENT_TYPE": "Tipo de consulta:",
     "STYLES": "Estilos:",
     "ZONE": "Em que zona:",
-    "COMMENTS": "Comentários adicionais:"
+    "COMMENTS": "Comentários adicionais:",
+    "SELECT_WORKER": "Selecione um tatuador"
   },
   "NOTICIA": "Notícia",
   "COMMENT_PLACEHOLDER": "Escreve a tua opinião...",
@@ -419,8 +429,8 @@
     "AND": " e a ",
     "PRIVACY_POLICY": "Política de privacidade"
   },
-  "TERMS_TITLE": "Termos de Utilização e Política de Privacidade do iTattoo",
-  "TERMS_INTRO": "Ao usar a nossa aplicação, confirmas que tens mais de 18 anos e aceitas os Termos de Utilização e a Política de Privacidade do iTattoo. Podes consultar a versão completa nas definições da app.",
+  "TERMS_TITLE": "Termos de Utilização e Política de Privacidade do isInk",
+  "TERMS_INTRO": "Ao usar a nossa aplicação, confirmas que tens mais de 18 anos e aceitas os Termos de Utilização e a Política de Privacidade do isInk. Podes consultar a versão completa nas definições da app.",
   "TERMS_KEY_POINTS": "Pontos principais:",
   "TERMS_POINT_1": "Tens de ter mais de 18 anos para usar a app.",
   "TERMS_POINT_2": "A informação do teu perfil será visível para os tatuadores com quem marcares consultas.",
@@ -431,11 +441,11 @@
   "TERMS_POINT_3D": "Adicionar conteúdo pornográfico, obsceno ou inapropriado.",
   "TERMS_POINT_3E": "Carregar material de outras pessoas sem o seu consentimento.",
   "TERMS_POINT_3F": "Qualquer forma de discurso de ódio, incluindo insultos racistas, xenófobos ou discriminatórios.",
-  "TERMS_POINT_4": "O iTattoo colaborará com as autoridades perante qualquer atividade ilegal detetada na plataforma.",
-  "TERMS_POINT_5": "O iTattoo não venderá nem cederá os teus dados pessoais a terceiros sem o teu consentimento, salvo obrigação legal.",
+  "TERMS_POINT_4": "O isInk colaborará com as autoridades perante qualquer atividade ilegal detetada na plataforma.",
+  "TERMS_POINT_5": "O isInk não venderá nem cederá os teus dados pessoais a terceiros sem o teu consentimento, salvo obrigação legal.",
   "LEGAL_OWNER": "Dario Almeida",
   "LEGAL_INFO": "trabalhador independente registado em Espanha. Para consultas legais: almeyda.dw.studio@gmail.com.",
-  "LEGAL_APP_DESC": "O iTattoo é uma aplicação que liga clientes a profissionais de tatuagem para facilitar a pesquisa, marcação de consultas e gestão do processo de tatuagem de forma segura e profissional.",
+  "LEGAL_APP_DESC": "O isInk é uma aplicação que liga clientes a profissionais de tatuagem para facilitar a pesquisa, marcação de consultas e gestão do processo de tatuagem de forma segura e profissional.",
   "SUMMARY": "Resumo",
   "SUMMARY_AGE": "A app é apenas para maiores de 18 anos.",
   "SUMMARY_CONTENT_RESPONSIBILITY": "Não nos responsabilizamos pelo conteúdo que publiques, mas podemos eliminá-lo se violar estas condições.",
@@ -443,7 +453,7 @@
   "SUMMARY_COMMUNITY_RULES": "A utilização da app implica a aceitação destas condições e das regras de conduta.",
   "SUMMARY_PRIVACY_POLICY": "Consulta a nossa Política de Privacidade para saber como tratamos os teus dados.",
   "LEGAL_SECTION": "Condições Legais",
-  "WHO_CAN_USE": "Quem pode usar o iTattoo?",
+  "WHO_CAN_USE": "Quem pode usar o isInk?",
   "WHO_CAN_USE_DESC": "Apenas maiores de 18 anos ou pessoas que tenham atingido a maioridade no seu país podem usar a app. Ao registares-te, declaras que cumpres este requisito.",
   "USER_GUARANTEE": "Garantes que a informação que forneces é verdadeira e que usarás a app de forma respeitosa e conforme à lei.",
   "ALLOWED_CONTENT": "Utilização permitida",
@@ -468,11 +478,11 @@
   "ABUSE_1": "Reservamo-nos o direito de suspender ou eliminar contas com atividade que viole estas condições.",
   "ABUSE_2": "Colaboraremos com as autoridades competentes perante condutas ilegais detetadas na plataforma.",
   "DISCLAIMER": "Limitação de responsabilidade",
-  "DISCLAIMER_DESC": "O iTattoo facilita a ligação entre clientes e profissionais, mas não faz parte da relação entre ambos. Não nos responsabilizamos pelo comportamento dos utilizadores, pelo resultado das tatuagens realizadas nem pelos acordos entre clientes e tatuadores. Esta limitação não afeta a responsabilidade por negligência grave ou condutas que não possam ser limitadas legalmente.",
+  "DISCLAIMER_DESC": "O isInk facilita a ligação entre clientes e profissionais, mas não faz parte da relação entre ambos. Não nos responsabilizamos pelo comportamento dos utilizadores, pelo resultado das tatuagens realizadas nem pelos acordos entre clientes e tatuadores. Esta limitação não afeta a responsabilidade por negligência grave ou condutas que não possam ser limitadas legalmente.",
   "MODIFICATION_TERMS": "Modificações das condições",
   "MODIFICATION_TERMS_DESC": "Reservamo-nos o direito de modificar estas condições a qualquer momento, notificando-te com pelo menos 14 dias de antecedência através da app ou por e-mail.",
   "LAST_UPDATE": "Última atualização: 26 de junho de 2025.",
-  "PRIVACY_INTRO": "Bem-vindo à Política de Privacidade do <strong>iTattoo</strong>. Esta política explica que dados recolhemos, como os utilizamos, com quem os partilhamos e quais são os teus direitos como utilizador. O seu cumprimento é regido pelo Regulamento Geral sobre a Proteção de Dados (RGPD, UE 2016/679) e a legislação espanhola vigente.",
+  "PRIVACY_INTRO": "Bem-vindo à Política de Privacidade do <strong>isInk</strong>. Esta política explica que dados recolhemos, como os utilizamos, com quem os partilhamos e quais são os teus direitos como utilizador. O seu cumprimento é regido pelo Regulamento Geral sobre a Proteção de Dados (RGPD, UE 2016/679) e a legislação espanhola vigente.",
   "PRIVACY_SECTION_1_TITLE": "1. Responsável pelo tratamento",
   "PRIVACY_SECTION_1_TEXT": "<strong>Dario Almeida</strong>, trabalhador independente registado em Espanha. Para exercer os teus direitos ou realizar consultas legais: almeyda.dw.studio@gmail.com.",
   "PRIVACY_SECTION_2_TITLE": "2. Dados que recolhemos",
@@ -489,7 +499,7 @@
   "PRIVACY_SECTION_4_TITLE": "4. Base legal do tratamento",
   "PRIVACY_SECTION_4_TEXT": "Tratamos os teus dados sob as seguintes bases legais: (a) Execução do contrato: para prestar-te os serviços da app. (b) Consentimento: para notificações push e dados de saúde — podes retirá-lo a qualquer momento. (c) Obrigação legal: para cumprir requisitos fiscais ou legais. (d) Interesse legítimo: para melhorar a app e prevenir fraudes.",
   "PRIVACY_SECTION_5_TITLE": "5. Informação de geolocalização",
-  "PRIVACY_SECTION_5_TEXT": "Se deres permissões de localização, o iTattoo usará as tuas coordenadas para mostrar-te tatuadores próximos. Não partilhamos a tua localização com terceiros. Podes revogar esta permissão a qualquer momento nas definições do teu dispositivo.",
+  "PRIVACY_SECTION_5_TEXT": "Se deres permissões de localização, o isInk usará as tuas coordenadas para mostrar-te tatuadores próximos. Não partilhamos a tua localização com terceiros. Podes revogar esta permissão a qualquer momento nas definições do teu dispositivo.",
   "PRIVACY_SECTION_6_TITLE": "6. Utilização da tua informação",
   "PRIVACY_SECTION_6_TEXT": "Usamos os teus dados para:",
   "PRIVACY_SECTION_6_POINT_1": "Prestar-te os serviços de pesquisa e reserva de tatuadores.",
@@ -510,8 +520,65 @@
   "PRIVACY_SECTION_11_TEXT_1": "Alguns dos nossos fornecedores (como o Google/Firebase) podem processar dados em servidores fora do Espaço Económico Europeu.",
   "PRIVACY_SECTION_11_TEXT_2": "Nestes casos, asseguramo-nos de que existem as garantias adequadas segundo o RGPD: cláusulas contratuais tipo ou outros mecanismos reconhecidos pela Comissão Europeia.",
   "PRIVACY_SECTION_12_TITLE": "12. Menores de idade",
-  "PRIVACY_SECTION_12_TEXT": "O iTattoo destina-se exclusivamente a maiores de 18 anos. Não recolhemos conscientemente dados de menores. Se detetarmos que um utilizador é menor de idade, procederemos à eliminação da sua conta e dados.",
+  "PRIVACY_SECTION_12_TEXT": "O isInk destina-se exclusivamente a maiores de 18 anos. Não recolhemos conscientemente dados de menores. Se detetarmos que um utilizador é menor de idade, procederemos à eliminação da sua conta e dados.",
   "PRIVACY_SECTION_13_TITLE": "13. Modificações desta política",
   "PRIVACY_SECTION_13_TEXT": "Podemos atualizar esta política ocasionalmente. Notificar-te-emos das alterações relevantes através da app ou por e-mail. A versão mais recente estará sempre disponível na app.",
-  "PRIVACY_LAST_UPDATED": "Última atualização: 26 de junho de 2025."
+  "PRIVACY_LAST_UPDATED": "Última atualização: 26 de junho de 2025.",
+  "APPOINTMENT_STATUS": {
+    "Pendiente": "Pendente",
+    "Aceptado": "Aceite",
+    "Editada": "Editada",
+    "CambioPropuesto": "Alteração proposta"
+  },
+  "MAP": {
+    "VIEW_PROFILE": "Ver perfil"
+  },
+  "PROFILE": {
+    "STYLES": "Estilos"
+  },
+  "ALERT": {
+    "EMAIL_VERIFIED_HEADER": "E-mail verificado!",
+    "ERROR": "Erro",
+    "OK": "OK",
+    "SUCCESS": "Sucesso!"
+  },
+  "OFFERS": {
+    "BADGE": "Oferta",
+    "NO_OFFERS": "Nenhuma oferta disponível",
+    "TITLE": "Ofertas"
+  },
+  "PAYMENT": {
+    "SELECT_PLAN_FIRST": "Selecione primeiro um plano",
+    "SUCCESS_PURCHASE": "Compra concluída com sucesso!"
+  },
+  "RESET_PASSWORD": {
+    "ERROR_MESSAGE": "Não foi possível redefinir a palavra-passe. Tenta novamente.",
+    "SUCCESS_MESSAGE": "A tua palavra-passe foi redefinida com sucesso."
+  },
+  "VALIDATE_EMAIL": {
+    "ERROR_MESSAGE": "Não foi possível verificar o e-mail: {{errorMsg}}",
+    "SUCCESS_MESSAGE": "O teu e-mail foi verificado com sucesso."
+  },
+  "EXPLORAR": "Explorar",
+  "INFO": "Info",
+  "PHOTOS": "Fotos",
+  "SKETCHES": {
+    "LOADING": "A carregar esboços"
+  },
+  "PROPOSE_CHANGE": "Propor alteração",
+  "CANCEL_PROPOSAL": "Cancelar proposta",
+  "PROPOSED_DATE": "Data proposta",
+  "PROPOSAL_PENDING_INFO": "Enviámos a sua proposta de alteração. Avisaremos assim que o tatuador responder.",
+  "PROPOSAL_SENT_SUCCESS": "Proposta enviada com sucesso",
+  "PROPOSAL_CANCELLED": "Proposta cancelada",
+  "CANCEL_PROPOSAL_CONFIRM_HEADER": "Cancelar proposta",
+  "CANCEL_PROPOSAL_CONFIRM_MESSAGE": "Tem a certeza de que quer cancelar a proposta de alteração da marcação?",
+  "RESCHEDULE_TITLE": "Propor alteração de marcação",
+  "RESCHEDULE_CURRENT_APPOINTMENT": "Marcação atual",
+  "RESCHEDULE_NEW_DATE": "Nova data",
+  "RESCHEDULE_NEW_HOUR": "Nova hora",
+  "RESCHEDULE_REASON_LABEL": "Motivo da alteração",
+  "RESCHEDULE_REASON_PLACEHOLDER": "Explique ao tatuador porque precisa de alterar a marcação...",
+  "RESCHEDULE_SUBMIT": "Enviar proposta",
+  "RESCHEDULE_REASON_REQUIRED": "Selecione uma hora e indique o motivo da alteração"
 }

@@ -9,7 +9,7 @@ import { TabsPagePage } from './pages/tabs-page/tabs-page.page';
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'tabs/folder/',
     pathMatch: 'full'
   },
   {
@@ -71,6 +71,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/pedir-cita/pedir-cita.module').then( m => m.PedirCitaPageModule)
   },
   {
+    path: 'proponer-cambio/:uidCita',
+    loadChildren: () => import('./pages/proponer-cambio/proponer-cambio.module').then( m => m.ProponerCambioPageModule)
+  },
+  {
     path: 'ajustes/:uid',
     loadChildren: () => import('./pages/ajustes/ajustes.module').then( m => m.AjustesPageModule)
   },
@@ -86,11 +90,10 @@ const routes: Routes = [
     path: 'pago',
     loadChildren: () => import('./pages/pago/pago.module').then( m => m.PagoPageModule)
   },
-
-  
-
-
-
+  {
+    path: '**',
+    redirectTo: 'tabs/folder/'
+  },
 
 ];
 

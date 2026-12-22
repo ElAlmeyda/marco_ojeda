@@ -17,7 +17,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: calc(var(--ion-safe-area-top) + 32px) 24px 48px;
+  // El padding inferior deja hueco para la tab-bar (igual que en citas),
+  // para que el bloque de consentimientos/privacidad al final del registro
+  // se pueda desplazar por completo por encima de la tab-bar y se vea entero.
+  padding: calc(var(--ion-safe-area-top) + 32px) 24px calc(var(--ion-safe-area-bottom, 0px) + 96px);
   max-width: 400px;
   margin: 0 auto;
   min-height: 100%;

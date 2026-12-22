@@ -27,9 +27,10 @@ export class TabsPagePage implements OnInit {
     this.firestroreAuth.stateAuth().subscribe(async res => {
       if (res != null) {
         this.usuario.uid = res.uid;
+        this.obtenerUsuario();
       } else {
-        this.usuario.uid= '';
-         this.obtenerUsuario();
+        this.usuario.uid = '';
+        this.imagen = '';
       }
     });
    }

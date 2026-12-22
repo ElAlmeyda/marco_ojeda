@@ -26,7 +26,7 @@
 @import "@ionic/angular/css/flex-utils.css";
 
 body {
-    background-color: black; /* Fondo negro */
+    background-color: var(--ion-background-color, black); /* Mismo fondo que la app, para que el hueco del anuncio se camufle */
     color: white; /* Texto blanco */
 }
 
@@ -69,4 +69,14 @@ body {
   height: 100%;               /* Asegura que el video ocupe la altura completa */
   object-fit: cover;          /* Corta el video para llenar toda la pantalla sin distorsión */
   object-position: center;    /* Centra el video */
+}
+
+// La app solo se desplaza lo justo para despejar la barra de estado/notch
+// (--ion-safe-area-top). Antes se empujaba además por la altura del propio
+// banner, dejando un hueco negro enorme entre la barra de estado y el
+// contenido; ahora la pantalla llega hasta arriba y queda detrás del
+// anuncio (el banner nativo se pinta por encima, sin ocupar espacio del DOM).
+ion-router-outlet {
+  top: var(--ion-safe-area-top, 0px) !important;
+  height: calc(100% - var(--ion-safe-area-top, 0px)) !important;
 }

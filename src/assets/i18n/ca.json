@@ -50,7 +50,9 @@
     "NOT_RECEIVED": "No has rebut el correu?",
     "RESEND_EMAIL": "Reenviar correu",
     "ALREADY_VERIFIED": "Ja he verificat el meu correu",
-    "DANGER_ZONE": "Accions irreversibles"
+    "DANGER_ZONE": "Accions irreversibles",
+    "EMAIL": "Correu electrònic",
+    "SECURITY": "Seguretat"
   },
   "FAVS": {
     "LOGIN_REQUIRED": "Inicia sessió per poder tenir tatuadors favorits",
@@ -67,7 +69,9 @@
   },
   "CLOSE": "Tancar",
   "PLAN": {
-    "NO_ADS": "Pla Sense Anuncis"
+    "NO_ADS": "Pla Sense Anuncis",
+    "ONE_MONTH": "1 mes",
+    "PER_MONTH": "/ mes"
   },
   "SUBSCRIPTION": {
     "RENEWAL": "La teva subscripció es renovarà automàticament pel mateix preu i període, fins que la cancel·lis a la Play Store o App Store. Estaràs acceptant els nostres",
@@ -81,7 +85,11 @@
   "PRE_CONSULTATION": "Consulta Prèvia",
   "BOOK_APPOINTMENT": "Demanar Cita",
   "NO_PHOTOS": "No té fotos per mostrar.",
-  "EVENTS": "Esdeveniments",
+  "EVENTS": {
+    "TITLE": "Esdeveniments",
+    "NO_EVENTS": "No hi ha esdeveniments disponibles",
+    "NO_ARTISTS": "No hi ha tatuadors en aquest esdeveniment"
+  },
   "REVIEWS": "Ressenyes",
   "NO_REVIEWS": "Aquest tatuador encara no té ressenyes.",
   "LEAVE_REVIEW": "Deixa la teva ressenya",
@@ -157,6 +165,7 @@
     "BOOK": "Demanar cita",
     "NEXT": "Següent",
     "NO_HOURS": "No hi ha hores disponibles",
+    "NO_SCHEDULE": "Aquest tatuador encara no té horari disponible per demanar cita.",
     "USER_NAME": "El teu nom",
     "USER_PHONE": "El teu telèfon",
     "USER_EMAIL": "El teu correu",
@@ -183,7 +192,8 @@
     "APPOINTMENT_TYPE": "Tipus de cita:",
     "STYLES": "Estils:",
     "ZONE": "En quina zona:",
-    "COMMENTS": "Comentaris addicionals:"
+    "COMMENTS": "Comentaris addicionals:",
+    "SELECT_WORKER": "Selecciona un tatuador"
   },
   "NOTICIA": "Notícia",
   "COMMENT_PLACEHOLDER": "Escriu la teva opinió...",
@@ -419,8 +429,8 @@
     "AND": " i la ",
     "PRIVACY_POLICY": "Política de privacitat"
   },
-  "TERMS_TITLE": "Condicions d'ús i Política de privacitat d'iTattoo",
-  "TERMS_INTRO": "En usar la nostra aplicació, confirmes que ets major de 18 anys i acceptes les Condicions d'Ús i la Política de Privacitat d'iTattoo. Pots consultar la versió completa des dels ajustos de l'app.",
+  "TERMS_TITLE": "Condicions d'ús i Política de privacitat d'isInk",
+  "TERMS_INTRO": "En usar la nostra aplicació, confirmes que ets major de 18 anys i acceptes les Condicions d'Ús i la Política de Privacitat d'isInk. Pots consultar la versió completa des dels ajustos de l'app.",
   "TERMS_KEY_POINTS": "Punts principals:",
   "TERMS_POINT_1": "Has de ser major de 18 anys per usar l'app.",
   "TERMS_POINT_2": "La informació del teu perfil serà visible per als tatuadors amb qui reservis cites.",
@@ -431,11 +441,11 @@
   "TERMS_POINT_3D": "Afegir contingut pornogràfic, obscè o inapropiat.",
   "TERMS_POINT_3E": "Pujar material d'altres persones sense el seu consentiment.",
   "TERMS_POINT_3F": "Qualsevol forma de discurs d'odi, incloent insults racistes, xenòfobs o discriminatoris.",
-  "TERMS_POINT_4": "iTattoo col·laborarà amb les autoritats davant qualsevol activitat il·legal detectada a la plataforma.",
-  "TERMS_POINT_5": "iTattoo no vendrà ni cedirà les teves dades personals a tercers sense el teu consentiment, llevat d'obligació legal.",
+  "TERMS_POINT_4": "isInk col·laborarà amb les autoritats davant qualsevol activitat il·legal detectada a la plataforma.",
+  "TERMS_POINT_5": "isInk no vendrà ni cedirà les teves dades personals a tercers sense el teu consentiment, llevat d'obligació legal.",
   "LEGAL_OWNER": "Dario Almeida",
   "LEGAL_INFO": "treballador autònom registrat a Espanya. Per a consultes legals: almeyda.dw.studio@gmail.com.",
-  "LEGAL_APP_DESC": "iTattoo és una aplicació que connecta clients amb professionals del tatuatge per facilitar la cerca, reserva de cites i gestió del procés de tatuatge de forma segura i professional.",
+  "LEGAL_APP_DESC": "isInk és una aplicació que connecta clients amb professionals del tatuatge per facilitar la cerca, reserva de cites i gestió del procés de tatuatge de forma segura i professional.",
   "SUMMARY": "Resum",
   "SUMMARY_AGE": "L'app és només per a majors de 18 anys.",
   "SUMMARY_CONTENT_RESPONSIBILITY": "No ens fem responsables del contingut que publiquis, però podem eliminar-lo si incompleix aquestes condicions.",
@@ -443,7 +453,7 @@
   "SUMMARY_COMMUNITY_RULES": "L'ús de l'app implica l'acceptació d'aquestes condicions i les normes de conducta.",
   "SUMMARY_PRIVACY_POLICY": "Consulta la nostra Política de Privacitat per saber com tractem les teves dades.",
   "LEGAL_SECTION": "Condicions Legals",
-  "WHO_CAN_USE": "Qui pot usar iTattoo?",
+  "WHO_CAN_USE": "Qui pot usar isInk?",
   "WHO_CAN_USE_DESC": "Només majors de 18 anys o persones que hagin assolit la majoria d'edat al seu país poden usar l'app. En registrar-te, declares que compleixes aquest requisit.",
   "USER_GUARANTEE": "Garanteixes que la informació que proporciones és verídica i que usaràs l'app de forma respectuosa i conforme a la llei.",
   "ALLOWED_CONTENT": "Ús permès",
@@ -468,11 +478,11 @@
   "ABUSE_1": "Ens reservem el dret de suspendre o eliminar comptes amb activitat que incompleixi aquestes condicions.",
   "ABUSE_2": "Col·laborarem amb les autoritats competents davant conductes il·legals detectades a la plataforma.",
   "DISCLAIMER": "Limitació de responsabilitat",
-  "DISCLAIMER_DESC": "iTattoo facilita la connexió entre clients i professionals, però no forma part de la relació entre ambdós. No ens responsabilitzem pel comportament dels usuaris, el resultat dels tatuatges realitzats ni els acords entre clients i tatuadors. Aquesta limitació no afecta la responsabilitat per negligència greu o conductes que no puguin limitar-se legalment.",
+  "DISCLAIMER_DESC": "isInk facilita la connexió entre clients i professionals, però no forma part de la relació entre ambdós. No ens responsabilitzem pel comportament dels usuaris, el resultat dels tatuatges realitzats ni els acords entre clients i tatuadors. Aquesta limitació no afecta la responsabilitat per negligència greu o conductes que no puguin limitar-se legalment.",
   "MODIFICATION_TERMS": "Modificacions de les condicions",
   "MODIFICATION_TERMS_DESC": "Ens reservem el dret de modificar aquestes condicions en qualsevol moment, notificant-te amb almenys 14 dies d'antelació a través de l'app o per correu electrònic.",
   "LAST_UPDATE": "Última actualització: 26 de juny de 2025.",
-  "PRIVACY_INTRO": "Benvingut a la Política de Privacitat de <strong>iTattoo</strong>. Aquesta política explica quines dades recopilem, com les usem, amb qui les compartim i quins són els teus drets com a usuari. El seu compliment es regeix pel Reglament General de Protecció de Dades (RGPD, UE 2016/679) i la legislació espanyola vigent.",
+  "PRIVACY_INTRO": "Benvingut a la Política de Privacitat de <strong>isInk</strong>. Aquesta política explica quines dades recopilem, com les usem, amb qui les compartim i quins són els teus drets com a usuari. El seu compliment es regeix pel Reglament General de Protecció de Dades (RGPD, UE 2016/679) i la legislació espanyola vigent.",
   "PRIVACY_SECTION_1_TITLE": "1. Responsable del tractament",
   "PRIVACY_SECTION_1_TEXT": "<strong>Dario Almeida</strong>, treballador autònom registrat a Espanya. Per exercir els teus drets o realitzar consultes legals: almeyda.dw.studio@gmail.com.",
   "PRIVACY_SECTION_2_TITLE": "2. Dades que recopilem",
@@ -489,7 +499,7 @@
   "PRIVACY_SECTION_4_TITLE": "4. Base legal del tractament",
   "PRIVACY_SECTION_4_TEXT": "Tractem les teves dades sota les bases legals següents: (a) Execució del contracte: per prestar-te els serveis de l'app. (b) Consentiment: per a notificacions push i dades de salut — pots retirar-lo en qualsevol moment. (c) Obligació legal: per complir amb requisits fiscals o legals. (d) Interès legítim: per millorar l'app i prevenir fraus.",
   "PRIVACY_SECTION_5_TITLE": "5. Informació de geolocalització",
-  "PRIVACY_SECTION_5_TEXT": "Si atorgues permisos d'ubicació, iTattoo usarà les teves coordenades per mostrar-te tatuadors propers. No compartim la teva ubicació amb tercers. Pots revocar aquest permís en qualsevol moment des dels ajustos del teu dispositiu.",
+  "PRIVACY_SECTION_5_TEXT": "Si atorgues permisos d'ubicació, isInk usarà les teves coordenades per mostrar-te tatuadors propers. No compartim la teva ubicació amb tercers. Pots revocar aquest permís en qualsevol moment des dels ajustos del teu dispositiu.",
   "PRIVACY_SECTION_6_TITLE": "6. Ús de la teva informació",
   "PRIVACY_SECTION_6_TEXT": "Usem les teves dades per:",
   "PRIVACY_SECTION_6_POINT_1": "Prestar-te els serveis de cerca i reserva de tatuadors.",
@@ -510,8 +520,65 @@
   "PRIVACY_SECTION_11_TEXT_1": "Alguns dels nostres proveïdors (com Google/Firebase) poden processar dades en servidors fora de l'Espai Econòmic Europeu.",
   "PRIVACY_SECTION_11_TEXT_2": "En aquests casos, ens assegurem que existeixin les garanties adequades segons el RGPD: clàusules contractuals tipus o altres mecanismes reconeguts per la Comissió Europea.",
   "PRIVACY_SECTION_12_TITLE": "12. Menors d'edat",
-  "PRIVACY_SECTION_12_TEXT": "iTattoo està dirigida exclusivament a majors de 18 anys. No recopilem conscientment dades de menors. Si detectem que un usuari és menor d'edat, procedirem a eliminar el seu compte i dades.",
+  "PRIVACY_SECTION_12_TEXT": "isInk està dirigida exclusivament a majors de 18 anys. No recopilem conscientment dades de menors. Si detectem que un usuari és menor d'edat, procedirem a eliminar el seu compte i dades.",
   "PRIVACY_SECTION_13_TITLE": "13. Modificacions d'aquesta política",
   "PRIVACY_SECTION_13_TEXT": "Podem actualitzar aquesta política ocasionalment. Et notificarem els canvis rellevants a través de l'app o per correu electrònic. La versió més recent sempre estarà disponible a l'app.",
-  "PRIVACY_LAST_UPDATED": "Última actualització: 26 de juny de 2025."
+  "PRIVACY_LAST_UPDATED": "Última actualització: 26 de juny de 2025.",
+  "APPOINTMENT_STATUS": {
+    "Pendiente": "Pendent",
+    "Aceptado": "Acceptada",
+    "Editada": "Editada",
+    "CambioPropuesto": "Canvi proposat"
+  },
+  "MAP": {
+    "VIEW_PROFILE": "Veure perfil"
+  },
+  "PROFILE": {
+    "STYLES": "Estils"
+  },
+  "ALERT": {
+    "EMAIL_VERIFIED_HEADER": "Correu verificat!",
+    "ERROR": "Error",
+    "OK": "D'acord",
+    "SUCCESS": "Èxit!"
+  },
+  "OFFERS": {
+    "BADGE": "Oferta",
+    "NO_OFFERS": "No hi ha ofertes disponibles",
+    "TITLE": "Ofertes"
+  },
+  "PAYMENT": {
+    "SELECT_PLAN_FIRST": "Selecciona primer un pla",
+    "SUCCESS_PURCHASE": "Compra realitzada amb èxit!"
+  },
+  "RESET_PASSWORD": {
+    "ERROR_MESSAGE": "No s'ha pogut restablir la contrasenya. Torna-ho a provar.",
+    "SUCCESS_MESSAGE": "La teva contrasenya s'ha restablert correctament."
+  },
+  "VALIDATE_EMAIL": {
+    "ERROR_MESSAGE": "No s'ha pogut verificar el correu: {{errorMsg}}",
+    "SUCCESS_MESSAGE": "El teu correu s'ha verificat correctament."
+  },
+  "EXPLORAR": "Explorar",
+  "INFO": "Info",
+  "PHOTOS": "Fotos",
+  "SKETCHES": {
+    "LOADING": "Carregant esbossos"
+  },
+  "PROPOSE_CHANGE": "Proposar canvi",
+  "CANCEL_PROPOSAL": "Cancel·lar proposta",
+  "PROPOSED_DATE": "Data proposada",
+  "PROPOSAL_PENDING_INFO": "Hem enviat la teva proposta de canvi. T'avisarem quan el tatuador respongui.",
+  "PROPOSAL_SENT_SUCCESS": "Proposta enviada correctament",
+  "PROPOSAL_CANCELLED": "Proposta cancel·lada",
+  "CANCEL_PROPOSAL_CONFIRM_HEADER": "Cancel·lar proposta",
+  "CANCEL_PROPOSAL_CONFIRM_MESSAGE": "Segur que vols cancel·lar la proposta de canvi de cita?",
+  "RESCHEDULE_TITLE": "Proposar canvi de cita",
+  "RESCHEDULE_CURRENT_APPOINTMENT": "Cita actual",
+  "RESCHEDULE_NEW_DATE": "Nova data",
+  "RESCHEDULE_NEW_HOUR": "Nova hora",
+  "RESCHEDULE_REASON_LABEL": "Motiu del canvi",
+  "RESCHEDULE_REASON_PLACEHOLDER": "Explica-li al tatuador per què necessites canviar la cita...",
+  "RESCHEDULE_SUBMIT": "Enviar proposta",
+  "RESCHEDULE_REASON_REQUIRED": "Selecciona una hora i indica el motiu del canvi"
 }

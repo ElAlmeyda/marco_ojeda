@@ -50,7 +50,9 @@
     "NOT_RECEIVED": "E-mail niet ontvangen?",
     "RESEND_EMAIL": "E-mail opnieuw verzenden",
     "ALREADY_VERIFIED": "Ik heb mijn e-mailadres al geverifieerd",
-    "DANGER_ZONE": "Onomkeerbare acties"
+    "DANGER_ZONE": "Onomkeerbare acties",
+    "EMAIL": "E-mail",
+    "SECURITY": "Beveiliging"
   },
   "FAVS": {
     "LOGIN_REQUIRED": "Log in om favoriete tatoeëerders te kunnen hebben",
@@ -67,7 +69,9 @@
   },
   "CLOSE": "Sluiten",
   "PLAN": {
-    "NO_ADS": "Abonnement zonder advertenties"
+    "NO_ADS": "Abonnement zonder advertenties",
+    "ONE_MONTH": "1 maand",
+    "PER_MONTH": "/ maand"
   },
   "SUBSCRIPTION": {
     "RENEWAL": "Je abonnement wordt automatisch verlengd tegen dezelfde prijs en voor dezelfde periode, totdat je het opzegt in de Play Store of App Store. Je accepteert onze",
@@ -81,7 +85,11 @@
   "PRE_CONSULTATION": "Voorafgaand consult",
   "BOOK_APPOINTMENT": "Afspraak maken",
   "NO_PHOTOS": "Er zijn geen foto's om te tonen.",
-  "EVENTS": "Evenementen",
+  "EVENTS": {
+    "TITLE": "Evenementen",
+    "NO_EVENTS": "Geen evenementen beschikbaar",
+    "NO_ARTISTS": "Geen tatoeëerders bij dit evenement"
+  },
   "REVIEWS": "Beoordelingen",
   "NO_REVIEWS": "Deze tatoeëerder heeft nog geen beoordelingen.",
   "LEAVE_REVIEW": "Laat je beoordeling achter",
@@ -157,6 +165,7 @@
     "BOOK": "Afspraak maken",
     "NEXT": "Volgende",
     "NO_HOURS": "Geen beschikbare tijden",
+    "NO_SCHEDULE": "Deze tatoeëerder heeft nog geen beschikbaar rooster om een afspraak te boeken.",
     "USER_NAME": "Uw naam",
     "USER_PHONE": "Uw telefoonnummer",
     "USER_EMAIL": "Uw e-mailadres",
@@ -183,7 +192,8 @@
     "APPOINTMENT_TYPE": "Type afspraak:",
     "STYLES": "Stijlen:",
     "ZONE": "In welke zone:",
-    "COMMENTS": "Aanvullende opmerkingen:"
+    "COMMENTS": "Aanvullende opmerkingen:",
+    "SELECT_WORKER": "Kies een tatoeëerder"
   },
   "NOTICIA": "Nieuws",
   "COMMENT_PLACEHOLDER": "Schrijf je mening...",
@@ -419,8 +429,8 @@
     "AND": " en het ",
     "PRIVACY_POLICY": "Privacybeleid"
   },
-  "TERMS_TITLE": "Gebruiksvoorwaarden en Privacybeleid van iTattoo",
-  "TERMS_INTRO": "Door onze app te gebruiken, bevestig je dat je ouder bent dan 18 jaar en ga je akkoord met de Gebruiksvoorwaarden en het Privacybeleid van iTattoo. Je kunt de volledige versie raadplegen via de instellingen van de app.",
+  "TERMS_TITLE": "Gebruiksvoorwaarden en Privacybeleid van isInk",
+  "TERMS_INTRO": "Door onze app te gebruiken, bevestig je dat je ouder bent dan 18 jaar en ga je akkoord met de Gebruiksvoorwaarden en het Privacybeleid van isInk. Je kunt de volledige versie raadplegen via de instellingen van de app.",
   "TERMS_KEY_POINTS": "Belangrijkste punten:",
   "TERMS_POINT_1": "Je moet ouder zijn dan 18 jaar om de app te gebruiken.",
   "TERMS_POINT_2": "Je profielinformatie is zichtbaar voor tatoeëerders bij wie je afspraken boekt.",
@@ -431,11 +441,11 @@
   "TERMS_POINT_3D": "Pornografische, obscene of ongepaste inhoud toe te voegen.",
   "TERMS_POINT_3E": "Materiaal van anderen te uploaden zonder hun toestemming.",
   "TERMS_POINT_3F": "Elke vorm van haatzaaiende taal, inclusief racistische, xenofobe of discriminerende beledigingen.",
-  "TERMS_POINT_4": "iTattoo werkt samen met de autoriteiten bij illegale activiteiten die op het platform worden gedetecteerd.",
-  "TERMS_POINT_5": "iTattoo verkoopt noch geeft je persoonlijke gegevens door aan derden zonder jouw toestemming, behalve bij wettelijke verplichting.",
+  "TERMS_POINT_4": "isInk werkt samen met de autoriteiten bij illegale activiteiten die op het platform worden gedetecteerd.",
+  "TERMS_POINT_5": "isInk verkoopt noch geeft je persoonlijke gegevens door aan derden zonder jouw toestemming, behalve bij wettelijke verplichting.",
   "LEGAL_OWNER": "Dario Almeida",
   "LEGAL_INFO": "zelfstandig ondernemer geregistreerd in Spanje. Voor juridische vragen: almeyda.dw.studio@gmail.com.",
-  "LEGAL_APP_DESC": "iTattoo is een applicatie die klanten verbindt met tattoo-professionals om het zoeken, reserveren van afspraken en beheren van het tatoeageproces op een veilige en professionele manier te vergemakkelijken.",
+  "LEGAL_APP_DESC": "isInk is een applicatie die klanten verbindt met tattoo-professionals om het zoeken, reserveren van afspraken en beheren van het tatoeageproces op een veilige en professionele manier te vergemakkelijken.",
   "SUMMARY": "Samenvatting",
   "SUMMARY_AGE": "De app is alleen voor personen ouder dan 18 jaar.",
   "SUMMARY_CONTENT_RESPONSIBILITY": "We zijn niet verantwoordelijk voor inhoud die je publiceert, maar kunnen deze verwijderen als deze in strijd is met deze voorwaarden.",
@@ -443,7 +453,7 @@
   "SUMMARY_COMMUNITY_RULES": "Het gebruik van de app impliceert acceptatie van deze voorwaarden en gedragsregels.",
   "SUMMARY_PRIVACY_POLICY": "Raadpleeg ons Privacybeleid om te weten hoe we je gegevens verwerken.",
   "LEGAL_SECTION": "Juridische voorwaarden",
-  "WHO_CAN_USE": "Wie kan iTattoo gebruiken?",
+  "WHO_CAN_USE": "Wie kan isInk gebruiken?",
   "WHO_CAN_USE_DESC": "Alleen personen ouder dan 18 jaar of personen die de meerderjarigheid in hun land hebben bereikt, mogen de app gebruiken. Door je te registreren, verklaar je aan deze vereiste te voldoen.",
   "USER_GUARANTEE": "Je garandeert dat de informatie die je verstrekt waarheidsgetrouw is en dat je de app op een respectvolle en wettelijk conforme manier zult gebruiken.",
   "ALLOWED_CONTENT": "Toegestaan gebruik",
@@ -468,11 +478,11 @@
   "ABUSE_1": "We behouden ons het recht voor om accounts met activiteiten die in strijd zijn met deze voorwaarden te schorsen of te verwijderen.",
   "ABUSE_2": "We werken samen met de bevoegde autoriteiten bij illegale gedragingen die op het platform worden gedetecteerd.",
   "DISCLAIMER": "Beperking van aansprakelijkheid",
-  "DISCLAIMER_DESC": "iTattoo faciliteert de verbinding tussen klanten en professionals, maar maakt geen deel uit van de relatie tussen hen. We zijn niet verantwoordelijk voor het gedrag van gebruikers, het resultaat van uitgevoerde tatoeages of de overeenkomsten tussen klanten en tatoeëerders. Deze beperking heeft geen invloed op de aansprakelijkheid voor grove nalatigheid of gedragingen die wettelijk niet kunnen worden beperkt.",
+  "DISCLAIMER_DESC": "isInk faciliteert de verbinding tussen klanten en professionals, maar maakt geen deel uit van de relatie tussen hen. We zijn niet verantwoordelijk voor het gedrag van gebruikers, het resultaat van uitgevoerde tatoeages of de overeenkomsten tussen klanten en tatoeëerders. Deze beperking heeft geen invloed op de aansprakelijkheid voor grove nalatigheid of gedragingen die wettelijk niet kunnen worden beperkt.",
   "MODIFICATION_TERMS": "Wijzigingen van de voorwaarden",
   "MODIFICATION_TERMS_DESC": "We behouden ons het recht voor deze voorwaarden op elk moment te wijzigen, met een kennisgeving van minimaal 14 dagen via de app of per e-mail.",
   "LAST_UPDATE": "Laatste update: 26 juni 2025.",
-  "PRIVACY_INTRO": "Welkom bij het Privacybeleid van <strong>iTattoo</strong>. Dit beleid legt uit welke gegevens we verzamelen, hoe we deze gebruiken, met wie we ze delen en wat jouw rechten als gebruiker zijn. De naleving ervan wordt geregeld door de Algemene Verordening Gegevensbescherming (AVG, EU 2016/679) en de geldende Spaanse wetgeving.",
+  "PRIVACY_INTRO": "Welkom bij het Privacybeleid van <strong>isInk</strong>. Dit beleid legt uit welke gegevens we verzamelen, hoe we deze gebruiken, met wie we ze delen en wat jouw rechten als gebruiker zijn. De naleving ervan wordt geregeld door de Algemene Verordening Gegevensbescherming (AVG, EU 2016/679) en de geldende Spaanse wetgeving.",
   "PRIVACY_SECTION_1_TITLE": "1. Verwerkingsverantwoordelijke",
   "PRIVACY_SECTION_1_TEXT": "<strong>Dario Almeida</strong>, zelfstandig ondernemer geregistreerd in Spanje. Om je rechten uit te oefenen of voor juridische vragen: almeyda.dw.studio@gmail.com.",
   "PRIVACY_SECTION_2_TITLE": "2. Gegevens die we verzamelen",
@@ -489,7 +499,7 @@
   "PRIVACY_SECTION_4_TITLE": "4. Rechtsgrondslag voor verwerking",
   "PRIVACY_SECTION_4_TEXT": "We verwerken je gegevens op basis van de volgende rechtsgrondslagen: (a) Uitvoering van de overeenkomst: om je de diensten van de app te leveren. (b) Toestemming: voor pushmeldingen en gezondheidsgegevens — je kunt deze op elk moment intrekken. (c) Wettelijke verplichting: om te voldoen aan fiscale of wettelijke vereisten. (d) Gerechtvaardigd belang: om de app te verbeteren en fraude te voorkomen.",
   "PRIVACY_SECTION_5_TITLE": "5. Geolocatie-informatie",
-  "PRIVACY_SECTION_5_TEXT": "Als je locatietoestemming verleent, gebruikt iTattoo je coördinaten om tatoeëerders in de buurt te tonen. We delen je locatie niet met derden. Je kunt deze toestemming op elk moment intrekken via de instellingen van je apparaat.",
+  "PRIVACY_SECTION_5_TEXT": "Als je locatietoestemming verleent, gebruikt isInk je coördinaten om tatoeëerders in de buurt te tonen. We delen je locatie niet met derden. Je kunt deze toestemming op elk moment intrekken via de instellingen van je apparaat.",
   "PRIVACY_SECTION_6_TITLE": "6. Gebruik van je informatie",
   "PRIVACY_SECTION_6_TEXT": "We gebruiken je gegevens om:",
   "PRIVACY_SECTION_6_POINT_1": "Je de zoek- en reserveringsdiensten voor tatoeëerders te bieden.",
@@ -510,8 +520,65 @@
   "PRIVACY_SECTION_11_TEXT_1": "Sommige van onze leveranciers (zoals Google/Firebase) kunnen gegevens verwerken op servers buiten de Europese Economische Ruimte.",
   "PRIVACY_SECTION_11_TEXT_2": "In deze gevallen zorgen we voor passende waarborgen conform de AVG: standaardcontractbepalingen of andere mechanismen erkend door de Europese Commissie.",
   "PRIVACY_SECTION_12_TITLE": "12. Minderjarigen",
-  "PRIVACY_SECTION_12_TEXT": "iTattoo is uitsluitend bestemd voor personen ouder dan 18 jaar. We verzamelen niet bewust gegevens van minderjarigen. Als we detecteren dat een gebruiker minderjarig is, zullen we zijn account en gegevens verwijderen.",
+  "PRIVACY_SECTION_12_TEXT": "isInk is uitsluitend bestemd voor personen ouder dan 18 jaar. We verzamelen niet bewust gegevens van minderjarigen. Als we detecteren dat een gebruiker minderjarig is, zullen we zijn account en gegevens verwijderen.",
   "PRIVACY_SECTION_13_TITLE": "13. Wijzigingen van dit beleid",
   "PRIVACY_SECTION_13_TEXT": "We kunnen dit beleid af en toe bijwerken. We stellen je op de hoogte van relevante wijzigingen via de app of per e-mail. De meest recente versie is altijd beschikbaar in de app.",
-  "PRIVACY_LAST_UPDATED": "Laatste update: 26 juni 2025."
+  "PRIVACY_LAST_UPDATED": "Laatste update: 26 juni 2025.",
+  "APPOINTMENT_STATUS": {
+    "Pendiente": "In behandeling",
+    "Aceptado": "Geaccepteerd",
+    "Editada": "Bewerkt",
+    "CambioPropuesto": "Wijziging voorgesteld"
+  },
+  "MAP": {
+    "VIEW_PROFILE": "Profiel bekijken"
+  },
+  "PROFILE": {
+    "STYLES": "Stijlen"
+  },
+  "ALERT": {
+    "EMAIL_VERIFIED_HEADER": "E-mail geverifieerd!",
+    "ERROR": "Fout",
+    "OK": "OK",
+    "SUCCESS": "Gelukt!"
+  },
+  "OFFERS": {
+    "BADGE": "Aanbieding",
+    "NO_OFFERS": "Geen aanbiedingen beschikbaar",
+    "TITLE": "Aanbiedingen"
+  },
+  "PAYMENT": {
+    "SELECT_PLAN_FIRST": "Kies eerst een abonnement",
+    "SUCCESS_PURCHASE": "Aankoop succesvol voltooid!"
+  },
+  "RESET_PASSWORD": {
+    "ERROR_MESSAGE": "Het wachtwoord kon niet worden gereset. Probeer het opnieuw.",
+    "SUCCESS_MESSAGE": "Je wachtwoord is succesvol gereset."
+  },
+  "VALIDATE_EMAIL": {
+    "ERROR_MESSAGE": "De e-mail kon niet worden geverifieerd: {{errorMsg}}",
+    "SUCCESS_MESSAGE": "Je e-mail is succesvol geverifieerd."
+  },
+  "EXPLORAR": "Verkennen",
+  "INFO": "Info",
+  "PHOTOS": "Foto's",
+  "SKETCHES": {
+    "LOADING": "Schetsen laden"
+  },
+  "PROPOSE_CHANGE": "Wijziging voorstellen",
+  "CANCEL_PROPOSAL": "Voorstel annuleren",
+  "PROPOSED_DATE": "Voorgestelde datum",
+  "PROPOSAL_PENDING_INFO": "We hebben je wijzigingsvoorstel verzonden. We laten het je weten zodra de tatoeëerder reageert.",
+  "PROPOSAL_SENT_SUCCESS": "Voorstel succesvol verzonden",
+  "PROPOSAL_CANCELLED": "Voorstel geannuleerd",
+  "CANCEL_PROPOSAL_CONFIRM_HEADER": "Voorstel annuleren",
+  "CANCEL_PROPOSAL_CONFIRM_MESSAGE": "Weet je zeker dat je het voorstel voor afspraakwijziging wilt annuleren?",
+  "RESCHEDULE_TITLE": "Afspraakwijziging voorstellen",
+  "RESCHEDULE_CURRENT_APPOINTMENT": "Huidige afspraak",
+  "RESCHEDULE_NEW_DATE": "Nieuwe datum",
+  "RESCHEDULE_NEW_HOUR": "Nieuwe tijd",
+  "RESCHEDULE_REASON_LABEL": "Reden voor de wijziging",
+  "RESCHEDULE_REASON_PLACEHOLDER": "Vertel de tatoeëerder waarom je de afspraak moet wijzigen...",
+  "RESCHEDULE_SUBMIT": "Voorstel verzenden",
+  "RESCHEDULE_REASON_REQUIRED": "Selecteer een tijd en geef de reden voor de wijziging op"
 }

@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.iTattoo.app',
-  appName: 'iTattoo Cliente',
+  appName: 'isInk Cliente',
   webDir: 'www',
   server: {
     androidScheme: 'https',  
@@ -20,7 +20,7 @@ const config: CapacitorConfig = {
       routes: [
         {
           scheme: "https",
-          host: "itattoo-9f978.web.app",          // <-- cambia aquí si usas otro dominio
+          host: "isink.web.app",          // <-- cambia aquí si usas otro dominio
           path: "/tatuador/:id",
           iosPath: "/tatuador/:id",
           androidPath: "/tatuador/:id"

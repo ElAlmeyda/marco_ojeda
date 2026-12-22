@@ -171,6 +171,21 @@ export class FirestoreService {
       .pipe(map(usuarios => usuarios.length > 0));
   }
 
+  // Comprobación pública de existencia de correo sin leer la colección Usuarios.
+  // Se apoya en un documento marcador (sin datos personales) cuyo ID es el propio correo,
+  // y usa un get() directo (nunca una query/list), que es lo único que las reglas de
+  // Firestore permiten exponer de forma segura a usuarios sin sesión.
+  correoRegistrado(correo: string): Promise<boolean> {
+    const correoId = correo.trim().toLowerCase();
+    return this.database.collection('CorreosRegistrados').doc(correoId).get().toPromise()
+      .then(docSnapshot => !!docSnapshot && docSnapshot.exists);
+  }
+
+  marcarCorreoRegistrado(correo: string): Promise<void> {
+    const correoId = correo.trim().toLowerCase();
+    return this.database.collection('CorreosRegistrados').doc(correoId).set({ existe: true });
+  }
+
   async guardarUbicacion(location: { latitude: number; longitude: number; timestamp: Date; },uid: string): Promise<void> {
     try {
       const docRef = this.database.doc(`Usuarios/${uid}`);
@@ -655,6 +670,74 @@ export class FirestoreService {
     })
     .catch((error) => {
       console.error('❌ Error al actualizar en ambos lugares', error);
+      throw error;
+    });
+  }
+
+  proponerCambioCita(uidCita: string, uidTatuador: string, uidCliente: string, estadoActual: string, diaPropuesto: string, horaPropuesto: string, motivoPropuesta: string) {
+    const citaTatuadorRef = this.database
+      .collection('Tatuador')
+      .doc(uidTatuador)
+      .collection('citas')
+      .doc(uidCita);
+
+    const citaUsuarioRef = this.database
+      .collection('Usuarios')
+      .doc(uidCliente)
+      .collection('citas')
+      .doc(uidCita);
+
+    const datos = {
+      estado: 'CambioPropuesto',
+      estadoAnterior: estadoActual,
+      diaPropuesto,
+      horaPropuesto,
+      motivoPropuesta
+    };
+
+    return Promise.all([
+      citaTatuadorRef.update(datos),
+      citaUsuarioRef.update(datos)
+    ])
+    .then(() => {
+      console.log('✅ Propuesta de cambio enviada en Tatuador y Usuario');
+    })
+    .catch((error) => {
+      console.error('❌ Error al enviar la propuesta de cambio', error);
+      throw error;
+    });
+  }
+
+  cancelarPropuestaCambio(uidCita: string, uidTatuador: string, uidCliente: string, estadoAnterior: string) {
+    const citaTatuadorRef = this.database
+      .collection('Tatuador')
+      .doc(uidTatuador)
+      .collection('citas')
+      .doc(uidCita);
+
+    const citaUsuarioRef = this.database
+      .collection('Usuarios')
+      .doc(uidCliente)
+      .collection('citas')
+      .doc(uidCita);
+
+    const datos = {
+      estado: estadoAnterior || 'Pendiente',
+      estadoAnterior: firebase.firestore.FieldValue.delete(),
+      diaPropuesto: firebase.firestore.FieldValue.delete(),
+      horaPropuesto: firebase.firestore.FieldValue.delete(),
+      motivoPropuesta: firebase.firestore.FieldValue.delete()
+    };
+
+    return Promise.all([
+      citaTatuadorRef.update(datos),
+      citaUsuarioRef.update(datos)
+    ])
+    .then(() => {
+      console.log('✅ Propuesta de cambio cancelada en Tatuador y Usuario');
+    })
+    .catch((error) => {
+      console.error('❌ Error al cancelar la propuesta de cambio', error);
       throw error;
     });
   }

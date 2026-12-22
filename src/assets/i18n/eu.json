@@ -50,7 +50,9 @@
     "NOT_RECEIVED": "Ez al duzu mezua jaso?",
     "RESEND_EMAIL": "Mezua berriro bidali",
     "ALREADY_VERIFIED": "Jadanik egiaztatu dut nire mezu elektronikoa",
-    "DANGER_ZONE": "Ekintza itzulezinak"
+    "DANGER_ZONE": "Ekintza itzulezinak",
+    "EMAIL": "Helbide elektronikoa",
+    "SECURITY": "Segurtasuna"
   },
   "FAVS": {
     "LOGIN_REQUIRED": "Hasi saioa tatuatzaile gogokoenak izateko",
@@ -67,7 +69,9 @@
   },
   "CLOSE": "Itxi",
   "PLAN": {
-    "NO_ADS": "Iragarkienik Gabeko Plana"
+    "NO_ADS": "Iragarkienik Gabeko Plana",
+    "ONE_MONTH": "Hilabete 1",
+    "PER_MONTH": "/ hilabetean"
   },
   "SUBSCRIPTION": {
     "RENEWAL": "Zure harpidetza automatikoki berritu egingo da prezio eta aldi berdinarekin, Play Store edo App Storen bertan ezeztatu arte. Gure",
@@ -81,7 +85,11 @@
   "PRE_CONSULTATION": "Aurretiazko Kontsulta",
   "BOOK_APPOINTMENT": "Hitzordua Eskatu",
   "NO_PHOTOS": "Ez dago erakusteko argazkirik.",
-  "EVENTS": "Ekitaldiak",
+  "EVENTS": {
+    "TITLE": "Ekitaldiak",
+    "NO_EVENTS": "Ez dago ekitaldirik eskuragarri",
+    "NO_ARTISTS": "Ez dago tatuatzailerik ekitaldi honetan"
+  },
   "REVIEWS": "Iritziak",
   "NO_REVIEWS": "Tatuatzaile honek oraindik ez du iritzirik.",
   "LEAVE_REVIEW": "Utzi zure iritzia",
@@ -157,6 +165,7 @@
     "BOOK": "Hitzordua eskatu",
     "NEXT": "Hurrengoa",
     "NO_HOURS": "Ez dago ordu librerik",
+    "NO_SCHEDULE": "Tatuatzaile honek oraindik ez du ordutegirik eskuragarri hitzordua eskatzeko.",
     "USER_NAME": "Zure izena",
     "USER_PHONE": "Zure telefonoa",
     "USER_EMAIL": "Zure mezu elektronikoa",
@@ -183,7 +192,8 @@
     "APPOINTMENT_TYPE": "Hitzordu mota:",
     "STYLES": "Estiloak:",
     "ZONE": "Zein eremutan:",
-    "COMMENTS": "Iruzkin gehigarriak:"
+    "COMMENTS": "Iruzkin gehigarriak:",
+    "SELECT_WORKER": "Aukeratu tatuatzaile bat"
   },
   "NOTICIA": "Albistea",
   "COMMENT_PLACEHOLDER": "Idatzi zure iritzia...",
@@ -419,8 +429,8 @@
     "AND": " eta ",
     "PRIVACY_POLICY": "Pribatutasun Politika"
   },
-  "TERMS_TITLE": "iTattooren Erabilera-baldintzak eta Pribatutasun Politika",
-  "TERMS_INTRO": "Gure aplikazioa erabiliz, 18 urte baino gehiago dituzula bermatzen duzu eta iTattooren Erabilera-baldintzak eta Pribatutasun Politika onartzen dituzu. Bertsio osoa aplikazioaren ezarpenetan kontsulta dezakezu.",
+  "TERMS_TITLE": "isInkren Erabilera-baldintzak eta Pribatutasun Politika",
+  "TERMS_INTRO": "Gure aplikazioa erabiliz, 18 urte baino gehiago dituzula bermatzen duzu eta isInkren Erabilera-baldintzak eta Pribatutasun Politika onartzen dituzu. Bertsio osoa aplikazioaren ezarpenetan kontsulta dezakezu.",
   "TERMS_KEY_POINTS": "Puntu nagusiak:",
   "TERMS_POINT_1": "18 urte baino gehiago eduki behar dituzu aplikazioa erabiltzeko.",
   "TERMS_POINT_2": "Zure profileko informazioa hitzorduak hartzen dituzun tatuatzaileentzat ikusgai egongo da.",
@@ -431,11 +441,11 @@
   "TERMS_POINT_3D": "Eduki pornografiko, lizun edo desegokia gehitzea.",
   "TERMS_POINT_3E": "Beste pertsonen materiala haien baimenik gabe igotzea.",
   "TERMS_POINT_3F": "Gorrotoa sustatzeko edozein hizkeraren forma, irainak arrazistak, xenofoboak edo diskriminatzaileak barne.",
-  "TERMS_POINT_4": "iTattoo agintariekin lankidetzan arituko da plataforman antzematutako edozein jarduera ilegalaren aurrean.",
-  "TERMS_POINT_5": "iTattook ez ditu zure datu pertsonalak hirugarrenei saldu edo lagako zure baimenik gabe, legezko betebeharrik ezean.",
+  "TERMS_POINT_4": "isInk agintariekin lankidetzan arituko da plataforman antzematutako edozein jarduera ilegalaren aurrean.",
+  "TERMS_POINT_5": "isInkk ez ditu zure datu pertsonalak hirugarrenei saldu edo lagako zure baimenik gabe, legezko betebeharrik ezean.",
   "LEGAL_OWNER": "Dario Almeida",
   "LEGAL_INFO": "Espainian erregistratutako langile autonomoa. Kontsulta juridikoentzat: almeyda.dw.studio@gmail.com.",
-  "LEGAL_APP_DESC": "iTattoo bezeroei tatuaje-profesionalekin lotzen dituen aplikazioa da, bilaketa, hitzorduak eskatzea eta tatuaje-prozesua modu seguru eta profesionalean kudeatzen errazteko.",
+  "LEGAL_APP_DESC": "isInk bezeroei tatuaje-profesionalekin lotzen dituen aplikazioa da, bilaketa, hitzorduak eskatzea eta tatuaje-prozesua modu seguru eta profesionalean kudeatzen errazteko.",
   "SUMMARY": "Laburpena",
   "SUMMARY_AGE": "Aplikazioa 18 urtetik gorakoentzat bakarrik da.",
   "SUMMARY_CONTENT_RESPONSIBILITY": "Ez gara argitaratzen duzun edukiaz arduratzen, baina kendu egin dezakegu baldintza hauek betetzen ez baditu.",
@@ -443,7 +453,7 @@
   "SUMMARY_COMMUNITY_RULES": "Aplikazioa erabiltzeak baldintza hauek eta portaera-arauak onartzen dituela esan nahi du.",
   "SUMMARY_PRIVACY_POLICY": "Kontsultatu gure Pribatutasun Politika zure datuak nola tratatzen ditugun jakiteko.",
   "LEGAL_SECTION": "Baldintza Legalak",
-  "WHO_CAN_USE": "Nork erabil dezake iTattoo?",
+  "WHO_CAN_USE": "Nork erabil dezake isInk?",
   "WHO_CAN_USE_DESC": "18 urtetik gorako pertsonek edo beren herrialdean adingabetasun-adina gainditu dutenek soilik erabil dezakete aplikazioa. Erregistratzean, baldintza hori betetzen duzula adierazten duzu.",
   "USER_GUARANTEE": "Ematen duzun informazioa egia dela eta aplikazioa modu errespetutsuan eta legeak betetuz erabiliko duzula bermatzen duzu.",
   "ALLOWED_CONTENT": "Baimendutako erabilera",
@@ -468,11 +478,11 @@
   "ABUSE_1": "Baldintza hauek betetzen ez dituzten jardueren kontuak eteteko edo ezabatzeko eskubidea gordetzen dugu.",
   "ABUSE_2": "Plataforman antzematutako portaera ilegalen aurrean agintari eskudunekin lankidetzan arituko gara.",
   "DISCLAIMER": "Erantzukizunaren mugapena",
-  "DISCLAIMER_DESC": "iTattook bezero eta profesionalen arteko konexioa errazten du, baina ez da bien arteko harremanaren parte. Ez gara erabiltzaileen portaeraren, egindako tatuajeen emaitzaren edo bezero eta tatuatzaileen arteko akorduen erantzule. Mugapen honek ez du eragiten zabarkeria larriarengatik edo legalki mugatu ezin diren portaerengatik sortutako erantzukizunean.",
+  "DISCLAIMER_DESC": "isInkk bezero eta profesionalen arteko konexioa errazten du, baina ez da bien arteko harremanaren parte. Ez gara erabiltzaileen portaeraren, egindako tatuajeen emaitzaren edo bezero eta tatuatzaileen arteko akorduen erantzule. Mugapen honek ez du eragiten zabarkeria larriarengatik edo legalki mugatu ezin diren portaerengatik sortutako erantzukizunean.",
   "MODIFICATION_TERMS": "Baldintzen aldaketak",
   "MODIFICATION_TERMS_DESC": "Baldintza hauek edozein unetan aldatzeko eskubidea gordetzen dugu, aplikazioaren bidez edo mezu elektronikoaren bidez gutxienez 14 egun lehenago jakinarazita.",
   "LAST_UPDATE": "Azken eguneraketa: 2025eko ekainaren 26a.",
-  "PRIVACY_INTRO": "Ongi etorri <strong>iTattoo</strong>-ren Pribatutasun Politikara. Politika honek azaltzen du zer datu biltzen ditugun, nola erabiltzen ditugun, norekin partekatzen ditugun eta zeintzuk diren erabiltzaile gisa zure eskubideak. Bere betetzea Datu Pertsonalen Babeserako Erregelamendu Orokorrak (DBEO, EB 2016/679) eta indarreko Espainiako legeak arautzen dute.",
+  "PRIVACY_INTRO": "Ongi etorri <strong>isInk</strong>-ren Pribatutasun Politikara. Politika honek azaltzen du zer datu biltzen ditugun, nola erabiltzen ditugun, norekin partekatzen ditugun eta zeintzuk diren erabiltzaile gisa zure eskubideak. Bere betetzea Datu Pertsonalen Babeserako Erregelamendu Orokorrak (DBEO, EB 2016/679) eta indarreko Espainiako legeak arautzen dute.",
   "PRIVACY_SECTION_1_TITLE": "1. Tratamenduaren arduraduna",
   "PRIVACY_SECTION_1_TEXT": "<strong>Dario Almeida</strong>, Espainian erregistratutako langile autonomoa. Zure eskubideak baliatzeko edo kontsulta juridikoentzat: almeyda.dw.studio@gmail.com.",
   "PRIVACY_SECTION_2_TITLE": "2. Biltzen ditugun datuak",
@@ -489,7 +499,7 @@
   "PRIVACY_SECTION_4_TITLE": "4. Tratamenduaren oinarri legala",
   "PRIVACY_SECTION_4_TEXT": "Zure datuak honako oinarri legalen arabera tratatzen ditugu: (a) Kontratuaren betearazpena: aplikazioaren zerbitzuak eskaintzeko. (b) Adostasuna: push jakinarazpenetarako eta osasun datuetarako — edozein unetan erretira dezakezu. (c) Legezko betebeharra: zerga edo legezko eskakizunak betetzeko. (d) Interes legitimoa: aplikazioa hobetzeko eta iruzurra saihesteko.",
   "PRIVACY_SECTION_5_TITLE": "5. Geolokalizazio informazioa",
-  "PRIVACY_SECTION_5_TEXT": "Kokapen baimenak ematen badituzu, iTattook zure koordinatuak erabiliko ditu inguruko tatuatzaileak erakusteko. Ez dugu zure kokapena hirugarrenekin partekatzen. Baimen hau edozein unetan erretira dezakezu zure gailuaren ezarpenetatik.",
+  "PRIVACY_SECTION_5_TEXT": "Kokapen baimenak ematen badituzu, isInkk zure koordinatuak erabiliko ditu inguruko tatuatzaileak erakusteko. Ez dugu zure kokapena hirugarrenekin partekatzen. Baimen hau edozein unetan erretira dezakezu zure gailuaren ezarpenetatik.",
   "PRIVACY_SECTION_6_TITLE": "6. Zure informazioaren erabilera",
   "PRIVACY_SECTION_6_TEXT": "Zure datuak honako helburuetarako erabiltzen ditugu:",
   "PRIVACY_SECTION_6_POINT_1": "Tatuatzaileen bilaketa eta erreserba zerbitzuak eskaintzeko.",
@@ -510,8 +520,65 @@
   "PRIVACY_SECTION_11_TEXT_1": "Gure hornitzaile batzuek (Google/Firebase bezalakoak) datuak Europako Ekonomia Eremuaz kanpoko zerbitzarietan prozesatu ditzakete.",
   "PRIVACY_SECTION_11_TEXT_2": "Kasu horietan, DBEOren arabera berme egokiak daudela ziurtatzen dugu: kontratu klausula estandarrak edo Europako Batzordeak onartutako beste mekanismo batzuk.",
   "PRIVACY_SECTION_12_TITLE": "12. Adingabeak",
-  "PRIVACY_SECTION_12_TEXT": "iTattoo 18 urtetik gorakoei zuzenduta dago soilik. Ez ditugu adingabeen datuak jakiendez biltzen. Erabiltzaile bat adingabea dela antzematuz gero, bere kontua eta datuak ezabatuko ditugu.",
+  "PRIVACY_SECTION_12_TEXT": "isInk 18 urtetik gorakoei zuzenduta dago soilik. Ez ditugu adingabeen datuak jakiendez biltzen. Erabiltzaile bat adingabea dela antzematuz gero, bere kontua eta datuak ezabatuko ditugu.",
   "PRIVACY_SECTION_13_TITLE": "13. Politika honen aldaketak",
   "PRIVACY_SECTION_13_TEXT": "Politika hau noizean behin eguneratu dezakegu. Aldaketa garrantzitsuak aplikazioaren bidez edo mezu elektronikoaren bidez jakinaraziko dizkizugu. Bertsio berriena beti erabilgarri egongo da aplikazioan.",
-  "PRIVACY_LAST_UPDATED": "Azken eguneraketa: 2025eko ekainaren 26a."
+  "PRIVACY_LAST_UPDATED": "Azken eguneraketa: 2025eko ekainaren 26a.",
+  "APPOINTMENT_STATUS": {
+    "Pendiente": "Zain",
+    "Aceptado": "Onartuta",
+    "Editada": "Editatuta",
+    "CambioPropuesto": "Aldaketa proposatuta"
+  },
+  "MAP": {
+    "VIEW_PROFILE": "Ikusi profila"
+  },
+  "PROFILE": {
+    "STYLES": "Estiloak"
+  },
+  "ALERT": {
+    "EMAIL_VERIFIED_HEADER": "Helbidea egiaztatuta!",
+    "ERROR": "Errorea",
+    "OK": "Ados",
+    "SUCCESS": "Arrakasta!"
+  },
+  "OFFERS": {
+    "BADGE": "Eskaintza",
+    "NO_OFFERS": "Ez dago eskaintzarik",
+    "TITLE": "Eskaintzak"
+  },
+  "PAYMENT": {
+    "SELECT_PLAN_FIRST": "Aukeratu lehenik plan bat",
+    "SUCCESS_PURCHASE": "Erosketa ongi burutu da!"
+  },
+  "RESET_PASSWORD": {
+    "ERROR_MESSAGE": "Ezin izan da pasahitza berrezarri. Saiatu berriro.",
+    "SUCCESS_MESSAGE": "Zure pasahitza ongi berrezarri da."
+  },
+  "VALIDATE_EMAIL": {
+    "ERROR_MESSAGE": "Ezin izan da helbidea egiaztatu: {{errorMsg}}",
+    "SUCCESS_MESSAGE": "Zure helbidea ongi egiaztatu da."
+  },
+  "EXPLORAR": "Arakatu",
+  "INFO": "Info",
+  "PHOTOS": "Argazkiak",
+  "SKETCHES": {
+    "LOADING": "Zirriborroak kargatzen"
+  },
+  "PROPOSE_CHANGE": "Aldaketa proposatu",
+  "CANCEL_PROPOSAL": "Proposamena bertan behera utzi",
+  "PROPOSED_DATE": "Proposatutako data",
+  "PROPOSAL_PENDING_INFO": "Zure aldaketa proposamena bidali dugu. Tatuatzaileak erantzuten duenean jakinaraziko dizugu.",
+  "PROPOSAL_SENT_SUCCESS": "Proposamena ondo bidali da",
+  "PROPOSAL_CANCELLED": "Proposamena bertan behera utzi da",
+  "CANCEL_PROPOSAL_CONFIRM_HEADER": "Proposamena bertan behera utzi",
+  "CANCEL_PROPOSAL_CONFIRM_MESSAGE": "Ziur zaude hitzorduaren aldaketa proposamena bertan behera utzi nahi duzula?",
+  "RESCHEDULE_TITLE": "Hitzorduaren aldaketa proposatu",
+  "RESCHEDULE_CURRENT_APPOINTMENT": "Uneko hitzordua",
+  "RESCHEDULE_NEW_DATE": "Data berria",
+  "RESCHEDULE_NEW_HOUR": "Ordu berria",
+  "RESCHEDULE_REASON_LABEL": "Aldaketaren arrazoia",
+  "RESCHEDULE_REASON_PLACEHOLDER": "Esaiozu tatuatzaileari zergatik behar duzun hitzordua aldatu...",
+  "RESCHEDULE_SUBMIT": "Proposamena bidali",
+  "RESCHEDULE_REASON_REQUIRED": "Hautatu ordu bat eta adierazi aldaketaren arrazoia"
 }

@@ -10,7 +10,7 @@ import { NotificacionService } from 'src/app/service/notificacion.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Storage } from '@ionic/storage-angular';
 import { ThemeService } from 'src/app/backend/theme.service';
-import { take } from 'rxjs';
+import { firstValueFrom, take } from 'rxjs';
 
 
 @Component({
@@ -127,17 +127,16 @@ export class PerfilPage implements OnInit {
       });
   }
 
-  formatCorreo(){
+  async formatCorreo(){
     const correo = this.correo.trim().toLowerCase();
-     this.user.verificarCorreoExistente(correo).subscribe(existe => {
-      console.log(existe);
-      if(!existe){
-        this.registro = true;
-        console.log(this.registro, "Rgistro");
-      } else {
-        this.correoExistente = existe;
-      }
-    });
+    const existe = await this.user.correoRegistrado(correo);
+    console.log(existe);
+    if(!existe){
+      this.registro = true;
+      console.log(this.registro, "Rgistro");
+    } else {
+      this.correoExistente = existe;
+    }
   }
 
   comprobarCorreo(){
@@ -184,7 +183,8 @@ export class PerfilPage implements OnInit {
 
     try {
       // 1. Crear usuario
-      const usuario = await this.user.createUser(this.nombre, this.correo, this.password, this.phone);
+      const codigo = this.codigoValido ? this.codigoDescuento.trim().toUpperCase() : undefined;
+      const usuario = await this.user.createUser(this.nombre, this.correo, this.password, this.phone, codigo);
       if (!usuario) throw new Error('Error creando el usuario');
 
       const user = await this.afAuth.currentUser;
@@ -311,37 +311,30 @@ export class PerfilPage implements OnInit {
     this.themeService.cambiarTema(tema);
   }
 
-  codigoSorteo: string = '';
-  codigoSorteoValido: boolean = false;
-
+  /**
+   * Comprueba el código del registro: primero en codigosDescuento (donde los crea Meowth
+   * desde Almeyda Studio) y, si no está, en codigosSorteo. Ambas con {codigo, activo}.
+   */
   verificarCodigoSorteo() {
-    this.codigoSorteoValido = false;
+    this.codigoValido = false;
     clearTimeout(this.codigoTimer);
 
-    const codigo = this.codigoSorteo?.trim().toUpperCase();
+    const codigo = this.codigoDescuento?.trim().toUpperCase();
 
     if (!codigo) {
       return;
     }
 
-    this.codigoTimer = setTimeout(() => {
-      this.firestore.getWhere('codigosSorteo', 'codigo', '==', codigo)
-        .pipe(take(1))
-        .subscribe({
-          next: (docs: any[]) => {
-            const doc = docs?.[0];
-            const valido = docs?.length > 0 && doc?.activo === true;
-            this.codigoSorteoValido = valido;
-            if (valido) {
-              this.codigoSorteo = codigo;
-              // Aquí puedes guardar que el usuario participa en el sorteo
-              // por ejemplo: this.usuario.codigoSorteo = codigo;
-            }
-          },
-          error: () => {
-            this.codigoSorteoValido = false;
-          }
-        });
+    this.codigoTimer = setTimeout(async () => {
+      let valido = false;
+      for (const coleccion of ['codigosDescuento', 'codigosSorteo']) {
+        try {
+          const docs: any[] = await firstValueFrom(this.firestore.getWhere(coleccion, 'codigo', '==', codigo).pipe(take(1)));
+          if (docs?.some(d => d?.activo === true)) { valido = true; break; }
+        } catch { /* sin permiso o sin conexión: se prueba la siguiente */ }
+      }
+      // Solo vale si el texto no ha cambiado mientras se comprobaba.
+      this.codigoValido = valido && this.codigoDescuento?.trim().toUpperCase() === codigo;
     }, 600);
   }
 

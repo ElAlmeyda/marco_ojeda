@@ -50,7 +50,9 @@
     "NOT_RECEIVED": "Didn't receive the email?",
     "RESEND_EMAIL": "Resend email",
     "ALREADY_VERIFIED": "I have already verified my email",
-    "DANGER_ZONE": "Irreversible actions"
+    "DANGER_ZONE": "Irreversible actions",
+    "EMAIL": "Email",
+    "SECURITY": "Security"
   },
   "FAVS": {
     "LOGIN_REQUIRED": "Log in to have favourite tattoo artists",
@@ -67,7 +69,9 @@
   },
   "CLOSE": "Close",
   "PLAN": {
-    "NO_ADS": "Ad-Free Plan"
+    "NO_ADS": "Ad-Free Plan",
+    "ONE_MONTH": "1 month",
+    "PER_MONTH": "/ month"
   },
   "SUBSCRIPTION": {
     "RENEWAL": "Your subscription will automatically renew at the same price and period until you cancel it on the Play Store or App Store. You will be accepting our",
@@ -81,7 +85,11 @@
   "PRE_CONSULTATION": "Pre-Consultation",
   "BOOK_APPOINTMENT": "Book Appointment",
   "NO_PHOTOS": "No photos to show.",
-  "EVENTS": "Events",
+  "EVENTS": {
+    "TITLE": "Events",
+    "NO_EVENTS": "No events available",
+    "NO_ARTISTS": "No artists in this event"
+  },
   "REVIEWS": "Reviews",
   "NO_REVIEWS": "This tattoo artist has no reviews yet.",
   "LEAVE_REVIEW": "Leave your review",
@@ -157,6 +165,7 @@
     "BOOK": "Book appointment",
     "NEXT": "Next",
     "NO_HOURS": "No available time slots",
+    "NO_SCHEDULE": "This tattoo artist doesn't have an available schedule yet to book an appointment.",
     "USER_NAME": "Your name",
     "USER_PHONE": "Your phone number",
     "USER_EMAIL": "Your email",
@@ -183,7 +192,8 @@
     "APPOINTMENT_TYPE": "Appointment type:",
     "STYLES": "Styles:",
     "ZONE": "Which zone:",
-    "COMMENTS": "Additional comments:"
+    "COMMENTS": "Additional comments:",
+    "SELECT_WORKER": "Select a tattoo artist"
   },
   "NOTICIA": "News",
   "COMMENT_PLACEHOLDER": "Write your opinion...",
@@ -419,8 +429,8 @@
     "AND": " and the ",
     "PRIVACY_POLICY": "Privacy Policy"
   },
-  "TERMS_TITLE": "Terms of Use and Privacy Policy of iTattoo",
-  "TERMS_INTRO": "By using our application, you confirm that you are over 18 years of age and accept the Terms of Use and Privacy Policy of iTattoo. You can consult the full version from the app settings.",
+  "TERMS_TITLE": "Terms of Use and Privacy Policy of isInk",
+  "TERMS_INTRO": "By using our application, you confirm that you are over 18 years of age and accept the Terms of Use and Privacy Policy of isInk. You can consult the full version from the app settings.",
   "TERMS_KEY_POINTS": "Key points:",
   "TERMS_POINT_1": "You must be over 18 years of age to use the app.",
   "TERMS_POINT_2": "Your profile information will be visible to tattoo artists with whom you book appointments.",
@@ -431,11 +441,11 @@
   "TERMS_POINT_3D": "Adding pornographic, obscene or inappropriate content.",
   "TERMS_POINT_3E": "Uploading other people's material without their consent.",
   "TERMS_POINT_3F": "Any form of hate speech, including racist, xenophobic or discriminatory insults.",
-  "TERMS_POINT_4": "iTattoo will cooperate with the authorities in the event of any illegal activity detected on the platform.",
-  "TERMS_POINT_5": "iTattoo will not sell or transfer your personal data to third parties without your consent, except where required by law.",
+  "TERMS_POINT_4": "isInk will cooperate with the authorities in the event of any illegal activity detected on the platform.",
+  "TERMS_POINT_5": "isInk will not sell or transfer your personal data to third parties without your consent, except where required by law.",
   "LEGAL_OWNER": "Dario Almeida",
   "LEGAL_INFO": "self-employed professional registered in Spain. For legal enquiries: almeyda.dw.studio@gmail.com.",
-  "LEGAL_APP_DESC": "iTattoo is an application that connects clients with tattoo professionals to facilitate the search, appointment booking and management of the tattooing process in a safe and professional manner.",
+  "LEGAL_APP_DESC": "isInk is an application that connects clients with tattoo professionals to facilitate the search, appointment booking and management of the tattooing process in a safe and professional manner.",
   "SUMMARY": "Summary",
   "SUMMARY_AGE": "The app is for users aged 18 and over only.",
   "SUMMARY_CONTENT_RESPONSIBILITY": "We are not responsible for the content you post, but we may remove it if it violates these conditions.",
@@ -443,7 +453,7 @@
   "SUMMARY_COMMUNITY_RULES": "Using the app implies acceptance of these conditions and the code of conduct.",
   "SUMMARY_PRIVACY_POLICY": "Read our Privacy Policy to learn how we handle your data.",
   "LEGAL_SECTION": "Legal Conditions",
-  "WHO_CAN_USE": "Who can use iTattoo?",
+  "WHO_CAN_USE": "Who can use isInk?",
   "WHO_CAN_USE_DESC": "Only persons over 18 years of age or persons who have reached the age of majority in their country may use the app. By registering, you declare that you meet this requirement.",
   "USER_GUARANTEE": "You guarantee that the information you provide is truthful and that you will use the app in a respectful and lawful manner.",
   "ALLOWED_CONTENT": "Permitted use",
@@ -468,11 +478,11 @@
   "ABUSE_1": "We reserve the right to suspend or delete accounts with activity that violates these conditions.",
   "ABUSE_2": "We will cooperate with the competent authorities in the event of illegal conduct detected on the platform.",
   "DISCLAIMER": "Limitation of liability",
-  "DISCLAIMER_DESC": "iTattoo facilitates the connection between clients and professionals but is not a party to the relationship between them. We are not responsible for the behaviour of users, the outcome of tattoos performed or agreements between clients and tattoo artists. This limitation does not affect liability for gross negligence or conduct that cannot be legally limited.",
+  "DISCLAIMER_DESC": "isInk facilitates the connection between clients and professionals but is not a party to the relationship between them. We are not responsible for the behaviour of users, the outcome of tattoos performed or agreements between clients and tattoo artists. This limitation does not affect liability for gross negligence or conduct that cannot be legally limited.",
   "MODIFICATION_TERMS": "Amendments to the conditions",
   "MODIFICATION_TERMS_DESC": "We reserve the right to modify these conditions at any time, notifying you at least 14 days in advance through the app or by email.",
   "LAST_UPDATE": "Last updated: 26 June 2025.",
-  "PRIVACY_INTRO": "Welcome to the Privacy Policy of <strong>iTattoo</strong>. This policy explains what data we collect, how we use it, who we share it with and what your rights are as a user. Compliance is governed by the General Data Protection Regulation (GDPR, EU 2016/679) and applicable Spanish legislation.",
+  "PRIVACY_INTRO": "Welcome to the Privacy Policy of <strong>isInk</strong>. This policy explains what data we collect, how we use it, who we share it with and what your rights are as a user. Compliance is governed by the General Data Protection Regulation (GDPR, EU 2016/679) and applicable Spanish legislation.",
   "PRIVACY_SECTION_1_TITLE": "1. Data controller",
   "PRIVACY_SECTION_1_TEXT": "<strong>Dario Almeida</strong>, self-employed professional registered in Spain. To exercise your rights or for legal enquiries: almeyda.dw.studio@gmail.com.",
   "PRIVACY_SECTION_2_TITLE": "2. Data we collect",
@@ -489,7 +499,7 @@
   "PRIVACY_SECTION_4_TITLE": "4. Legal basis for processing",
   "PRIVACY_SECTION_4_TEXT": "We process your data under the following legal bases: (a) Performance of a contract: to provide you with the app's services. (b) Consent: for push notifications and health data — you may withdraw this at any time. (c) Legal obligation: to comply with tax or legal requirements. (d) Legitimate interest: to improve the app and prevent fraud.",
   "PRIVACY_SECTION_5_TITLE": "5. Geolocation information",
-  "PRIVACY_SECTION_5_TEXT": "If you grant location permissions, iTattoo will use your coordinates to show you nearby tattoo artists. We do not share your location with third parties. You can revoke this permission at any time from your device settings.",
+  "PRIVACY_SECTION_5_TEXT": "If you grant location permissions, isInk will use your coordinates to show you nearby tattoo artists. We do not share your location with third parties. You can revoke this permission at any time from your device settings.",
   "PRIVACY_SECTION_6_TITLE": "6. Use of your information",
   "PRIVACY_SECTION_6_TEXT": "We use your data to:",
   "PRIVACY_SECTION_6_POINT_1": "Provide you with tattoo artist search and booking services.",
@@ -510,8 +520,65 @@
   "PRIVACY_SECTION_11_TEXT_1": "Some of our providers (such as Google/Firebase) may process data on servers outside the European Economic Area.",
   "PRIVACY_SECTION_11_TEXT_2": "In such cases, we ensure that appropriate safeguards exist in accordance with the GDPR: standard contractual clauses or other mechanisms recognised by the European Commission.",
   "PRIVACY_SECTION_12_TITLE": "12. Minors",
-  "PRIVACY_SECTION_12_TEXT": "iTattoo is intended exclusively for users aged 18 and over. We do not knowingly collect data from minors. If we detect that a user is a minor, we will proceed to delete their account and data.",
+  "PRIVACY_SECTION_12_TEXT": "isInk is intended exclusively for users aged 18 and over. We do not knowingly collect data from minors. If we detect that a user is a minor, we will proceed to delete their account and data.",
   "PRIVACY_SECTION_13_TITLE": "13. Changes to this policy",
   "PRIVACY_SECTION_13_TEXT": "We may update this policy from time to time. We will notify you of relevant changes through the app or by email. The most recent version will always be available in the app.",
-  "PRIVACY_LAST_UPDATED": "Last updated: 26 June 2025."
+  "PRIVACY_LAST_UPDATED": "Last updated: 26 June 2025.",
+  "APPOINTMENT_STATUS": {
+    "Pendiente": "Pending",
+    "Aceptado": "Accepted",
+    "Editada": "Edited",
+    "CambioPropuesto": "Change proposed"
+  },
+  "MAP": {
+    "VIEW_PROFILE": "View profile"
+  },
+  "PROFILE": {
+    "STYLES": "Styles"
+  },
+  "ALERT": {
+    "EMAIL_VERIFIED_HEADER": "Email verified!",
+    "ERROR": "Error",
+    "OK": "OK",
+    "SUCCESS": "Success!"
+  },
+  "OFFERS": {
+    "BADGE": "Offer",
+    "NO_OFFERS": "No offers available",
+    "TITLE": "Offers"
+  },
+  "PAYMENT": {
+    "SELECT_PLAN_FIRST": "Select a plan first",
+    "SUCCESS_PURCHASE": "Purchase completed successfully!"
+  },
+  "RESET_PASSWORD": {
+    "ERROR_MESSAGE": "Could not reset the password. Please try again.",
+    "SUCCESS_MESSAGE": "Your password has been reset successfully."
+  },
+  "VALIDATE_EMAIL": {
+    "ERROR_MESSAGE": "Could not verify the email: {{errorMsg}}",
+    "SUCCESS_MESSAGE": "Your email has been verified successfully."
+  },
+  "EXPLORAR": "Explore",
+  "INFO": "Info",
+  "PHOTOS": "Photos",
+  "SKETCHES": {
+    "LOADING": "Loading sketches"
+  },
+  "PROPOSE_CHANGE": "Propose change",
+  "CANCEL_PROPOSAL": "Cancel proposal",
+  "PROPOSED_DATE": "Proposed date",
+  "PROPOSAL_PENDING_INFO": "We've sent your change proposal. We'll let you know when the artist responds.",
+  "PROPOSAL_SENT_SUCCESS": "Proposal sent successfully",
+  "PROPOSAL_CANCELLED": "Proposal cancelled",
+  "CANCEL_PROPOSAL_CONFIRM_HEADER": "Cancel proposal",
+  "CANCEL_PROPOSAL_CONFIRM_MESSAGE": "Are you sure you want to cancel the appointment change proposal?",
+  "RESCHEDULE_TITLE": "Propose appointment change",
+  "RESCHEDULE_CURRENT_APPOINTMENT": "Current appointment",
+  "RESCHEDULE_NEW_DATE": "New date",
+  "RESCHEDULE_NEW_HOUR": "New time",
+  "RESCHEDULE_REASON_LABEL": "Reason for the change",
+  "RESCHEDULE_REASON_PLACEHOLDER": "Tell the artist why you need to change the appointment...",
+  "RESCHEDULE_SUBMIT": "Send proposal",
+  "RESCHEDULE_REASON_REQUIRED": "Select a time and enter the reason for the change"
 }

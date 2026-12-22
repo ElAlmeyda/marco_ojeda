@@ -38,8 +38,10 @@ export class UsuariosService {
     );
   }
 
-  async createUser(nombre:string, correo:string, password:string, movil:string){
-    const data = {nombre, correo, movil, uid:'',};
+  async createUser(nombre:string, correo:string, password:string, movil:string, codigoSorteo?: string){
+    const data: any = {nombre, correo, movil, uid:'',};
+    // Código de embajador (p. ej. ALMEYDASTUDIO): ya validado en el registro.
+    if (codigoSorteo) { data['codigoSorteo'] = codigoSorteo; data['codigoDescuento'] = codigoSorteo; }
       try{
         await this.firestroreAuth.registrarse(correo, password);
         const uid: string | null = await this.firestroreAuth.getUid();
@@ -47,6 +49,7 @@ export class UsuariosService {
           const uidString = uid;
           data['uid'] = uid;
           this.firestoreService.creatDoc(data, this.path, uidString);
+          this.firestoreService.marcarCorreoRegistrado(correo);
           this.notificacion.inicializar(uidString);
         } else {
           return false;
@@ -102,6 +105,10 @@ export class UsuariosService {
 
   verificarCorreoExistente(correo: string): Observable<boolean> {
     return this.firestoreService.verificarCorreoExistente(correo);
+  }
+
+  correoRegistrado(correo: string): Promise<boolean> {
+    return this.firestoreService.correoRegistrado(correo);
   }
 
   marcarUsuarioComoEliminado(usuario: any, uid: string): Promise<void> {

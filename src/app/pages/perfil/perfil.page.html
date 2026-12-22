@@ -1,8 +1,3 @@
-<ion-header [translucent]="true">
-  <ion-toolbar class="main-toolbar">
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
 
   <!-- ── LOGIN / REGISTRO ── -->
@@ -136,14 +131,14 @@
       </div>
       <p class="field-error" *ngIf="!isValidPassword()">{{ 'REGISTER.INVALID_PASSWORD' | translate }}</p>
 
-      <!-- ── Código de descuento (opcional) ── -->
+      <!-- ── Código de sorteo (opcional) ── -->
       <div class="codigo-descuento-wrap">
         <div class="codigo-input-row">
           <ion-input
             label-placement="floating"
             fill="outline"
             class="auth-input"
-            label="Código de descuento (opcional)"
+            label="Código de sorteo (opcional)"
             [(ngModel)]="codigoDescuento"
             (ngModelChange)="verificarCodigoSorteo()"
             [ngModelOptions]="{standalone: true}">

@@ -70,6 +70,8 @@ export class PedirCitaPage implements OnInit {
   fechaSeleccionada: string = '';
   fechasDisponibles: string[] = [];
   horasLibres: string[] = [];
+  horasConsultadas = false;
+  eventoActivo: any = null;
   tatuadorSeleccionado!: Trabajador;
   mensaje='';
   tipo='';
@@ -207,6 +209,12 @@ export class PedirCitaPage implements OnInit {
     });
   }
 
+  get sinHorarioConfigurado(): boolean {
+    const horario = this.tatuador?.horario;
+    if (!horario || horario.length === 0) return true;
+    return !horario.some(h => h.turnos?.length > 0);
+  }
+
   get highlightedDates() {
     return this.fechasDisponibles.map(fecha => {
       if (this.diasConEventos[fecha]) {
@@ -244,6 +252,9 @@ export class PedirCitaPage implements OnInit {
     // NO resetear: fechaSeleccionada, horasLibres, etc.
     // Solo si quieres, puedes mantener horaSeleccionada vacía:
     this.horaSeleccionada = '';
+    this.horasLibres = [];
+    this.horasConsultadas = false;
+    this.eventoActivo = null;
 
     // Generar fechas disponibles según el trabajador
     if (this.tatuador.horario) {
@@ -487,10 +498,13 @@ export class PedirCitaPage implements OnInit {
     // Revisar si hay eventos del día
     const evento = this.diasConEventos[fecha];
     this.cita.direccion = evento ? evento.ciudad : this.tatuador.ciudad;
+    this.eventoActivo = evento || null;
     if (evento) {
       const msg = this.translate.instant('TATTOOIST.EVENT_WARNING', { ciudad: evento.ciudad });
       this.presentToast(msg, 'warning');
-    } 
+    }
+
+    this.horasConsultadas = false;
 
     const diasSemanaArray = ["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];
 
@@ -578,6 +592,7 @@ export class PedirCitaPage implements OnInit {
                 return ah * 60 + am - (bh * 60 + bm);
               });
 
+              this.horasConsultadas = true;
               console.log("Horas libres considerando duración y citas previas:", this.horasLibres);
             });
           });
@@ -631,6 +646,7 @@ export class PedirCitaPage implements OnInit {
     this.fechaSeleccionada = fecha;
 
     const evento = this.diasConEventos[fecha];
+    this.eventoActivo = evento || null;
     if (evento) {
       // Mostrar alerta de ciudad temporal
       const msg = this.translate.instant('TATTOOIST.EVENT_WARNING', { ciudad: evento.ciudad });

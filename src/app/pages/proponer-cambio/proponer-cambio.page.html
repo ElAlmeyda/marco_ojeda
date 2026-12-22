@@ -1,0 +1,88 @@
+<ion-content>
+
+  <div class="appt-screen" *ngIf="citaEncontrada && cita">
+
+    <!-- Header inline -->
+    <div class="appt-header">
+      <button class="appt-back-btn" (click)="volver()">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </button>
+      <div class="appt-header-info">
+        <h2 class="appt-title">{{ 'RESCHEDULE_TITLE' | translate }}</h2>
+      </div>
+    </div>
+
+    <form>
+      <div class="appt-step">
+
+        <!-- Resumen de la cita actual -->
+        <div class="form-block">
+          <span class="section-label">{{ 'RESCHEDULE_CURRENT_APPOINTMENT' | translate }}</span>
+          <div class="info-row date-row">
+            <ion-icon name="calendar-outline" class="row-icon"></ion-icon>
+            <span>{{ cita.dia | date:'dd/MM/yyyy' }} · {{ cita.hora }}</span>
+          </div>
+        </div>
+
+        <!-- Nueva fecha -->
+        <div class="form-block" *ngIf="fechasDisponibles.length > 0">
+          <span class="section-label">{{ 'RESCHEDULE_NEW_DATE' | translate }}</span>
+          <div class="datetime-wrap">
+            <ion-datetime
+              presentation="date"
+              [min]="fechaMin"
+              [isDateEnabled]="habilitarFecha"
+              [(ngModel)]="fechaSeleccionada"
+              [ngModelOptions]="{standalone: true}"
+              (ionChange)="onDateSelected()">
+            </ion-datetime>
+          </div>
+        </div>
+
+        <div class="event-warning-banner" *ngIf="eventoActivo">
+          <ion-icon name="airplane-outline"></ion-icon>
+          <span>{{ 'TATTOOIST.EVENT_WARNING' | translate: { ciudad: eventoActivo.ciudad } }}</span>
+        </div>
+
+        <!-- Horas disponibles -->
+        <div class="form-block" *ngIf="fechaSeleccionada && horasConsultadas">
+          <span class="section-label">{{ 'RESCHEDULE_NEW_HOUR' | translate }}</span>
+          <div class="chips-scroll" *ngIf="horasLibres.length > 0">
+            <button
+              class="hour-chip"
+              [class.hour-chip-active]="horaSeleccionada === hora"
+              *ngFor="let hora of horasLibres"
+              (click)="horaSeleccionada = hora">
+              {{ hora }}
+            </button>
+          </div>
+          <div class="no-hours-msg" *ngIf="horasLibres.length === 0">
+            <ion-icon name="time-outline"></ion-icon>
+            <span>{{ 'APPOINTMENT.NO_HOURS' | translate }}</span>
+          </div>
+        </div>
+
+        <!-- Motivo -->
+        <div class="form-block" *ngIf="horaSeleccionada">
+          <span class="section-label">{{ 'RESCHEDULE_REASON_LABEL' | translate }}</span>
+          <ion-textarea
+            class="form-textarea"
+            [(ngModel)]="motivo"
+            [ngModelOptions]="{standalone: true}"
+            [placeholder]="'RESCHEDULE_REASON_PLACEHOLDER' | translate"
+            autoGrow="true">
+          </ion-textarea>
+        </div>
+
+        <button
+          class="appt-cta-btn"
+          (click)="enviarPropuesta()"
+          [disabled]="!horaSeleccionada || !motivo.trim() || enviando">
+          {{ 'RESCHEDULE_SUBMIT' | translate }}
+        </button>
+
+      </div>
+    </form>
+  </div>
+
+</ion-content>

@@ -313,6 +313,11 @@ export const registrarUsuario = onRequest(async (req, res) => {
       aceptaCondiciones: true,
     });
 
+    // Marcador público (sin datos personales) para que la app pueda comprobar
+    // si un correo ya está registrado, sin exponer la colección Usuarios.
+    const correoId = body.correo.trim().toLowerCase();
+    await db.collection("CorreosRegistrados").doc(correoId).set({ existe: true });
+
     // Respondemos a n8n con datos del usuario creado
     res.status(200).send({
       ok: true,
