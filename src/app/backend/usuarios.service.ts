@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FirestoreService } from '../service/firestore.service';
 import { Usuario } from '../model';
-import { Observable, filter, finalize, lastValueFrom, map, pipe, tap } from 'rxjs';
+import { Observable, filter, finalize, lastValueFrom, map, of, pipe, switchMap, tap } from 'rxjs';
 import { FirestoreAuthService } from '../service/firestore-auth.service';
 import { NotificacionService } from '../service/notificacion.service';
 import { AngularFireStorage } from '@angular/fire/compat/storage';
@@ -31,7 +31,19 @@ export class UsuariosService {
   }
 
   getUsuarios(){
-    return this.firestoreService.getCollection<Usuario>(this.path).pipe(
+    // Las reglas de Firestore solo permiten a cada usuario leer su propio
+    // documento (esDueno(uid)); una lectura de toda la colección aquí es
+    // rechazada por completo, por lo que nos limitamos al doc del usuario
+    // autenticado en ese momento.
+    return this.firestroreAuth.stateAuth().pipe(
+      switchMap(authUser => {
+        if (!authUser) {
+          return of([] as Usuario[]);
+        }
+        return this.firestoreService.getDoc<Usuario>(this.path, authUser.uid).pipe(
+          map((res: Usuario | undefined) => res ? [res] : [])
+        );
+      }),
       tap((res: Usuario[]) => {
         this.usuario = res;
       })
