@@ -191,7 +191,6 @@ export class PedirCitaPage implements OnInit {
               this.horaSeleccionada = '';
               this.horasLibres = [];
               this.horasConsultadas = false;
-              this.presentToast(this.translate.instant('APPOINTMENT.MONTH_LIMIT_REACHED'), "danger");
             }
           });
         }
@@ -449,9 +448,7 @@ export class PedirCitaPage implements OnInit {
       } catch (err: any) {
         console.error("❌ Error al guardar cita:", err);
         await loading.dismiss();
-        if (err?.message === 'LIMITE_MES_ALCANZADO') {
-          this.presentToast(this.translate.instant('APPOINTMENT.MONTH_LIMIT_REACHED'), "danger");
-        } else {
+        if (err?.message !== 'LIMITE_MES_ALCANZADO') {
           this.presentToast(this.translate.instant('APPOINTMENT.MISSING_FIELDS'), "danger");
         }
       }

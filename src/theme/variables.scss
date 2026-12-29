@@ -3358,7 +3358,7 @@ ion-select.form-item {
   background: var(--ion-card-background);
   --border-color: #2E2E2E;
   --border-radius: 10px;
-  --color: #EDEDED;
+  --color: var(--ion-text-color);
   --placeholder-color: #808080;
   --highlight-color-focused: #C9A86A;
   --padding-start: 14px;
@@ -3905,6 +3905,12 @@ body.light-theme {
   .row-divider           { background: #D8D0C4; }
   .section-divider       { background: #D8D0C4; }
   .card-divider          { background: #D8D0C4; }
+
+  // ── Step indicator (pedir cita) ────────────────────────
+  .step-dot              { background: #D8D0C4; border-color: #C4BCAE; }
+  .step-dot.step-dot-active { background: #C9A86A; border-color: #C9A86A; }
+  .step-dot.step-dot-done   { background: #44E283; border-color: #44E283; }
+  .step-line             { background: #D8D0C4; }
 
   .theme-btn             { background: #EDE8DF; border-color: #D8D0C4; color: #6B6560; }
   .theme-btn.theme-btn-active { background: rgba(201,168,106,0.15); border-color: #C9A86A; color: #C9A86A; }
