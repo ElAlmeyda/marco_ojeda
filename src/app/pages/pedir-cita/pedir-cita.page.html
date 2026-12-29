@@ -85,6 +85,16 @@
               [highlightedDates]="highlightedDates">
             </ion-datetime>
           </div>
+
+          <div class="event-warning-banner" *ngIf="mesActualAgotado">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span *ngIf="proximaFechaDisponible">
+              {{ 'APPOINTMENT.MONTH_FULL_NEXT_DATE' | translate: { fecha: (proximaFechaDisponible | date: 'longDate') } }}
+            </span>
+            <span *ngIf="!proximaFechaDisponible">
+              {{ 'APPOINTMENT.MONTH_LIMIT_REACHED' | translate }}
+            </span>
+          </div>
         </div>
 
         <div class="event-warning-banner" *ngIf="eventoActivo">
@@ -125,7 +135,7 @@
           <div class="form-block">
             <ion-select [label]="'APPOINTMENT.STYLES' | translate" class="form-item" [(ngModel)]="estilo" [ngModelOptions]="{standalone: true}" interface="action-sheet" interfaceOptions="{ cssClass: 'custom-action-sheet' }">
               <ion-select-option *ngFor="let estilos of tatuador.estilos" [value]="estilos">
-                {{ 'STYLE.' + estilos | translate }}
+                {{ estilos | styleLabel }}
               </ion-select-option>
             </ion-select>
           </div>
@@ -153,13 +163,16 @@
 
           <!-- Upload boceto -->
           <input type="file" accept="image/*" hidden #fileInput (change)="onFileSelected($event)">
-          <button class="upload-btn" (click)="fileInput.click()">
-            <ion-icon name="image-outline"></ion-icon>
-            {{ 'APPOINTMENT.UPLOAD_SKETCH' | translate }}
-          </button>
+          <div class="upload-row">
+            <button class="upload-btn" [class.has-preview]="bocetoPreview" (click)="fileInput.click()">
+              <ion-icon name="image-outline"></ion-icon>
+              {{ 'APPOINTMENT.UPLOAD_SKETCH' | translate }}
+            </button>
 
-          <div class="boceto-preview" *ngIf="bocetoPreview">
-            <img [src]="bocetoPreview" />
+            <button type="button" class="boceto-thumb" *ngIf="bocetoPreview" (click)="fileInput.click()">
+              <img [src]="bocetoPreview" />
+              <ion-icon name="create-outline" class="thumb-edit-badge"></ion-icon>
+            </button>
           </div>
 
         </div>
@@ -321,7 +334,7 @@
 
           <div class="form-block">
             <ion-select [label]="'APPOINTMENT.STYLE' | translate" class="form-item" [(ngModel)]="estilo" [ngModelOptions]="{standalone: true}" interface="action-sheet" interfaceOptions="{ cssClass: 'custom-action-sheet' }">
-              <ion-select-option *ngFor="let estilos of tatuador.estilos">{{ estilos }}</ion-select-option>
+              <ion-select-option *ngFor="let estilos of tatuador.estilos" [value]="estilos">{{ estilos | styleLabel }}</ion-select-option>
             </ion-select>
           </div>
 

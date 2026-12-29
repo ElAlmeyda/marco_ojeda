@@ -89,6 +89,55 @@ button { font-family: inherit; }
   color: #808080;
 }
 
+// ── Error al cargar los planes ──────────────────────────────
+.plans-error {
+  background: var(--ion-card-background);
+  border: 1px solid #2E2E2E;
+  border-radius: 14px;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.plans-error-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #808080;
+}
+
+.plans-retry-btn {
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9px;
+  border: 1.5px solid #C9A86A;
+  background: rgba(201, 168, 106, 0.08);
+  color: #C9A86A;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 160ms var(--ease-out);
+
+  ion-icon { font-size: 18px; }
+
+  &:active { transform: scale(0.96); }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { background: rgba(201, 168, 106, 0.16); }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 2px;
+  }
+}
+
 // ── Planes ────────────────────────────────────────────────
 .plan-card {
   min-height: 72px;

@@ -1,11 +1,11 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { Router } from '@angular/router';
-import { AlertController, IonModal, LoadingController, ToastController } from '@ionic/angular';
+import { AlertController, LoadingController, ToastController } from '@ionic/angular';
 import { TranslateService } from '@ngx-translate/core';
 import { TiendaService } from 'src/app/backend/tienda.service';
 import { UsuariosService } from 'src/app/backend/usuarios.service';
-import { Noticia, Tatuador, Usuario } from 'src/app/model';
+import { Tatuador, Usuario } from 'src/app/model';
 import { FirestoreAuthService } from 'src/app/service/firestore-auth.service';
 import { FirestoreService } from 'src/app/service/firestore.service';
 import { NotificacionService } from 'src/app/service/notificacion.service';
@@ -16,11 +16,7 @@ import { NotificacionService } from 'src/app/service/notificacion.service';
   styleUrls: ['./noticias.page.scss'],
 })
 export class NoticiasPage implements OnInit {
-  @ViewChild(IonModal) modal!: IonModal;
-  noticiaSeleccionada: any = null;
   uid='';
-  noticias: Noticia [] = [];
-  segmentoSeleccionado: string = 'recientes';
   estiloSeleccionado: string | null = null;
   estilos = [
     { nombre: 'Realismo', imagen: 'assets/estilos/realismo.jpg' },
@@ -38,7 +34,6 @@ export class NoticiasPage implements OnInit {
     { nombre: 'Surrealismo', imagen: 'assets/estilos/surrealismo.jpg' },
     { nombre: 'Biomecánico', imagen: 'assets/estilos/biomecanico.jpg' },
     { nombre: 'Anime', imagen: 'assets/estilos/anime.jpg' },
-    { nombre: 'Oriental', imagen: 'assets/estilos/oriental.jpg' },
     { nombre: 'Microrealismo', imagen: 'assets/estilos/microrealismo.jpg' },
     { nombre: 'Mahori', imagen: 'assets/estilos/mahori.jpg' },
     { nombre: 'Chicano', imagen: 'assets/estilos/chicano.jpg' },
@@ -79,7 +74,8 @@ export class NoticiasPage implements OnInit {
   }
 
   ngOnInit() {
-    this.obtenerNoticias();
+    this.obtenerBocetos();
+    this.cargarBocetosFavoritos();
   }
 
   cargarBocetosFavoritos() {
@@ -96,15 +92,6 @@ export class NoticiasPage implements OnInit {
   }
 
 
-
-  onSegmentChange(event: any) {
-    this.segmentoSeleccionado = event.detail.value;
-
-    if (this.segmentoSeleccionado === 'antiguas' && !this.bocetosCargados) {
-      this.obtenerBocetos();
-      this.cargarBocetosFavoritos();
-    }
-  }
 
   marcarBocetosFavoritos() {
     if (!this.bocetosFiltrados || !this.bocetosFavoritos) return;
@@ -164,12 +151,6 @@ export class NoticiasPage implements OnInit {
   }
 
 
-  obtenerNoticias(){
-    this.firestore.getNoticias().subscribe(res => {
-      this.noticias = res;
-    })
-  }
-
   obtenerBocetos() {
     if (this.bocetosCargados) return;
     this.cargando = true;
@@ -193,15 +174,6 @@ export class NoticiasPage implements OnInit {
     });
   }
 
-
-  abrirModal(noticia: any) {
-    this.noticiaSeleccionada = noticia;
-    this.modal.present();
-  }
-
-  cerrarModal() {
-    this.modal.dismiss();
-  }
 
   seleccionarEstilo(estilo: any) {
     console.log("Estilo seleccionado:", estilo.nombre);

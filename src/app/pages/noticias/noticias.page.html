@@ -3,55 +3,8 @@
   <!-- ── Vista principal (sin boceto seleccionado) ── -->
   <div *ngIf="!bocetoSeleccionado">
 
-    <!-- Segmento -->
-    <div class="segment-wrapper">
-      <ion-segment [(ngModel)]="segmentoSeleccionado"
-        (ionChange)="onSegmentChange($event)" class="custom-segment">
-        <ion-segment-button value="recientes" class="custom-segment-btn">
-          <ion-label>{{ 'NOTICIA' | translate }}</ion-label>
-        </ion-segment-button>
-        <ion-segment-button value="antiguas" class="custom-segment-btn">
-          <ion-label>{{ 'EXPLORAR' | translate }}</ion-label>
-        </ion-segment-button>
-      </ion-segment>
-    </div>
-
-    <!-- ── Noticias ── -->
-    <div class="news-list" *ngIf="segmentoSeleccionado === 'recientes'">
-      <button type="button" class="news-card" *ngFor="let noticia of noticias" (click)="abrirModal(noticia)">
-        <span class="news-img-wrap" *ngIf="noticia.imagenes">
-          <ion-img [src]="noticia.imagenes" [alt]="noticia.titulo" class="news-img"></ion-img>
-          <span class="news-img-overlay"></span>
-        </span>
-        <span class="news-body">
-          <span class="news-date">{{ noticia.fecha?.toDate() | date:'shortDate' }}</span>
-          <span class="news-title">{{ noticia.titulo }}</span>
-        </span>
-      </button>
-    </div>
-
-    <!-- Modal noticia -->
-    <ion-modal #modal>
-      <ng-template>
-        <div class="modal-inner">
-          <div class="modal-img-wrap" *ngIf="noticiaSeleccionada?.imagenes">
-            <ion-img [src]="noticiaSeleccionada.imagenes" [alt]="noticiaSeleccionada?.titulo" class="modal-img"></ion-img>
-            <div class="modal-img-overlay"></div>
-          </div>
-          <button type="button" class="modal-close-btn" aria-label="Close" (click)="cerrarModal()">
-            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
-          </button>
-          <div class="modal-body">
-            <span class="news-date">{{ noticiaSeleccionada?.fecha?.toDate() | date:'fullDate' }}</span>
-            <h2 class="modal-title">{{ noticiaSeleccionada?.titulo }}</h2>
-            <p class="modal-desc">{{ noticiaSeleccionada?.descripcion }}</p>
-          </div>
-        </div>
-      </ng-template>
-    </ion-modal>
-
     <!-- ── Explorar / Bocetos ── -->
-    <div class="explore-wrapper" *ngIf="segmentoSeleccionado === 'antiguas'">
+    <div class="explore-wrapper">
 
       <!-- Filtros de estilo -->
       <div #scrollContainer class="styles-scroll">
@@ -65,7 +18,7 @@
           <span class="style-avatar">
             <img [src]="estilo.imagen" alt="" loading="lazy" />
           </span>
-          <span class="style-label">{{ ('STYLE.' + estilo.nombre) | translate }}</span>
+          <span class="style-label">{{ estilo.nombre | styleLabel }}</span>
         </button>
       </div>
 
@@ -156,7 +109,7 @@
             {{ tatuador.ciudad }}
           </button>
           <span class="detail-style" *ngIf="bocetoSeleccionado.estilo?.length">
-            {{ 'STYLE.' + bocetoSeleccionado.estilo | translate }}
+            {{ bocetoSeleccionado.estilo | styleLabel }}
           </span>
           <span class="detail-style" *ngIf="!bocetoSeleccionado.estilo || !bocetoSeleccionado.estilo.length">
             {{ 'NOT_SPECIFIED' | translate }}

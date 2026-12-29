@@ -90,9 +90,11 @@ export class TatuadorPage implements OnInit {
         this.usuario.uid= '';
       }
     });
-    this.platform.backButton.subscribeWithPriority(10, () => {
+    this.platform.backButton.subscribeWithPriority(10, (processNextHandler) => {
       if (this.imagenSeleccionada !== null) {
         this.cerrarImagen(); // 👈 Cierra manualmente el modal
+      } else {
+        processNextHandler();
       }
     });
    }
@@ -201,6 +203,8 @@ export class TatuadorPage implements OnInit {
                 idFavorito: favoritoExistente ? favoritoExistente.id : null
               };
             });
+            // Las fotos marcadas como favoritas por el usuario van primero; el resto mantiene su orden original.
+            this.fotosTatuador.sort((a, b) => (b.favorita ? 1 : 0) - (a.favorita ? 1 : 0));
           });
         }
         await this.cargarResenas();
@@ -255,19 +259,8 @@ export class TatuadorPage implements OnInit {
           {
             text: this.translate.instant('CONTINUE'),
             handler: async () => {
-
-              // 🔒 BLOQUEO PREVENTIVO (AQUÍ)
-              const puede = await this.tiendaTatuador.puedeRecibirCitas(this.tatuador.uid);
-
-              if (!puede) {
-                this.presentToast(
-                  'Este profesional ha alcanzado el límite de citas este mes.',
-                  'danger'
-                );
-                return;
-              }
-
-              // ✅ Si pasa, entra al formulario
+              // El límite mensual de citas se controla en el calendario de pedir-cita
+              // (se bloquean los días del mes agotado, no el acceso al formulario).
               const uidTatuador = this.tatuador.uid;
               await this.router.navigate(['/pedir-cita', uidTatuador]);
             }
@@ -326,11 +319,20 @@ export class TatuadorPage implements OnInit {
   }
 
   cargarResenas() {
-    this.tiendaTatuador.getResenaTatuador(this.tatuador.uid).subscribe(res => {
-      this.resenas = res as Resena[];
-      if (this.resenas.length > 0) {
-        const suma = this.resenas.reduce((acc, r) => acc + (r.estrella || 0), 0);
-        this.valoracionMedia = suma / this.resenas.length;
+    this.tiendaTatuador.getResenaTatuador(this.tatuador.uid).subscribe({
+      next: (res) => {
+        this.resenas = (res as Resena[]) || [];
+        if (this.resenas.length > 0) {
+          const suma = this.resenas.reduce((acc, r) => acc + (r.estrella || 0), 0);
+          this.valoracionMedia = suma / this.resenas.length;
+        } else {
+          this.valoracionMedia = 0;
+        }
+      },
+      error: (error) => {
+        console.error('Error al cargar reseñas:', error);
+        this.resenas = [];
+        this.valoracionMedia = 0;
       }
     });
   }
@@ -366,6 +368,10 @@ export class TatuadorPage implements OnInit {
   seleccionarEstrella(valor: number) {
     this.estrellaSeleccionada = valor;
     this.cdr.detectChanges();
+  }
+
+  get ratingLabelKey(): string {
+    return 'RATING_LABEL_' + this.estrellaSeleccionada;
   }
 
   abrirRedSocial(red: string, usuario: string) {
@@ -460,18 +466,8 @@ export class TatuadorPage implements OnInit {
       return;
     }
 
-    // 🔒 BLOQUEO PREVENTIVO: comprobar límite de citas
-    const puede = await this.tiendaTatuador.puedeRecibirCitas(this.tatuador.uid);
-
-    if (!puede) {
-      this.presentToast(
-        'Este profesional ha alcanzado el límite de citas este mes.',
-        'danger'
-      );
-      return;
-    }
-
-    // ✅ Si pasa, entra al formulario con flag de consulta
+    // El límite mensual de citas se controla en el calendario de pedir-cita
+    // (se bloquean los días del mes agotado, no el acceso al formulario).
     const uidTatuador = this.tatuador.uid;
     await this.router.navigate(['/pedir-cita', uidTatuador], {
       queryParams: {

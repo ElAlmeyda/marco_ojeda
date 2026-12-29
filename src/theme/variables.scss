@@ -1347,23 +1347,30 @@
 
 .review-carousel {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-nav {
+  display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 14px;
 }
 
 .carousel-arrow {
   background: #1A1A1A;
   border: 1px solid #2E2E2E;
   border-radius: 50%;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   color: #C9A86A;
-  font-size: 17px;
+  font-size: 15px;
   transition: background 0.2s, border-color 0.2s;
 
   &:hover {
@@ -1373,7 +1380,7 @@
 }
 
 .review-card {
-  flex: 1;
+  width: 100%;
   background: linear-gradient(180deg, #1F1F1F 0%, #1A1A1A 100%);
   border-radius: 16px;
   border: 1px solid #2E2E2E;
@@ -1387,8 +1394,6 @@
 }
 
 .review-counter {
-  align-self: center;
-  margin-top: -4px;
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -1501,75 +1506,116 @@
 .review-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   background: linear-gradient(180deg, #1F1F1F 0%, #1A1A1A 100%);
   border: 1px solid #2E2E2E;
   border-top: 2px solid #C9A86A;
   border-radius: 16px;
-  padding: 20px 16px;
+  padding: 20px 18px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.review-form-header {
+  text-align: center;
+
+  .section-label { margin: 0; }
+}
+
+.review-form-subtitle {
+  margin: 2px 0 0;
+  color: #808080;
+  font-size: 0.74rem;
+}
+
+.star-picker-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
 .star-picker {
   display: flex;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 0;
-  margin: 0 auto;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 999px;
-  width: fit-content;
-  padding-left: 18px;
-  padding-right: 18px;
+  gap: 10px;
 }
 
 .star-pick-icon {
-  font-size: 28px;
-  color: #C9A86A;
+  font-size: 34px;
+  color: #3A3A3A;
   cursor: pointer;
-  transition: transform 0.15s;
+  transition: transform 0.15s, color 0.15s;
 
   &:hover { transform: scale(1.15); }
 }
 
+.star-pick-btn[aria-pressed="true"] .star-pick-icon {
+  color: #C9A86A;
+}
+
+.star-picker-label {
+  color: #C9A86A;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.review-textarea-wrap {
+  position: relative;
+
+  .review-textarea-icon {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    font-size: 16px;
+    color: #3A3A3A;
+    pointer-events: none;
+  }
+}
+
 .review-textarea {
-  --background: #1A1A1A;
+  --background: #17171A;
   --border-color: #2E2E2E;
-  --border-radius: 10px;
+  --border-radius: 12px;
   --color: #EDEDED;
   --placeholder-color: #808080;
   --highlight-color-focused: #C9A86A;
-  border-radius: 10px;
+  --padding-start: 32px;
+  border-radius: 12px;
   font-size: 0.88rem;
+  font-style: italic;
 }
 
 .photo-picker-row {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
-.photo-pick-btn {
+.photo-pick-dropzone {
+  flex: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  background: #1A1A1A;
-  border: 1px solid #2E2E2E;
-  border-radius: 10px;
-  padding: 9px 14px;
-  color: #AAAAAA;
-  font-size: 0.83rem;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px dashed #3A3A3A;
+  border-radius: 12px;
+  padding: 14px;
+  color: #808080;
+  font-size: 0.74rem;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
 
-  ion-icon { font-size: 16px; color: #C9A86A; }
+  ion-icon { font-size: 20px; color: #C9A86A; }
   &:hover { border-color: #C9A86A; color: #EDEDED; }
+  &.has-preview { flex: 0; padding: 14px 18px; }
 }
 
 .preview-thumb {
-  width: 52px;
-  height: 52px;
-  border-radius: 8px;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
   overflow: hidden;
   border: 2px solid #C9A86A;
   flex-shrink: 0;
@@ -1578,11 +1624,11 @@
 }
 
 .send-review-btn {
-  --background: #C9A86A;
+  --background: linear-gradient(135deg, #D8B87A 0%, #C9A86A 100%);
   --color: #121212;
   --border-radius: 12px;
   font-weight: 700;
-  height: 46px;
+  height: 48px;
 }
 
 // ── Photos grid ───────────────────────────────────────────
@@ -1842,6 +1888,14 @@
   margin-bottom: 3px;
 }
 
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .whatsapp-btn {
   background: rgba(121, 248, 199, 0.1);
   border: 1px solid rgba(121, 248, 199, 0.3);
@@ -1979,7 +2033,10 @@
 // ════════════════════════════════════════
 
 .settings-wrapper {
-  padding: calc(var(--ion-safe-area-top) + 16px) 0 48px;
+  // El padding inferior deja hueco para la tab-bar (igual que en cita/perfil
+  // auth-wrapper), para que el logo final se pueda desplazar por completo
+  // por encima de la tab-bar y no quede cortado al hacer scroll hasta abajo.
+  padding: calc(var(--ion-safe-area-top) + 16px) 0 calc(var(--ion-safe-area-bottom, 0px) + 96px);
   max-width: 520px;
   margin: 0 auto;
 }
@@ -2240,6 +2297,9 @@
 }
 
 .review-action-delete {
+  border-color: rgba(177, 74, 68, 0.35);
+  color: #B14A44;
+
   &:hover {
     border-color: #B14A44;
     color: #B14A44;
@@ -3403,6 +3463,12 @@ ion-select.form-item {
 }
 
 // ── Upload btn ────────────────────────────────────────────
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .upload-btn {
   display: flex;
   align-items: center;
@@ -3426,17 +3492,41 @@ ion-select.form-item {
     border-color: rgba(201, 168, 106, 0.4);
     color: #EDEDED;
   }
+
+  &.has-preview {
+    width: auto;
+    flex: 1;
+  }
 }
 
-.boceto-preview {
+.boceto-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid #2E2E2E;
-  max-width: 180px;
+  padding: 0;
+  cursor: pointer;
+  background: #1A1A1A;
 
   img {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
     display: block;
+  }
+
+  .thumb-edit-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 13px;
+    color: #EDEDED;
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 50%;
+    padding: 3px;
   }
 }
 
@@ -3767,9 +3857,12 @@ body.light-theme {
   .no-reviews            { background: #EDE8DF; border-color: #D8D0C4; }
   .no-reviews ion-icon   { color: #D8D0C4; }
   .review-form           { background: linear-gradient(180deg, #F2ECE1 0%, #EDE8DF 100%); border-color: #D8D0C4; border-top-color: #C9A86A; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
-  .star-picker           { background: rgba(0, 0, 0, 0.03); }
+  .review-form-subtitle { color: #8A8378; }
+  .star-pick-icon        { color: #D8D0C4; }
+  .star-pick-btn[aria-pressed="true"] .star-pick-icon { color: #C9A86A; }
   .review-textarea       { --background: #F5F0E8; --border-color: #D8D0C4; --color: #1A1A1A; --placeholder-color: #8A8378; }
-  .photo-pick-btn        { background: #F5F0E8; border-color: #D8D0C4; color: #6B6560; }
+  .review-textarea-icon  { color: #D8D0C4; }
+  .photo-pick-dropzone   { border-color: #D8D0C4; color: #8A8378; }
   .carousel-arrow        { background: #F5F0E8; border-color: #D8D0C4; }
 
   .history-card          { background: #EDE8DF; border-color: #D8D0C4; }
@@ -3987,7 +4080,7 @@ ion-content {
 }
 
 .action-sheet-cancel .action-sheet-button-inner {
-  color: #C9A86A !important;
+  color: #B14A44 !important;
 }
 
 // ── Action Sheet en tema CLARO ─────────────────────────
@@ -4011,7 +4104,7 @@ body.light-theme {
   }
 
   .action-sheet-cancel .action-sheet-button-inner {
-    color: #C9A86A !important;
+    color: #B14A44 !important;
   }
 }
 
@@ -4039,7 +4132,7 @@ body.light-theme {
 }
 
 .alert-button.alert-button-role-cancel {
-  color: #808080 !important;
+  color: #B14A44 !important;
 }
 
 // ── Alert en tema CLARO ────────────────────────────────
@@ -4067,6 +4160,6 @@ body.light-theme {
   }
 
   .alert-button.alert-button-role-cancel {
-    color: #6B6560 !important;
+    color: #B14A44 !important;
   }
 }

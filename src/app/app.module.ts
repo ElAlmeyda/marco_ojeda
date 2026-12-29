@@ -4,6 +4,29 @@ import { RouteReuseStrategy } from '@angular/router';
 
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';
+import localeEn from '@angular/common/locales/en';
+import localePt from '@angular/common/locales/pt';
+import localeNl from '@angular/common/locales/nl';
+import localeIt from '@angular/common/locales/it';
+import localeGl from '@angular/common/locales/gl';
+import localeFr from '@angular/common/locales/fr';
+import localeEu from '@angular/common/locales/eu';
+import localeDe from '@angular/common/locales/de';
+import localeCa from '@angular/common/locales/ca';
+
+registerLocaleData(localeEs, 'es');
+registerLocaleData(localeEn, 'en');
+registerLocaleData(localePt, 'pt');
+registerLocaleData(localeNl, 'nl');
+registerLocaleData(localeIt, 'it');
+registerLocaleData(localeGl, 'gl');
+registerLocaleData(localeFr, 'fr');
+registerLocaleData(localeEu, 'eu');
+registerLocaleData(localeDe, 'de');
+registerLocaleData(localeCa, 'ca');
+
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 import { HttpClientModule } from '@angular/common/http';

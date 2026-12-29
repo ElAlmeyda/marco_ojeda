@@ -118,8 +118,18 @@
     <!-- Divider -->
     <div class="section-divider"></div>
 
+    <!-- Aviso: ya no se puede contactar (evento próximo o ya finalizado) -->
+    <div class="empty-state" *ngIf="!puedeContactar(eventoSeleccionado)">
+      <div class="empty-icon-wrap">
+        <ion-icon [name]="eventoPasado(eventoSeleccionado) ? 'checkmark-done-outline' : 'time-outline'" aria-hidden="true"></ion-icon>
+      </div>
+      <p class="empty-text">
+        {{ (eventoPasado(eventoSeleccionado) ? 'EVENTS.CONTACT_CLOSED_PAST' : 'EVENTS.CONTACT_CLOSED_SOON') | translate }}
+      </p>
+    </div>
+
     <!-- Formulario -->
-    <div class="form-block">
+    <div class="form-block" *ngIf="puedeContactar(eventoSeleccionado)">
       <span class="section-label">{{ 'APPOINTMENT.BOOK' | translate }}</span>
 
       <div class="form-fields">
@@ -147,7 +157,7 @@
             <!-- [interfaceOptions] va con corchetes; sin ellos Ionic recibe un texto y se ignora -->
             <ion-select label="{{ 'APPOINTMENT.STYLE' | translate }}" [(ngModel)]="estilo" [ngModelOptions]="{standalone: true}"
               interface="action-sheet" [interfaceOptions]="{ cssClass: 'custom-action-sheet' }">
-              <ion-select-option *ngFor="let e of tatuadorSeleccionado.estilos" [value]="e">{{ e }}</ion-select-option>
+              <ion-select-option *ngFor="let e of tatuadorSeleccionado.estilos" [value]="e">{{ e | styleLabel }}</ion-select-option>
             </ion-select>
           </ion-item>
 

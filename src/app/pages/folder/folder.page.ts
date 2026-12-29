@@ -216,7 +216,7 @@ export class FolderPage implements OnInit {
         t.nombreTienda?.toLowerCase().includes(termino)
       );
     } else {
-      this.cargarTatuadores();
+      this.resultadosBusqueda = [];
     }
   }
 

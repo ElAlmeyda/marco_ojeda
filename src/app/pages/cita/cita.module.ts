@@ -8,6 +8,7 @@ import { CitaPageRoutingModule } from './cita-routing.module';
 
 import { CitaPage } from './cita.page';
 import { TranslateModule } from '@ngx-translate/core';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
     FormsModule,
     IonicModule,
     TranslateModule,
+    SharedModule,
     CitaPageRoutingModule
   ],
   declarations: [CitaPage]

@@ -76,7 +76,7 @@ export interface Resena {
     estrella: number;
     mensaje: string;
     nombreUsuario: string;
-    imagen: string;
+    imagen?: string[];
     nombreTatuador?: string;
     uidTatuador?: string;
 

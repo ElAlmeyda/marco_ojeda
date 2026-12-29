@@ -108,6 +108,10 @@ export class TiendaService {
     return this.firestrore.getTrabajadores(estudioId);
   }
 
+  getConteoCitasPorMes(estudioId: string){
+    return this.firestrore.getConteoCitasPorMes(estudioId);
+  }
+
   eliminarCita(cita: Cita, uidCita: string, userId: string){
     console.log("Citaid tatuador", cita.uidTatuador, "Citaid" ,uidCita);
     return this.firestrore.eliminarCita(cita, uidCita, userId);
@@ -115,6 +119,10 @@ export class TiendaService {
 
   aceptarCita(uidCita: string, uidTatuador:string, userId: string){
     return this.firestrore.aceptarCita(uidCita, uidTatuador, userId, 'Aceptado');
+  }
+
+  actualizarBocetoCita(cita: Cita, uidCita: string, userId: string, nuevaUrl: string){
+    return this.firestrore.actualizarBocetoCita(cita, uidCita, userId, nuevaUrl);
   }
 
   proponerCambioCita(cita: Cita, uidCliente: string, diaPropuesto: string, horaPropuesto: string, motivoPropuesta: string){

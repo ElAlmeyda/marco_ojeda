@@ -2,7 +2,7 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AdMob, InterstitialAdPluginEvents } from '@capacitor-community/admob';
 import { Capacitor } from '@capacitor/core';
-import { NavController, ToastController } from '@ionic/angular';
+import { LoadingController, NavController, ToastController } from '@ionic/angular';
 import { Storage } from '@ionic/storage-angular';
 import { TranslateService } from '@ngx-translate/core';
 import { TiendaService } from 'src/app/backend/tienda.service';
@@ -36,6 +36,7 @@ export class PedirCitaPage implements OnInit {
     movil: '',
     correo: '',
     predeterminado: '',
+    boceto: '',
     consentimiento: {
       firmado: false,
       fecha: Date.now(),
@@ -69,6 +70,7 @@ export class PedirCitaPage implements OnInit {
   fechaMin='';
   fechaSeleccionada: string = '';
   fechasDisponibles: string[] = [];
+  fechasDisponiblesBase: string[] = [];
   horasLibres: string[] = [];
   horasConsultadas = false;
   eventoActivo: any = null;
@@ -85,6 +87,8 @@ export class PedirCitaPage implements OnInit {
   eventos: any[] = [];
   diasConEventos: { [fecha: string]: any } = {};
   isPremium=false;
+  conteoCitasPorMes: { [mes: string]: number } = {};
+  readonly LIMITE_CITAS_MES = 10;
   piercings = [
     "LOB","HELIX","TRAGUS","ANTI_TRAGUS","DAITH","CONCH","INDUSTRIAL",
     "ROOK","SNUG","EYEBROW","NOSE","SEPTUM","LIP","MONROE","LABRET",
@@ -106,7 +110,7 @@ export class PedirCitaPage implements OnInit {
   boceto: any;
 
   constructor(public auth: FirestoreAuthService, public user: UsuariosService, private route: ActivatedRoute, public tiendaTatuador: TiendaService, public toast: ToastController,
-      private router: Router, public navCtrl: NavController, public firestore: FirestoreService, public translate: TranslateService, public storage: Storage) {
+      private router: Router, public navCtrl: NavController, public firestore: FirestoreService, public translate: TranslateService, public storage: Storage, public loadingCtrl: LoadingController) {
     this.auth.stateAuth().subscribe(async res => {
       if (res != null) {
         
@@ -168,10 +172,29 @@ export class PedirCitaPage implements OnInit {
   }
 
   async obtenerTatuador() {
-    this.tiendaTatuador.getTatuadorById(this.uid).subscribe(data => {
+    this.tiendaTatuador.getTatuadorById(this.uid).subscribe(async data => {
       if (data) {
         this.tatuador = data;
         console.log(this.tatuador);
+
+        if (!this.tatuador.isPremium) {
+          this.tiendaTatuador.getConteoCitasPorMes(this.tatuador.uid).subscribe(conteo => {
+            this.conteoCitasPorMes = conteo;
+            // Reaplicar el filtro de meses agotados sin resetear el formulario
+            this.fechasDisponibles = this.filtrarMesesAgotados(this.fechasDisponiblesBase);
+
+            // Si la fecha que ya tenía elegida se quedó sin cupo mientras
+            // estaba en esta pantalla (otro cliente agotó el mes), se limpia
+            // la selección y se avisa, en vez de dejarla puesta.
+            if (this.fechaSeleccionada && !this.fechasDisponibles.includes(this.fechaSeleccionada.split('T')[0])) {
+              this.fechaSeleccionada = this.fechaMin;
+              this.horaSeleccionada = '';
+              this.horasLibres = [];
+              this.horasConsultadas = false;
+              this.presentToast(this.translate.instant('APPOINTMENT.MONTH_LIMIT_REACHED'), "danger");
+            }
+          });
+        }
 
         this.tiendaTatuador.getTrabajadores(this.tatuador.uid).subscribe(trabajadores => {
           this.trabajadores = trabajadores;
@@ -213,6 +236,22 @@ export class PedirCitaPage implements OnInit {
     const horario = this.tatuador?.horario;
     if (!horario || horario.length === 0) return true;
     return !horario.some(h => h.turnos?.length > 0);
+  }
+
+  // true si el mes de hoy tendría días laborables pero el límite de citas del
+  // estudio (no premium) ya los ha dejado todos fuera de fechasDisponibles.
+  get mesActualAgotado(): boolean {
+    if (this.tatuador.isPremium) return false;
+    const mesHoy = new Date().toISOString().substring(0, 7);
+    const habiaDiasEsteMes = this.fechasDisponiblesBase.some(f => f.substring(0, 7) === mesHoy);
+    const quedanDiasEsteMes = this.fechasDisponibles.some(f => f.substring(0, 7) === mesHoy);
+    return habiaDiasEsteMes && !quedanDiasEsteMes;
+  }
+
+  // Primera fecha libre a partir de ahora (ya tiene en cuenta el filtro de
+  // meses agotados), para mostrarla en el aviso de "este mes no hay citas".
+  get proximaFechaDisponible(): string {
+    return this.fechasDisponibles[0] || '';
   }
 
   get highlightedDates() {
@@ -258,11 +297,12 @@ export class PedirCitaPage implements OnInit {
 
     // Generar fechas disponibles según el trabajador
     if (this.tatuador.horario) {
-    this.fechasDisponibles =  this.fechasDisponibles = this.generarFechasSegunHorario(
-          this.tatuador.horario,   // el horario del tatuador
-          this.tatuadorSeleccionado.diasLibres,
-          180
-        );
+      this.fechasDisponiblesBase = this.generarFechasSegunHorario(
+        this.tatuador.horario,   // el horario del tatuador
+        this.tatuadorSeleccionado.diasLibres,
+        180
+      );
+      this.fechasDisponibles = this.filtrarMesesAgotados(this.fechasDisponiblesBase);
     }
 
     // Recalcular horas disponibles del trabajador
@@ -312,6 +352,16 @@ export class PedirCitaPage implements OnInit {
     }
 
 
+  // Quita de las fechas disponibles los días cuyo mes ya alcanzó el límite de
+  // citas (solo aplica a tatuadores no premium). El mes siguiente queda libre.
+  filtrarMesesAgotados(fechas: string[]): string[] {
+    if (this.tatuador.isPremium) return fechas;
+    return fechas.filter(f => {
+      const mes = f.substring(0, 7); // 'YYYY-MM'
+      return (this.conteoCitasPorMes[mes] || 0) < this.LIMITE_CITAS_MES;
+    });
+  }
+
   // Función para ion-datetime → habilitar solo las fechas en el array
   habilitarFecha = (fechaIso: string) => {
     const fecha = new Date(fechaIso);
@@ -352,6 +402,12 @@ export class PedirCitaPage implements OnInit {
       this.cita.zona = this.zona;
       this.cita.alergia = this.alergias;
 
+      const loading = await this.loadingCtrl.create({
+        message: this.translate.instant('APPOINTMENT.SENDING') || 'Generando la cita...',
+        spinner: 'crescent'
+      });
+      await loading.present();
+
       try {
         if (this.bocetoFile) {
           console.log("📤 Subiendo boceto:", this.bocetoFile.name);
@@ -363,6 +419,8 @@ export class PedirCitaPage implements OnInit {
         console.log("📝 Guardando cita en Firestore:", this.cita);
         await this.tiendaTatuador.guardarCita(this.cita, this.usuario.uid, this.tatuador.uid);
         console.log("✅ Cita guardada con éxito");
+
+        await loading.dismiss();
 
         await this.presentToast(this.translate.instant('APPOINTMENT.SAVED_SUCCESS'), "success");
 
@@ -388,9 +446,14 @@ export class PedirCitaPage implements OnInit {
         this.bocetoPreview = null;
 
         this.router.navigate(['/tabs/cita']);
-      } catch (err) {
+      } catch (err: any) {
         console.error("❌ Error al guardar cita:", err);
-        this.presentToast(this.translate.instant('APPOINTMENT.MISSING_FIELDS'), "danger");
+        await loading.dismiss();
+        if (err?.message === 'LIMITE_MES_ALCANZADO') {
+          this.presentToast(this.translate.instant('APPOINTMENT.MONTH_LIMIT_REACHED'), "danger");
+        } else {
+          this.presentToast(this.translate.instant('APPOINTMENT.MISSING_FIELDS'), "danger");
+        }
       }
     } else {
       console.warn("⚠️ Faltan campos obligatorios para guardar la cita");
@@ -425,19 +488,38 @@ export class PedirCitaPage implements OnInit {
         uidFirma: this.usuario.uid
       };
 
+      const loading = await this.loadingCtrl.create({
+        message: this.translate.instant('APPOINTMENT.SENDING') || 'Generando la consulta...',
+        spinner: 'crescent'
+      });
+      await loading.present();
+
       try {
         // Subir boceto si existe
-        // Guardar cita
+        if (this.bocetoFile) {
+          console.log("📤 Subiendo boceto de consulta:", this.bocetoFile.name);
+          const urls = await this.user.subirImagenBoceto([this.bocetoFile], this.usuario.uid, this.tatuador.uid);
+          this.datosConsulta.boceto = urls[0];
+        }
+
+        // Guardar consulta
         await this.tiendaTatuador.guardarConsulta(this.datosConsulta, this.usuario.uid, this.tatuador.uid);
+
+        await loading.dismiss();
+
         if (!this.isPremium) {
           await this.mostrarInterstitial();
         }
 
         await this.presentToast(this.translate.instant('APPOINTMENT.SAVED_SUCCESS'), "success");
 
+        this.bocetoFile = null;
+        this.bocetoPreview = null;
+
         this.router.navigate(['/tabs/folder/' + this.usuario.uid]);
       } catch (err) {
         console.error(err);
+        await loading.dismiss();
         this.presentToast(this.translate.instant('APPOINTMENT.MISSING_FIELDS'), "danger");
       }
     }

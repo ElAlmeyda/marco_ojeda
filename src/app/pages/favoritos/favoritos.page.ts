@@ -53,17 +53,28 @@ export class FavoritosPage implements OnInit {
   }
 
   obtenerFavoritos() {
-    this.tiendaService.obtenerFavorito(this.usuario.uid).subscribe(res => {
-      this.favoritos = res || [];
+    this.tiendaService.obtenerFavorito(this.usuario.uid).subscribe({
+      next: (res) => {
+        this.favoritos = res || [];
 
-      this.favoritos.forEach(tatuador => {
-        this.tiendaService.getTatuadorById(tatuador.uid).subscribe(data => {
-          this.tiendaService.getAvataresDeTatuador(tatuador.uid).subscribe(avatares => {
-            if(avatares)
-            tatuador.avatar = avatares; // un array sólo con URLs válidas
+        this.favoritos.forEach(tatuador => {
+          this.tiendaService.getTatuadorById(tatuador.uid).subscribe({
+            next: (data) => {
+              this.tiendaService.getAvataresDeTatuador(tatuador.uid).subscribe({
+                next: (avatares) => {
+                  if (avatares) tatuador.avatar = avatares; // un array sólo con URLs válidas
+                },
+                error: (err) => console.error('Error al cargar los avatares del tatuador', err)
+              });
+            },
+            error: (err) => console.error('Error al cargar el tatuador favorito', err)
           });
         });
-      });
+      },
+      error: (err) => {
+        console.error('Error al cargar los favoritos', err);
+        this.favoritos = [];
+      }
     });
   }
 

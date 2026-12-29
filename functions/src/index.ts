@@ -349,4 +349,3 @@ export const registrarUsuario = onRequest(async (req, res) => {
   }
 });
 
-

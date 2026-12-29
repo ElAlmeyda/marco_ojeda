@@ -82,7 +82,7 @@
       <h2 class="section-label">{{ 'PROFILE.STYLES' | translate }}</h2>
       <div class="styles-chips">
         <span class="style-chip" *ngFor="let estilo of tatuador.estilos">
-          {{ ('STYLE.' + estilo) | translate }}
+          {{ estilo | styleLabel }}
         </span>
         <span class="style-chip style-chip-empty"
           *ngIf="!tatuador.estilos || tatuador.estilos.length === 0">
@@ -122,10 +122,6 @@
 
       <!-- Carrusel -->
       <div class="review-carousel" *ngIf="resenas && resenas.length > 0">
-        <button type="button" class="carousel-arrow" aria-label="Previous" (click)="anteriorResena()" *ngIf="resenas.length > 1">
-          <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
-        </button>
-
         <div class="review-card" *ngIf="resenas[resenaActual] as resena" aria-live="polite">
           <div class="review-header">
             <div class="review-identity">
@@ -150,13 +146,15 @@
           </div>
         </div>
 
-        <button type="button" class="carousel-arrow" aria-label="Next" (click)="siguienteResena()" *ngIf="resenas.length > 1">
-          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
-        </button>
-      </div>
-
-      <div class="review-counter" *ngIf="resenas && resenas.length > 1">
-        {{ resenaActual + 1 }} / {{ resenas.length }}
+        <div class="review-nav" *ngIf="resenas.length > 1">
+          <button type="button" class="carousel-arrow" aria-label="Previous" (click)="anteriorResena()">
+            <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+          </button>
+          <span class="review-counter">{{ resenaActual + 1 }} / {{ resenas.length }}</span>
+          <button type="button" class="carousel-arrow" aria-label="Next" (click)="siguienteResena()">
+            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
       </div>
 
       <!-- Sin reseñas -->
@@ -169,32 +167,41 @@
 
       <!-- Formulario reseña -->
       <div class="review-form" *ngIf="!resenaExistente && usuario.uid">
-        <h2 class="section-label">{{ 'LEAVE_REVIEW' | translate }}</h2>
-
-        <!-- Selector de estrellas: botones reales (antes eran iconos con click) -->
-        <div class="star-picker" role="group" aria-label="Rating">
-          <ng-container *ngFor="let star of [1,2,3,4,5]">
-            <button type="button" class="star-pick-btn"
-              [attr.aria-label]="star + ' / 5'"
-              [attr.aria-pressed]="estrellaSeleccionada >= star"
-              (click)="seleccionarEstrella(star)">
-              <ion-icon *ngIf="estrellaSeleccionada >= star" name="star"         class="star-pick-icon" aria-hidden="true"></ion-icon>
-              <ion-icon *ngIf="estrellaSeleccionada < star"  name="star-outline" class="star-pick-icon" aria-hidden="true"></ion-icon>
-            </button>
-          </ng-container>
+        <div class="review-form-header">
+          <h2 class="section-label">{{ 'LEAVE_REVIEW' | translate }}</h2>
+          <p class="review-form-subtitle">{{ 'LEAVE_REVIEW_SUBTITLE' | translate }}</p>
         </div>
 
-        <ion-textarea
-          [(ngModel)]="mensajeResena"
-          placeholder="{{ 'COMMENT_PLACEHOLDER' | translate }}"
-          [autoGrow]="true"
-          class="review-textarea">
-        </ion-textarea>
+        <!-- Selector de estrellas: botones reales (antes eran iconos con click) -->
+        <div class="star-picker-block">
+          <div class="star-picker" role="group" aria-label="Rating">
+            <ng-container *ngFor="let star of [1,2,3,4,5]">
+              <button type="button" class="star-pick-btn"
+                [attr.aria-label]="star + ' / 5'"
+                [attr.aria-pressed]="estrellaSeleccionada >= star"
+                (click)="seleccionarEstrella(star)">
+                <ion-icon *ngIf="estrellaSeleccionada >= star" name="star"         class="star-pick-icon" aria-hidden="true"></ion-icon>
+                <ion-icon *ngIf="estrellaSeleccionada < star"  name="star-outline" class="star-pick-icon" aria-hidden="true"></ion-icon>
+              </button>
+            </ng-container>
+          </div>
+          <span class="star-picker-label" *ngIf="estrellaSeleccionada > 0">{{ ratingLabelKey | translate }}</span>
+        </div>
+
+        <div class="review-textarea-wrap">
+          <ion-icon name="chatbox-ellipses-outline" class="review-textarea-icon" aria-hidden="true"></ion-icon>
+          <ion-textarea
+            [(ngModel)]="mensajeResena"
+            placeholder="{{ 'COMMENT_PLACEHOLDER' | translate }}"
+            [autoGrow]="true"
+            class="review-textarea">
+          </ion-textarea>
+        </div>
 
         <div class="photo-picker-row">
-          <button type="button" class="photo-pick-btn" (click)="fileInput.click()">
-            <ion-icon name="image-outline" aria-hidden="true"></ion-icon>
-            {{ 'SELECT_PHOTO' | translate }}
+          <button type="button" class="photo-pick-dropzone" [class.has-preview]="previewImage" (click)="fileInput.click()">
+            <ion-icon name="camera-outline" aria-hidden="true"></ion-icon>
+            {{ 'ADD_PHOTO' | translate }}
           </button>
           <div class="preview-thumb" *ngIf="previewImage">
             <img [src]="previewImage" alt="" />

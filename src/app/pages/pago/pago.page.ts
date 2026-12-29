@@ -24,10 +24,12 @@ export class PagoPage implements OnInit {
   selectedPlan: any = null;
   selectedPrice: number | null = null;
   selectedPlanId: string | null = null;
-  buyText = 'Continuar';
+  buyText = '';
   selectedPackage: any = null;
 
   productos: Array<{id: string, nombre: string, precio: string, package?: any}> = [];
+  cargandoOfertas = true;
+  errorCargaOfertas = false;
 
   constructor(
     public navCtrl: NavController,
@@ -46,36 +48,49 @@ export class PagoPage implements OnInit {
    }
 
   async ngOnInit() {
+    this.buyText = this.translate.instant('CONTINUE');
     await this.platform.ready();
-      try {
-        await Purchases.setLogLevel({ level: LOG_LEVEL.DEBUG });
+    await this.cargarOfertas();
+  }
 
-        const apiKey = this.platform.is('ios')
-          ? 'appl_JTYmAafcZkHsWBSWCPjfmMRdcPA'    // Cambia por tu clave pública de iOS
-          : 'goog_BKQFgSYBqZxAEaOedanxRnpUSNu';  // Clave pública de Android
+  async cargarOfertas() {
+    this.cargandoOfertas = true;
+    this.errorCargaOfertas = false;
+    try {
+      await Purchases.setLogLevel({ level: LOG_LEVEL.DEBUG });
 
-        await Purchases.configure({ apiKey });
+      const apiKey = this.platform.is('ios')
+        ? 'appl_JTYmAafcZkHsWBSWCPjfmMRdcPA'    // Cambia por tu clave pública de iOS
+        : 'goog_BKQFgSYBqZxAEaOedanxRnpUSNu';  // Clave pública de Android
 
-        const offerings = await Purchases.getOfferings();
+      await Purchases.configure({ apiKey });
 
-        const premiumOffering = offerings.all['sin_anuncios'];
+      const offerings = await Purchases.getOfferings();
 
-        this.productos = [];
+      const premiumOffering = offerings.all['sin_anuncios'];
 
-        if (premiumOffering && premiumOffering.availablePackages.length > 0) {
-          const pkg = premiumOffering.availablePackages[0];
-          console.log(pkg);
-          this.productos.push({
-            id: pkg.product.identifier,
-            nombre: 'Plan Sin Anuncios',
-            precio: pkg.product.priceString,
-            package: pkg
-          });
+      this.productos = [];
 
-        }
-      } catch (error) {
-        console.error('Error inicializando compras o cargando offerings:', error);
+      if (premiumOffering && premiumOffering.availablePackages.length > 0) {
+        const pkg = premiumOffering.availablePackages[0];
+        console.log(pkg);
+        this.productos.push({
+          id: pkg.product.identifier,
+          nombre: 'Plan Sin Anuncios',
+          precio: pkg.product.priceString,
+          package: pkg
+        });
       }
+
+      if (this.productos.length === 0) {
+        this.errorCargaOfertas = true;
+      }
+    } catch (error) {
+      console.error('Error inicializando compras o cargando offerings:', error);
+      this.errorCargaOfertas = true;
+    } finally {
+      this.cargandoOfertas = false;
+    }
   }
 
   volver() {
@@ -85,7 +100,7 @@ export class PagoPage implements OnInit {
   selectPlan(plan: any) {
     this.selectedPackage = plan.package;
     this.selectedPlanId = plan.id;
-    this.buyText = `Pagar ${plan.precio}`;
+    this.buyText = this.translate.instant('PAYMENT.PAY_BUTTON', { price: plan.precio });
     console.log("Plan completo:", JSON.stringify(plan, null, 2));
   }
 
@@ -120,21 +135,21 @@ export class PagoPage implements OnInit {
 
         this.presentToast(this.translate.instant('PAYMENT.SUCCESS_PURCHASE'), 'success');
         // Aquí puedes guardar el estado de la suscripción en tu backend
+        this.navCtrl.navigateForward(['/tabs/folder', this.usuarioActual.uid]);
       } catch (error: any) {
         if (error.userCancelled) {
           console.log('🟡 El usuario canceló manualmente la compra.');
         } else {
           console.error('❌ Error durante el proceso de compra:', error);
           if (error.code === 'NetworkError') {
-            this.presentToast('Error de red. Intenta de nuevo.', 'danger');
+            this.presentToast(this.translate.instant('PAYMENT.NETWORK_ERROR'), 'danger');
           } else if (error.code === 'PurchaseInvalidError') {
-            this.presentToast('Compra inválida.', 'danger');
-          } else {    
-            this.presentToast('Error al procesar la compra.', 'danger');
+            this.presentToast(this.translate.instant('PAYMENT.INVALID_PURCHASE'), 'danger');
+          } else {
+            this.presentToast(this.translate.instant('PAYMENT.GENERIC_ERROR'), 'danger');
           }
         }
       }
-      this.navCtrl.navigateForward(['/tabs/folder', this.usuarioActual.uid]);
   }
 
   /**

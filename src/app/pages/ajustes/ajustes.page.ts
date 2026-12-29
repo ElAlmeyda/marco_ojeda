@@ -139,16 +139,26 @@ export class AjustesPage implements OnInit {
   }
 
   obtenerResenas() {
-    this.tiendaService.getResenaUsuario(this.usuarioActual.uid).subscribe((resenas: any[]) => {
-      this.resenas = resenas;
-      this.resenas.forEach(async (resena) => {
-        if(resena.uidTatuador){
-          this.tiendaService.getTatuadorById(resena.uidTatuador).subscribe(async data => {
-            console.log(data);
-            resena.nombreTatuador = data?.nombreTienda;
-          });
-        }
-      });
+    this.tiendaService.getResenaUsuario(this.usuarioActual.uid).subscribe({
+      next: (resenas: any[]) => {
+        this.resenas = resenas || [];
+        this.resenas.forEach((resena) => {
+          if (resena.uidTatuador) {
+            this.tiendaService.getTatuadorById(resena.uidTatuador).subscribe({
+              next: (data) => {
+                resena.nombreTatuador = data?.nombreTienda;
+              },
+              error: (error) => {
+                console.error('Error al cargar el tatuador de la reseña:', error);
+              }
+            });
+          }
+        });
+      },
+      error: (error) => {
+        console.error('Error al cargar las reseñas del usuario:', error);
+        this.resenas = [];
+      }
     });
   }
 
@@ -274,7 +284,7 @@ export class AjustesPage implements OnInit {
 
   async showActionSheet(field: string) {
     const actionSheet = await this.alertController.create({
-      header: this.translate.instant('EDIT_FIELD', { field }),
+      header: this.translate.instant('EDIT_FIELD', { field: this.translate.instant(field) }),
       inputs: [
         {
           name: 'name',
@@ -396,7 +406,7 @@ export class AjustesPage implements OnInit {
 
   async showActionSheetMovil(campo: string) {
     const actionSheet = await this.alertController.create({
-      header: this.translate.instant('EDIT_FIELD'),
+      header: this.translate.instant('EDIT_FIELD', { field: this.translate.instant('REGISTER.PHONE') }),
       inputs: [
         {
           name: 'movil',

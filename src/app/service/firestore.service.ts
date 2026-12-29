@@ -1,11 +1,13 @@
-import { Injectable } from '@angular/core';
+﻿import { Injectable } from '@angular/core';
 import { AngularFireStorage } from '@angular/fire/compat/storage';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { Observable, catchError, combineLatest, forkJoin, from, map, of, switchMap, tap } from 'rxjs';
+import { Observable, catchError, combineLatest, firstValueFrom, forkJoin, from, map, of, switchMap, tap } from 'rxjs';
 import { idToken } from '@angular/fire/auth';
 import { Cita, Evento, Tatuador } from '../model';
 import firebase from 'firebase/compat/app';
 
+// Límite de citas/mes para estudios no premium (igual que en la app del tatuador).
+const LIMITE_CITAS_MES_GRATIS = 10;
 
 @Injectable({
   providedIn: 'root'
@@ -389,6 +391,21 @@ export class FirestoreService {
   }
 
   async guardarCita(cita: any, uidCliente: string, uidTatuador: string) {
+    // Revalidar en el momento el límite de citas/mes de estudios no premium:
+    // el filtro de meses agotados del calendario es solo orientativo (puede
+    // quedar desactualizado), así que repetimos la comprobación aquí, justo
+    // antes de escribir, igual que hace la app del tatuador al guardar.
+    const anioMes = (cita.dia as string || '').substring(0, 7);
+    if (anioMes) {
+      const tatuador = await firstValueFrom(this.getTatuadorById(uidTatuador));
+      if (tatuador && !tatuador.isPremium) {
+        const citasDelMes = await this.contarCitasDelMesTatuador(uidTatuador, anioMes);
+        if (citasDelMes >= LIMITE_CITAS_MES_GRATIS) {
+          throw new Error('LIMITE_MES_ALCANZADO');
+        }
+      }
+    }
+
     // Crear un id único para la cita
     const idCita = this.database.createId();
     // Datos cita con uid y referencias
@@ -430,9 +447,9 @@ export class FirestoreService {
 
   async guardarResena(resena: any, uidCliente: string, uidTatuador: string) {
     const tatuadorRef = this.database.doc(`Tatuador/${uidTatuador}`).ref;
-    const resenasRef = this.database.collection(`Tatuador/${uidTatuador}/reseñas`);
+    const resenasRef = this.database.collection(`Tatuador/${uidTatuador}/resenas`);
 
-    const usuarioResenasRef = this.database.collection(`Usuarios/${uidCliente}/reseñas`);
+    const usuarioResenasRef = this.database.collection(`Usuarios/${uidCliente}/resenas`);
 
     const idResena = this.database.createId();
 
@@ -480,11 +497,11 @@ export class FirestoreService {
 
 
   getResenaTatuador(uid: string) {
-    return this.database.collection(`Tatuador/${uid}/reseñas`).valueChanges({ idField: 'id' });
+    return this.database.collection(`Tatuador/${uid}/resenas`).valueChanges({ idField: 'id' });
   }
 
   existeResena(uidCliente: string, uidTatuador: string): Observable<boolean> {
-    return this.database.collection(`Usuarios/${uidCliente}/reseñas`, ref => 
+    return this.database.collection(`Usuarios/${uidCliente}/resenas`, ref => 
       ref.where('uidTatuador', '==', uidTatuador)
     ).valueChanges().pipe(
       map(resenas => resenas.length > 0)
@@ -493,13 +510,13 @@ export class FirestoreService {
 
   getResenaUsuario(uidCliente: string): Observable<any[]> {
     return this.database
-      .collection(`Usuarios/${uidCliente}/reseñas`)
+      .collection(`Usuarios/${uidCliente}/resenas`)
       .valueChanges({ idField: 'id' }); // opcional: para incluir el ID del documento
   }
 
   eliminarResena(uidCliente: string, uidTatuador: string, idResena: string): Promise<void> {
-    const userRef = this.database.doc(`Usuarios/${uidCliente}/reseñas/${idResena}`);
-    const resenaRef = this.database.doc(`Tatuador/${uidTatuador}/reseñas/${idResena}`); // o Tatuadores/{uidTatuador}/reseñas/{idResena} si lo tienes así
+    const userRef = this.database.doc(`Usuarios/${uidCliente}/resenas/${idResena}`);
+    const resenaRef = this.database.doc(`Tatuador/${uidTatuador}/resenas/${idResena}`); // o Tatuadores/{uidTatuador}/resenas/{idResena} si lo tienes así
 
     return Promise.all([
       userRef.delete(),
@@ -513,8 +530,8 @@ export class FirestoreService {
   }
 
   actualizarResena(uidCliente: string, uidTatuador: string, idResena: string, nuevosDatos: any): Promise<void> {
-    const userRef = this.database.doc(`Usuarios/${uidCliente}/reseñas/${idResena}`);
-    const resenaRef = this.database.doc(`Tatuador/${uidTatuador}/reseñas/${idResena}`); // o "Tatuadores/..." según estructura
+    const userRef = this.database.doc(`Usuarios/${uidCliente}/resenas/${idResena}`);
+    const resenaRef = this.database.doc(`Tatuador/${uidTatuador}/resenas/${idResena}`); // o "Tatuadores/..." según estructura
 
     return Promise.all([
       userRef.update(nuevosDatos),
@@ -579,6 +596,40 @@ export class FirestoreService {
       .valueChanges({ idField: 'uid' }); // opcional: añade el id de cada trabajador
   }
 
+  // Cuenta cuántas citas tiene agendadas el estudio por mes ('YYYY-MM'), según
+  // el día real de la cita (campo 'dia'), para bloquear en el calendario los
+  // meses ya completos de un tatuador no premium.
+  getConteoCitasPorMes(estudioId: string): Observable<{ [mes: string]: number }> {
+    return this.database
+      .collection(`Tatuador/${estudioId}/citas`)
+      .valueChanges()
+      .pipe(
+        map((citas: any[]) => {
+          const conteo: { [mes: string]: number } = {};
+          citas.forEach(c => {
+            if (!c.dia) return;
+            const mes = c.dia.substring(0, 7); // 'YYYY-MM'
+            conteo[mes] = (conteo[mes] || 0) + 1;
+          });
+          return conteo;
+        })
+      );
+  }
+
+
+  // Cuántas citas tiene ya el tatuador en un mes dado ('YYYY-MM'), para
+  // revalidar el límite de citas/mes de las cuentas no premium justo antes
+  // de guardar una cita.
+  private contarCitasDelMesTatuador(uidTatuador: string, anioMes: string): Promise<number> {
+    return this.database
+      .collection(`Tatuador/${uidTatuador}/citas`, ref => ref
+        .where('dia', '>=', `${anioMes}-01`)
+        .where('dia', '<=', `${anioMes}-31`)
+      )
+      .get()
+      .toPromise()
+      .then(snap => snap?.size || 0);
+  }
 
   eliminarCita(cita: Cita, uidCita:string, userId: string){
     const citaTatuadorRef = this.database
@@ -598,6 +649,28 @@ export class FirestoreService {
     })
     .catch((error) => {
       console.error('❌ Error al eliminar la cita en ambos lugares', error);
+      throw error;
+    });
+  }
+
+  actualizarBocetoCita(cita: Cita, uidCita: string, userId: string, nuevaUrl: string) {
+    const citaTatuadorRef = this.database
+      .collection(`Tatuador/${cita.uidTatuador}/citas`)
+      .doc(uidCita);
+
+    const citaUsuarioRef = this.database
+      .collection(`Usuarios/${userId}/citas`)
+      .doc(uidCita);
+
+    return Promise.all([
+      citaTatuadorRef.update({ boceto: nuevaUrl }),
+      citaUsuarioRef.update({ boceto: nuevaUrl })
+    ])
+    .then(() => {
+      console.log('✅ Boceto de la cita actualizado en tatuador y usuario');
+    })
+    .catch((error) => {
+      console.error('❌ Error al actualizar el boceto de la cita', error);
       throw error;
     });
   }
@@ -635,14 +708,14 @@ export class FirestoreService {
 
   getPromedioValoraciones(tatuadorId: string): Observable<number> {
     return this.database
-      .collection(`Tatuador/${tatuadorId}/reseñas`)
+      .collection(`Tatuador/${tatuadorId}/resenas`)
       .valueChanges()
       .pipe(
         map((valoraciones: any[]) => {
           if (!valoraciones || valoraciones.length === 0) {
             return 0; // sin valoraciones → promedio 0
           }
-          const suma = valoraciones.reduce((acc, v) => acc + (v.puntuacion || 0), 0);
+          const suma = valoraciones.reduce((acc, v) => acc + (v.estrella || 0), 0);
           return suma / valoraciones.length;
         })
       );

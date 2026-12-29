@@ -45,7 +45,7 @@
         <span class="section-label">{{ 'MORE_FILTERS' | translate }}</span>
         <!-- Estilo activo visible aunque el panel esté plegado -->
         <span class="filters-active-pill" *ngIf="estiloSeleccionado && !mostrarFormulario">
-          {{ ('STYLE.' + estiloSeleccionado) | translate }}
+          {{ estiloSeleccionado | styleLabel }}
         </span>
       </span>
       <ion-icon
@@ -65,7 +65,7 @@
         <span class="style-avatar">
           <img [src]="estilo.imagen" alt="" loading="lazy" />
         </span>
-        <span class="style-label">{{ ('STYLE.' + estilo.nombre) | translate }}</span>
+        <span class="style-label">{{ estilo.nombre | styleLabel }}</span>
       </button>
     </div>
 
@@ -195,7 +195,7 @@
       <span>{{ tipo.distancia | number:'1.0-1' }} km</span>
     </div>
     <div class="artist-chips" *ngIf="tipo.estilos && tipo.estilos.length > 0">
-      <span class="artist-chip">{{ ('STYLE.' + tipo.estilos[0]) | translate }}</span>
+      <span class="artist-chip">{{ tipo.estilos[0] | styleLabel }}</span>
       <span class="artist-chip artist-chip-more" *ngIf="tipo.estilos.length > 1">
         +{{ tipo.estilos.length - 1 }}
       </span>

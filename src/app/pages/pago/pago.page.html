@@ -19,8 +19,17 @@
       <p class="pay-subtitle">{{ 'PAY_GO_PREMIUM_DESC' | translate }}</p>
     </div>
 
+    <!-- ── Error al cargar los planes ──────────────────────── -->
+    <div class="plans-error" *ngIf="!cargandoOfertas && errorCargaOfertas">
+      <p class="plans-error-text">{{ 'PAY_LOAD_ERROR' | translate }}</p>
+      <button type="button" class="plans-retry-btn" (click)="cargarOfertas()">
+        <ion-icon name="refresh-outline" aria-hidden="true"></ion-icon>
+        {{ 'PAY_RETRY_BUTTON' | translate }}
+      </button>
+    </div>
+
     <!-- ── Plan cards (grupo de opciones: una sola seleccionable) ── -->
-    <div class="plans-list" role="radiogroup" [attr.aria-label]="'PLAN.NO_ADS' | translate">
+    <div class="plans-list" role="radiogroup" [attr.aria-label]="'PLAN.NO_ADS' | translate" *ngIf="!errorCargaOfertas">
       <div
         class="plan-card"
         role="radio"

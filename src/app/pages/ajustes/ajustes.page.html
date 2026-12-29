@@ -21,7 +21,7 @@
     <ion-label *ngIf="isPrivacidad"   class="toolbar-label">{{ 'PRIVACY' | translate }}</ion-label>
     <ion-label *ngIf="isUSo"          class="toolbar-label">{{ 'ABOUT_US' | translate }}</ion-label>
     <ion-label *ngIf="isInformacion"  class="toolbar-label">{{ 'BASIC_INFO' | translate }}</ion-label>
-    <ion-label *ngIf="isAjustes"      class="toolbar-label">{{ 'SETTINGS' | translate }}</ion-label>
+    <ion-label *ngIf="isAjustes"      class="toolbar-label">{{ 'SETTINGS_TITLE' | translate }}</ion-label>
     <ion-label *ngIf="isResena"       class="toolbar-label">{{ 'REVIEWS' | translate }}</ion-label>
     <ion-label *ngIf="isHistorial"    class="toolbar-label">{{ 'APPOINTMENT_HISTORY' | translate }}</ion-label>
     <ion-label *ngIf="isPago"         class="toolbar-label">{{ 'SUBSCRIPTIONS' | translate }}</ion-label>
@@ -116,7 +116,7 @@
             <h3 class="history-artist">{{ cita.nombreTatuador }}</h3>
             <div class="history-meta">
               <ion-icon name="calendar-outline"></ion-icon>
-              <span>{{ cita.dia | date:'fullDate' }} · {{ cita.hora }}</span>
+              <span>{{ cita.dia | date:'fullDate':undefined:translate.currentLang }} · {{ cita.hora }}</span>
             </div>
             <div class="history-meta" *ngIf="cita.estilo">
               <ion-icon name="color-palette-outline"></ion-icon>
@@ -173,7 +173,7 @@
 
         <p class="review-msg">{{ resena.mensaje }}</p>
 
-        <button class="review-img-btn" *ngIf="resena.imagen" (click)="verImagen(resena.imagen)">
+        <button class="review-img-btn" *ngIf="resena.imagen && resena.imagen.length" (click)="verImagen(resena.imagen[0])">
           <ion-icon name="image-outline"></ion-icon>
           {{ 'REVIEW_VIEW_IMAGE' | translate }}
         </button>
@@ -416,7 +416,7 @@
   <div class="page-wrapper">
     <div class="nav-list">
 
-      <div class="nav-row" (click)="showActionSheet('nombre')">
+      <div class="nav-row" (click)="showActionSheet('REGISTER.NAME')">
         <div class="nav-row-left">
           <div class="nav-icon-wrap">
             <ion-icon name="person-outline"></ion-icon>

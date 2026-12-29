@@ -46,6 +46,9 @@ export class EventosPage implements OnInit {
   aceptoTatuador = false;
   acepto= false;
 
+  // Días antes de la fecha del evento a partir de los cuales ya no se puede contactar al tatuador
+  private readonly DIAS_LIMITE_CONTACTO = 3;
+
   constructor(public auth: FirestoreAuthService, public tiendaTatuador: TiendaService, public user: UsuariosService, public toast: ToastController, public firestore: FirestoreService, 
               public translate: TranslateService, public navCtrl: NavController, public router: Router) {
      this.auth.stateAuth().subscribe(async res => {
@@ -188,7 +191,11 @@ export class EventosPage implements OnInit {
   async guardarConsulta() {
     console.log(this.acepto);
     if (!this.cita) this.cita = {} as Cita;
-  
+
+    if (!this.puedeContactar(this.eventoSeleccionado)) {
+      return;
+    }
+
     if(!this.acepto){
       this.presentToast(this.translate.instant('APPOINTMENT.ACCEPT_CONDITIONS'), "danger");
       return; // salir si no acepta
@@ -212,6 +219,42 @@ export class EventosPage implements OnInit {
         this.presentToast(this.translate.instant('APPOINTMENT.MISSING_FIELDS'), "danger");
       }
     }
+  }
+
+  // La fecha del evento viene de fuera de la app (admin externo) y puede llegar como
+  // Timestamp de Firestore, Date o string ("YYYY-MM-DD" / "DD/MM/YYYY" / otros formatos parseables).
+  private parsearFecha(fecha: any): Date | null {
+    if (!fecha) return null;
+    if (fecha instanceof Date) return fecha;
+    if (typeof fecha.toDate === 'function') return fecha.toDate();
+    if (typeof fecha.seconds === 'number') return new Date(fecha.seconds * 1000);
+    if (typeof fecha === 'string') {
+      const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(fecha);
+      if (iso) return new Date(+iso[1], +iso[2] - 1, +iso[3]);
+      const europea = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(fecha);
+      if (europea) return new Date(+europea[3], +europea[2] - 1, +europea[1]);
+      const parseada = new Date(fecha);
+      return isNaN(parseada.getTime()) ? null : parseada;
+    }
+    return null;
+  }
+
+  // Si no se puede determinar la fecha, no se restringe el contacto.
+  eventoPasado(evento: any): boolean {
+    const fecha = this.parsearFecha(evento?.fecha);
+    if (!fecha) return false;
+    const finDelDia = new Date(fecha);
+    finDelDia.setHours(23, 59, 59, 999);
+    return new Date() > finDelDia;
+  }
+
+  puedeContactar(evento: any): boolean {
+    const fecha = this.parsearFecha(evento?.fecha);
+    if (!fecha) return true;
+    const limite = new Date(fecha);
+    limite.setDate(limite.getDate() - this.DIAS_LIMITE_CONTACTO);
+    limite.setHours(0, 0, 0, 0);
+    return new Date() < limite;
   }
 
   async presentToast(msg: string, color: string) {

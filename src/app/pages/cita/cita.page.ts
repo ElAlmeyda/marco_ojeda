@@ -3,6 +3,7 @@ import { AlertController, ToastController } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { TiendaService } from 'src/app/backend/tienda.service';
+import { UsuariosService } from 'src/app/backend/usuarios.service';
 import { Cita, Tatuador, Usuario } from 'src/app/model';
 import { FirestoreAuthService } from 'src/app/service/firestore-auth.service';
 
@@ -23,7 +24,7 @@ export class CitaPage implements OnInit {
 
   tatuador: Tatuador | undefined;
 
-  constructor(public firestroreAuth: FirestoreAuthService, public translate: TranslateService, public tiendaService: TiendaService, private alertController: AlertController, private toastController: ToastController, private router: Router) {
+  constructor(public firestroreAuth: FirestoreAuthService, public translate: TranslateService, public tiendaService: TiendaService, public user: UsuariosService, private alertController: AlertController, private toastController: ToastController, private router: Router) {
     this.firestroreAuth.stateAuth().subscribe(async res => {
       if (res != null) {
         this.usuario.uid = res.uid;
@@ -178,6 +179,32 @@ export class CitaPage implements OnInit {
   abrirMaps(direccion: string) {
     const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccion)}`;
     window.open(url, '_blank');
+  }
+
+  async cambiarBocetoCita(event: Event, cita: Cita) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files && input.files[0];
+    if (!file || !cita.uidTatuador) {
+      return;
+    }
+
+    const loadingMsg = await this.translate.get('APPOINTMENT.SENDING').toPromise();
+    const loading = await this.toastController.create({
+      message: loadingMsg,
+      duration: 0
+    });
+    await loading.present();
+
+    try {
+      const urls = await this.user.subirImagenBoceto([file], this.usuario.uid, cita.uidTatuador);
+      await this.tiendaService.actualizarBocetoCita(cita, cita.uidCita, this.usuario.uid, urls[0]);
+      cita.boceto = urls[0];
+    } catch (error) {
+      console.error('Error al actualizar el boceto de la cita', error);
+    } finally {
+      await loading.dismiss();
+      input.value = '';
+    }
   }
 
 }

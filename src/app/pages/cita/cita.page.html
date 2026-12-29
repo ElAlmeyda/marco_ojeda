@@ -35,11 +35,21 @@
             <span class="label-tag">{{ 'TATTOO_ARTIST' | translate }}</span>
             <ion-card-title class="artist-name">{{ cita.nombreTatuador }}</ion-card-title>
           </div>
-          <button type="button" class="whatsapp-btn" *ngIf="cita.tatuador?.telefono"
-            aria-label="WhatsApp"
-            (click)="abrirWhatsapp(cita.tatuador!.telefono!)">
-            <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
-          </button>
+          <div class="header-actions">
+            <button type="button" class="whatsapp-btn" *ngIf="cita.tatuador?.telefono"
+              aria-label="WhatsApp"
+              (click)="abrirWhatsapp(cita.tatuador!.telefono!)">
+              <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
+            </button>
+
+            <ng-container *ngIf="cita.boceto">
+              <input type="file" accept="image/*" hidden #bocetoInput (change)="cambiarBocetoCita($event, cita)">
+              <button type="button" class="boceto-thumb" (click)="bocetoInput.click()">
+                <img [src]="cita.boceto" />
+                <ion-icon name="create-outline" class="thumb-edit-badge"></ion-icon>
+              </button>
+            </ng-container>
+          </div>
         </div>
       </ion-card-header>
 
@@ -74,7 +84,7 @@
         <!-- Tipo / estilo -->
         <div class="info-row" *ngIf="cita.tipo !== 'Piercing'">
           <ion-icon name="color-palette-outline" class="row-icon" aria-hidden="true"></ion-icon>
-          <span>{{ 'STYLE.' + cita.estilo | translate }} · {{ 'APPOINTMENT.' + tipoKey(cita.tipo) | translate }}</span>
+          <span>{{ cita.estilo | styleLabel }} · {{ 'APPOINTMENT.' + tipoKey(cita.tipo) | translate }}</span>
         </div>
         <div class="info-row" *ngIf="cita.tipo === 'Piercing'">
           <ion-icon name="disc-outline" class="row-icon" aria-hidden="true"></ion-icon>
@@ -102,9 +112,9 @@
 
         <!-- Acciones -->
         <div class="card-actions">
-          <!-- Cita normal: eliminar / proponer cambio -->
-          <ng-container *ngIf="cita.estado !== 'Editada' && cita.estado !== 'CambioPropuesto'">
-            <ion-button fill="clear" class="action-btn delete-btn"
+          <!-- Cita normal: eliminar (solo si aún no la aceptó el tatuador) / proponer cambio -->
+          <ng-container *ngIf="cita.estado === 'Pendiente' || cita.estado === 'Aceptado'">
+            <ion-button *ngIf="cita.estado === 'Pendiente'" fill="clear" class="action-btn delete-btn"
               (click)="eliminarCita(cita, cita.uidCita)">
               <ion-icon slot="start" name="trash-outline" color="danger"></ion-icon>
               {{ 'DELETE' | translate }}
