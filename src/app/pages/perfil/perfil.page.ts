@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActionSheetController, AlertController, LoadingController, ToastController } from '@ionic/angular';
+import { AlertController, LoadingController, ToastController } from '@ionic/angular';
 import { UsuariosService } from 'src/app/backend/usuarios.service';
 import { Cita, Usuario } from 'src/app/model';
 import { FirestoreAuthService } from 'src/app/service/firestore-auth.service';
@@ -43,21 +43,7 @@ export class PerfilPage implements OnInit {
   phone: string='';
   numeroNacional: string='';
   numeroIncorrecto=false;
-  paises = [
-    { nombre: 'España', dial: '+34', bandera: '🇪🇸' },
-    { nombre: 'Francia', dial: '+33', bandera: '🇫🇷' },
-    { nombre: 'Portugal', dial: '+351', bandera: '🇵🇹' },
-    { nombre: 'Italia', dial: '+39', bandera: '🇮🇹' },
-    { nombre: 'Alemania', dial: '+49', bandera: '🇩🇪' },
-    { nombre: 'Países Bajos', dial: '+31', bandera: '🇳🇱' },
-    { nombre: 'Reino Unido', dial: '+44', bandera: '🇬🇧' },
-    { nombre: 'Estados Unidos', dial: '+1', bandera: '🇺🇸' },
-    { nombre: 'México', dial: '+52', bandera: '🇲🇽' },
-    { nombre: 'Argentina', dial: '+54', bandera: '🇦🇷' },
-    { nombre: 'Suiza', dial: '+41', bandera: '🇨🇭' },
-    { nombre: 'Bélgica', dial: '+32', bandera: '🇧🇪' },
-  ];
-  paisSeleccionado = this.paises[0];
+  readonly prefijoPais = { nombre: 'España', dial: '+34', bandera: '🇪🇸' };
   usuariosBloqueados: Usuario[] = [];
   temaActual: 'dark' | 'light' = 'dark';
 
@@ -68,7 +54,7 @@ export class PerfilPage implements OnInit {
 
   constructor(public auth: FirestoreAuthService, public user: UsuariosService, private alertController: AlertController,
               private themeService: ThemeService, public firestore: FirestoreService, private loadingCtrl: LoadingController, private afAuth: AngularFireAuth, public toast: ToastController,
-              public notificacion: NotificacionService, public translate: TranslateService, public storage: Storage, private actionSheetCtrl: ActionSheetController
+              public notificacion: NotificacionService, public translate: TranslateService, public storage: Storage
   ) {
     this.translate.setDefaultLang('es');
     this.temaActual = this.themeService.getTemaActual();
@@ -97,7 +83,6 @@ export class PerfilPage implements OnInit {
     this.nombre = '';
     this.phone = '';
     this.numeroNacional = '';
-    this.paisSeleccionado = this.paises[0];
     this.registro = false;
     this.correoExistente = false;
     this.correoInvalido = false;
@@ -185,28 +170,11 @@ export class PerfilPage implements OnInit {
     }
   }
 
-  async elegirPais() {
-    const sheet = await this.actionSheetCtrl.create({
-      header: this.translate.instant('REGISTER.CHOOSE_COUNTRY'),
-      buttons: [
-        ...this.paises.map(pais => ({
-          text: `${pais.bandera}  ${pais.nombre}  (${pais.dial})`,
-          handler: () => {
-            this.paisSeleccionado = pais;
-            this.comprobarNumero();
-          }
-        })),
-        { text: this.translate.instant('CANCEL'), role: 'cancel' }
-      ]
-    });
-    await sheet.present();
-  }
-
   comprobarNumero() {
     const numeroLimpio = this.numeroNacional.replace(/[\s-]/g, '');
-    const numeroRegex = /^[0-9]{6,12}$/;
+    const numeroRegex = /^[679]\d{8}$/;
     this.numeroIncorrecto = !numeroRegex.test(numeroLimpio);
-    this.phone = this.numeroIncorrecto ? '' : `${this.paisSeleccionado.dial}${numeroLimpio}`;
+    this.phone = this.numeroIncorrecto ? '' : `${this.prefijoPais.dial}${numeroLimpio}`;
   }
 
   togglePassword() {

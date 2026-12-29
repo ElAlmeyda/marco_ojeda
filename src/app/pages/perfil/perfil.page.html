@@ -97,11 +97,10 @@
       <p class="field-error" *ngIf="nombreInvcalido">{{ 'REGISTER.INVALID_NAME' | translate }}</p>
 
       <div class="phone-row">
-        <button type="button" class="country-select-btn" (click)="elegirPais()">
-          <span class="country-flag">{{ paisSeleccionado.bandera }}</span>
-          <span class="country-dial">{{ paisSeleccionado.dial }}</span>
-          <ion-icon name="chevron-down-outline"></ion-icon>
-        </button>
+        <div class="country-select-btn">
+          <span class="country-flag">{{ prefijoPais.bandera }}</span>
+          <span class="country-dial">{{ prefijoPais.dial }}</span>
+        </div>
         <ion-input
           label-placement="floating"
           fill="outline"
