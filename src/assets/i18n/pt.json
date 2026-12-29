@@ -254,6 +254,7 @@
     "PHONE": "Nº Telefone",
     "PHONE_PLACEHOLDER": "Coloca o teu indicativo",
     "INVALID_PHONE": "Escreve um número verdadeiro.",
+    "CHOOSE_COUNTRY": "Escolha o país",
     "EMAIL": "E-mail",
     "INVALID_EMAIL": "O formato do e-mail não é válido. Usa Gmail, Hotmail, Outlook ou Yahoo.",
     "PASSWORD": "Palavra-passe",

@@ -254,6 +254,7 @@
     "PHONE": "Nº Teléfono",
     "PHONE_PLACEHOLDER": "Ponga su prefijo",
     "INVALID_PHONE": "Escriba un número verdadero.",
+    "CHOOSE_COUNTRY": "Elige tu país",
     "EMAIL": "Correo",
     "INVALID_EMAIL": "El formato del correo no es válido. Usa Gmail, Hotmail, Outlook o Yahoo.",
     "PASSWORD": "Contraseña",

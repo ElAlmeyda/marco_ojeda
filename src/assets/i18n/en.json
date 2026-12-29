@@ -254,6 +254,7 @@
     "PHONE": "Phone number",
     "PHONE_PLACEHOLDER": "Enter your country code",
     "INVALID_PHONE": "Please enter a real number.",
+    "CHOOSE_COUNTRY": "Choose country",
     "EMAIL": "Email",
     "INVALID_EMAIL": "The email format is not valid. Use Gmail, Hotmail, Outlook or Yahoo.",
     "PASSWORD": "Password",

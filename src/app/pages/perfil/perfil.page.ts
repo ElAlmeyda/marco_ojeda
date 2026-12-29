@@ -11,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Storage } from '@ionic/storage-angular';
 import { ThemeService } from 'src/app/backend/theme.service';
 import { firstValueFrom, take } from 'rxjs';
+import { PAISES_TELEFONO } from './paises-telefono';
 
 
 @Component({
@@ -43,7 +44,10 @@ export class PerfilPage implements OnInit {
   phone: string='';
   numeroNacional: string='';
   numeroIncorrecto=false;
-  readonly prefijoPais = { nombre: 'España', dial: '+34', bandera: '🇪🇸' };
+  paises = PAISES_TELEFONO;
+  paisSeleccionado = this.paises[0];
+  mostrarSelectorPais = false;
+  filtroPais = '';
   usuariosBloqueados: Usuario[] = [];
   temaActual: 'dark' | 'light' = 'dark';
 
@@ -83,6 +87,7 @@ export class PerfilPage implements OnInit {
     this.nombre = '';
     this.phone = '';
     this.numeroNacional = '';
+    this.paisSeleccionado = this.paises[0];
     this.registro = false;
     this.correoExistente = false;
     this.correoInvalido = false;
@@ -172,9 +177,28 @@ export class PerfilPage implements OnInit {
 
   comprobarNumero() {
     const numeroLimpio = this.numeroNacional.replace(/[\s-]/g, '');
-    const numeroRegex = /^[679]\d{8}$/;
+    const numeroRegex = this.paisSeleccionado.dial === '+34' ? /^[679]\d{8}$/ : /^[0-9]{6,12}$/;
     this.numeroIncorrecto = !numeroRegex.test(numeroLimpio);
-    this.phone = this.numeroIncorrecto ? '' : `${this.prefijoPais.dial}${numeroLimpio}`;
+    this.phone = this.numeroIncorrecto ? '' : `${this.paisSeleccionado.dial}${numeroLimpio}`;
+  }
+
+  get paisesFiltrados() {
+    const filtro = this.filtroPais.trim().toLowerCase();
+    if (!filtro) { return this.paises; }
+    return this.paises.filter(pais =>
+      pais.nombre.toLowerCase().includes(filtro) || pais.dial.includes(filtro)
+    );
+  }
+
+  abrirSelectorPais() {
+    this.filtroPais = '';
+    this.mostrarSelectorPais = true;
+  }
+
+  elegirPais(pais: { nombre: string; dial: string; bandera: string }) {
+    this.paisSeleccionado = pais;
+    this.mostrarSelectorPais = false;
+    this.comprobarNumero();
   }
 
   togglePassword() {

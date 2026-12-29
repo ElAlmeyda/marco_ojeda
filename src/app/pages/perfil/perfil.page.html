@@ -97,10 +97,11 @@
       <p class="field-error" *ngIf="nombreInvcalido">{{ 'REGISTER.INVALID_NAME' | translate }}</p>
 
       <div class="phone-row">
-        <div class="country-select-btn">
-          <span class="country-flag">{{ prefijoPais.bandera }}</span>
-          <span class="country-dial">{{ prefijoPais.dial }}</span>
-        </div>
+        <button type="button" class="country-select-btn" (click)="abrirSelectorPais()">
+          <span class="country-flag">{{ paisSeleccionado.bandera }}</span>
+          <span class="country-dial">{{ paisSeleccionado.dial }}</span>
+          <ion-icon name="chevron-down-outline"></ion-icon>
+        </button>
         <ion-input
           label-placement="floating"
           fill="outline"
@@ -346,5 +347,30 @@
       <img [src]="temaActual === 'light' ? 'assets/icon/icon_ligt.png' : 'assets/icon/icon.png'" alt="App Logo" class="footer-logo-img" />
     </div>
   </div>
+
+  <ion-modal [isOpen]="mostrarSelectorPais" (didDismiss)="mostrarSelectorPais = false">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ 'REGISTER.CHOOSE_COUNTRY' | translate }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="mostrarSelectorPais = false">{{ 'CANCEL' | translate }}</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+        <ion-toolbar>
+          <ion-searchbar [(ngModel)]="filtroPais" [ngModelOptions]="{standalone: true}" [debounce]="100"></ion-searchbar>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-list>
+          <ion-item button *ngFor="let pais of paisesFiltrados" (click)="elegirPais(pais)">
+            <span class="country-flag" slot="start">{{ pais.bandera }}</span>
+            <ion-label>{{ pais.nombre }}</ion-label>
+            <span slot="end">{{ pais.dial }}</span>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 
 </ion-content>

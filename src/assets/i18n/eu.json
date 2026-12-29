@@ -254,6 +254,7 @@
     "PHONE": "Telefono Zenbakia",
     "PHONE_PLACEHOLDER": "Jarri zure aurrizkia",
     "INVALID_PHONE": "Idatzi benetako zenbaki bat.",
+    "CHOOSE_COUNTRY": "Aukeratu herrialdea",
     "EMAIL": "Mezu elektronikoa",
     "INVALID_EMAIL": "Mezu elektronikoaren formatua ez da baliozkoa. Erabili Gmail, Hotmail, Outlook edo Yahoo.",
     "PASSWORD": "Pasahitza",
