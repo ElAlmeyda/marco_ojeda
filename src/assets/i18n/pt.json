@@ -88,13 +88,22 @@
   "EVENTS": {
     "TITLE": "Eventos",
     "NO_EVENTS": "Não há eventos disponíveis",
-    "NO_ARTISTS": "Não há tatuadores neste evento"
+    "NO_ARTISTS": "Não há tatuadores neste evento",
+    "CONTACT_CLOSED_SOON": "Já não é possível enviar consultas: o evento está prestes a começar.",
+    "CONTACT_CLOSED_PAST": "Este evento já terminou. Aqui estão os tatuadores que participaram."
   },
   "REVIEWS": "Avaliações",
   "NO_REVIEWS": "Este tatuador ainda não tem avaliações.",
   "LEAVE_REVIEW": "Deixa a tua avaliação",
+  "LEAVE_REVIEW_SUBTITLE": "Conta como foi a tua experiência",
+  "RATING_LABEL_1": "Fraco",
+  "RATING_LABEL_2": "Regular",
+  "RATING_LABEL_3": "Bom",
+  "RATING_LABEL_4": "Muito bom",
+  "RATING_LABEL_5": "Excelente",
   "WRITE_OPINION": "Escreve a tua opinião...",
   "SELECT_PHOTO": "Selecionar foto",
+  "ADD_PHOTO": "Adicionar foto",
   "SEND_REVIEW": "Enviar Avaliação",
   "NOT_SPECIFIED": "Não especificado",
   "LOGIN_REQUIRED": "Tens de iniciar sessão",
@@ -136,9 +145,12 @@
   },
   "APPOINTMENT": {
     "ACCEPT_CONDITIONS": "Deves aceitar as condições",
+    "SENDING": "A gerar a consulta...",
     "SAVED_SUCCESS": "A consulta foi marcada, aguarda que o tatuador responda.",
     "ERROR_SAVE": "Erro ao guardar a consulta.",
     "MISSING_FIELDS": "Por favor preenche todos os campos obrigatórios.",
+    "MONTH_LIMIT_REACHED": "Este estúdio já atingiu o limite de marcações deste mês. Escolhe outro mês.",
+    "MONTH_FULL_NEXT_DATE": "Este mês já não há marcações disponíveis. Próxima data livre: {{fecha}}.",
     "TITLE": "Marcar Consulta em {{tienda}}",
     "WORKER": "Profissional",
     "TYPE": "Tipo de consulta:",
@@ -218,7 +230,8 @@
     "EMAIL": "E-mail",
     "PASSWORD": "Palavra-passe",
     "SIGN_IN": "Iniciar sessão",
-    "FORGOT_PASSWORD": "Esqueceste a palavra-passe"
+    "FORGOT_PASSWORD": "Esqueceste a palavra-passe",
+    "CHANGE_EMAIL": "Alterar email"
   },
   "AVATAR": {
     "UPLOADING": "A carregar avatar...",
@@ -241,6 +254,7 @@
     "PHONE": "Nº Telefone",
     "PHONE_PLACEHOLDER": "Coloca o teu indicativo",
     "INVALID_PHONE": "Escreve um número verdadeiro.",
+    "CHOOSE_COUNTRY": "Escolha o país",
     "EMAIL": "E-mail",
     "INVALID_EMAIL": "O formato do e-mail não é válido. Usa Gmail, Hotmail, Outlook ou Yahoo.",
     "PASSWORD": "Palavra-passe",
@@ -284,6 +298,7 @@
   "PRIVACY": "Privacidade",
   "ABOUT_US": "Sobre nós",
   "BASIC_INFO": "Informação básica",
+  "SETTINGS_TITLE": "Definições",
   "APPOINTMENT_HISTORY": "Histórico de consultas",
   "SUBSCRIPTIONS": "Subscrições",
   "LEGAL_RESIDENCE": "Se resides fora dos EUA, estas condições serão aplicadas. Se resides nos EUA, consulta os respetivos Termos de Utilização.",
@@ -307,6 +322,8 @@
   "PAY_GO_PREMIUM_TITLE": "Torna-te Premium",
   "PAY_GO_PREMIUM_DESC": "Acede a todas as funcionalidades sem anúncios.",
   "PAY_GO_PREMIUM_BTN": "Ir para o pagamento",
+  "PAY_LOAD_ERROR": "Tivemos um problema, recarregue o plano.",
+  "PAY_RETRY_BUTTON": "Tentar novamente",
   "FAQ": {
     "P1": {
       "TITLE": "Como posso criar uma conta?",
@@ -549,7 +566,11 @@
   },
   "PAYMENT": {
     "SELECT_PLAN_FIRST": "Selecione primeiro um plano",
-    "SUCCESS_PURCHASE": "Compra concluída com sucesso!"
+    "SUCCESS_PURCHASE": "Compra concluída com sucesso!",
+    "NETWORK_ERROR": "Erro de rede. Tenta novamente.",
+    "INVALID_PURCHASE": "Compra inválida.",
+    "GENERIC_ERROR": "Erro ao processar a compra.",
+    "PAY_BUTTON": "Pagar {{price}}"
   },
   "RESET_PASSWORD": {
     "ERROR_MESSAGE": "Não foi possível redefinir a palavra-passe. Tenta novamente.",
@@ -563,7 +584,9 @@
   "INFO": "Info",
   "PHOTOS": "Fotos",
   "SKETCHES": {
-    "LOADING": "A carregar esboços"
+    "LOADING": "A carregar esboços",
+    "NO_SKETCHES": "Ainda não há esboços disponíveis",
+    "NO_MATCHING": "Não há esboços com este estilo"
   },
   "PROPOSE_CHANGE": "Propor alteração",
   "CANCEL_PROPOSAL": "Cancelar proposta",

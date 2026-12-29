@@ -88,13 +88,22 @@
   "EVENTS": {
     "TITLE": "Ekitaldiak",
     "NO_EVENTS": "Ez dago ekitaldirik eskuragarri",
-    "NO_ARTISTS": "Ez dago tatuatzailerik ekitaldi honetan"
+    "NO_ARTISTS": "Ez dago tatuatzailerik ekitaldi honetan",
+    "CONTACT_CLOSED_SOON": "Dagoeneko ezin dira kontsultak bidali: ekitaldia hastear dago.",
+    "CONTACT_CLOSED_PAST": "Ekitaldi hau amaitu da. Hona hemen bertaratu ziren tatuatzaileak."
   },
   "REVIEWS": "Iritziak",
   "NO_REVIEWS": "Tatuatzaile honek oraindik ez du iritzirik.",
   "LEAVE_REVIEW": "Utzi zure iritzia",
+  "LEAVE_REVIEW_SUBTITLE": "Kontaiguzu zure esperientzia nolakoa izan zen",
+  "RATING_LABEL_1": "Eskasa",
+  "RATING_LABEL_2": "Erdipurdikoa",
+  "RATING_LABEL_3": "Ona",
+  "RATING_LABEL_4": "Oso ona",
+  "RATING_LABEL_5": "Bikaina",
   "WRITE_OPINION": "Idatzi zure iritzia...",
   "SELECT_PHOTO": "Argazkia hautatu",
+  "ADD_PHOTO": "Gehitu argazkia",
   "SEND_REVIEW": "Iritzia Bidali",
   "NOT_SPECIFIED": "Zehaztu gabe",
   "LOGIN_REQUIRED": "Saioa hasi behar duzu",
@@ -136,9 +145,12 @@
   },
   "APPOINTMENT": {
     "ACCEPT_CONDITIONS": "Baldintzak onartu behar dituzu",
+    "SENDING": "Hitzordua sortzen...",
     "SAVED_SUCCESS": "Hitzordua eginda dago, itxaron tatuatzaileak erantzun arte.",
     "ERROR_SAVE": "Errorea hitzordua gordetzean.",
     "MISSING_FIELDS": "Mesedez bete derrigorrezko eremu guztiak.",
+    "MONTH_LIMIT_REACHED": "Estudio honek jadanik hilabete honetako hitzordu-muga bete du. Aukeratu beste hilabete bat.",
+    "MONTH_FULL_NEXT_DATE": "Hilabete honetan ez dago hitzordu gehiagorik. Hurrengo data librea: {{fecha}}.",
     "TITLE": "{{tienda}}-ri Hitzordua Eskatu",
     "WORKER": "Langilea",
     "TYPE": "Hitzordu mota:",
@@ -218,7 +230,8 @@
     "EMAIL": "Mezu elektronikoa",
     "PASSWORD": "Pasahitza",
     "SIGN_IN": "Saioa hasi",
-    "FORGOT_PASSWORD": "Pasahitza ahaztu duzu"
+    "FORGOT_PASSWORD": "Pasahitza ahaztu duzu",
+    "CHANGE_EMAIL": "Posta elektronikoa aldatu"
   },
   "AVATAR": {
     "UPLOADING": "Avatarra igotzen...",
@@ -241,6 +254,7 @@
     "PHONE": "Telefono Zenbakia",
     "PHONE_PLACEHOLDER": "Jarri zure aurrizkia",
     "INVALID_PHONE": "Idatzi benetako zenbaki bat.",
+    "CHOOSE_COUNTRY": "Aukeratu herrialdea",
     "EMAIL": "Mezu elektronikoa",
     "INVALID_EMAIL": "Mezu elektronikoaren formatua ez da baliozkoa. Erabili Gmail, Hotmail, Outlook edo Yahoo.",
     "PASSWORD": "Pasahitza",
@@ -284,6 +298,7 @@
   "PRIVACY": "Pribatutasuna",
   "ABOUT_US": "Guretzat",
   "BASIC_INFO": "Oinarrizko informazioa",
+  "SETTINGS_TITLE": "Ezarpenak",
   "APPOINTMENT_HISTORY": "Hitzorduen historia",
   "SUBSCRIPTIONS": "Harpidetzak",
   "LEGAL_RESIDENCE": "AEBetan kanpo bizi bazara, baldintza hauek aplikatuko dira. AEBetan bizi bazara, dagozkion Erabilera-baldintzak kontsultatu.",
@@ -307,6 +322,8 @@
   "PAY_GO_PREMIUM_TITLE": "Premium Bihurtu",
   "PAY_GO_PREMIUM_DESC": "Atzitu funtzio guztiak iragarkirik gabe.",
   "PAY_GO_PREMIUM_BTN": "Ordaintzera joan",
+  "PAY_LOAD_ERROR": "Arazo bat izan dugu, birkargatu plana.",
+  "PAY_RETRY_BUTTON": "Berriro saiatu",
   "FAQ": {
     "P1": {
       "TITLE": "Nola sortu dezaket kontu bat?",
@@ -549,7 +566,11 @@
   },
   "PAYMENT": {
     "SELECT_PLAN_FIRST": "Aukeratu lehenik plan bat",
-    "SUCCESS_PURCHASE": "Erosketa ongi burutu da!"
+    "SUCCESS_PURCHASE": "Erosketa ongi burutu da!",
+    "NETWORK_ERROR": "Sareko errorea. Saiatu berriro.",
+    "INVALID_PURCHASE": "Erosketa baliogabea.",
+    "GENERIC_ERROR": "Errorea erosketa prozesatzean.",
+    "PAY_BUTTON": "Ordaindu {{price}}"
   },
   "RESET_PASSWORD": {
     "ERROR_MESSAGE": "Ezin izan da pasahitza berrezarri. Saiatu berriro.",
@@ -563,7 +584,9 @@
   "INFO": "Info",
   "PHOTOS": "Argazkiak",
   "SKETCHES": {
-    "LOADING": "Zirriborroak kargatzen"
+    "LOADING": "Zirriborroak kargatzen",
+    "NO_SKETCHES": "Oraindik ez dago zirriborrorik eskuragarri",
+    "NO_MATCHING": "Ez dago zirriborrorik estilo honetan"
   },
   "PROPOSE_CHANGE": "Aldaketa proposatu",
   "CANCEL_PROPOSAL": "Proposamena bertan behera utzi",

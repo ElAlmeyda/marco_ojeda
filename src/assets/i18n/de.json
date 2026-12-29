@@ -88,13 +88,22 @@
   "EVENTS": {
     "TITLE": "Veranstaltungen",
     "NO_EVENTS": "Keine Veranstaltungen verfügbar",
-    "NO_ARTISTS": "Keine Tätowierer bei dieser Veranstaltung"
+    "NO_ARTISTS": "Keine Tätowierer bei dieser Veranstaltung",
+    "CONTACT_CLOSED_SOON": "Es können keine Anfragen mehr gesendet werden: die Veranstaltung beginnt in Kürze.",
+    "CONTACT_CLOSED_PAST": "Diese Veranstaltung ist bereits beendet. Hier sind die Tätowierer, die teilgenommen haben."
   },
   "REVIEWS": "Bewertungen",
   "NO_REVIEWS": "Dieser Tätowierer hat noch keine Bewertungen.",
   "LEAVE_REVIEW": "Bewertung hinterlassen",
+  "LEAVE_REVIEW_SUBTITLE": "Erzähl uns, wie deine Erfahrung war",
+  "RATING_LABEL_1": "Schlecht",
+  "RATING_LABEL_2": "Mäßig",
+  "RATING_LABEL_3": "Gut",
+  "RATING_LABEL_4": "Sehr gut",
+  "RATING_LABEL_5": "Ausgezeichnet",
   "WRITE_OPINION": "Schreibe deine Meinung...",
   "SELECT_PHOTO": "Foto auswählen",
+  "ADD_PHOTO": "Foto hinzufügen",
   "SEND_REVIEW": "Bewertung senden",
   "NOT_SPECIFIED": "Nicht angegeben",
   "LOGIN_REQUIRED": "Du musst dich anmelden",
@@ -136,9 +145,12 @@
   },
   "APPOINTMENT": {
     "ACCEPT_CONDITIONS": "Du musst die Bedingungen akzeptieren",
+    "SENDING": "Termin wird erstellt...",
     "SAVED_SUCCESS": "Der Termin wurde gebucht. Warte auf die Antwort des Tätowierers.",
     "ERROR_SAVE": "Fehler beim Speichern des Termins.",
     "MISSING_FIELDS": "Bitte fülle alle Pflichtfelder aus.",
+    "MONTH_LIMIT_REACHED": "Dieses Studio hat sein Terminlimit für diesen Monat bereits erreicht. Bitte wähle einen anderen Monat.",
+    "MONTH_FULL_NEXT_DATE": "Diesen Monat sind keine Termine mehr verfügbar. Nächster freier Termin: {{fecha}}.",
     "TITLE": "Termin bei {{tienda}} buchen",
     "WORKER": "Mitarbeiter",
     "TYPE": "Terminart:",
@@ -218,7 +230,8 @@
     "EMAIL": "E-Mail",
     "PASSWORD": "Passwort",
     "SIGN_IN": "Anmelden",
-    "FORGOT_PASSWORD": "Passwort vergessen"
+    "FORGOT_PASSWORD": "Passwort vergessen",
+    "CHANGE_EMAIL": "E-Mail ändern"
   },
   "AVATAR": {
     "UPLOADING": "Avatar wird hochgeladen...",
@@ -241,6 +254,7 @@
     "PHONE": "Telefonnummer",
     "PHONE_PLACEHOLDER": "Gib deine Vorwahl ein",
     "INVALID_PHONE": "Gib eine echte Nummer ein.",
+    "CHOOSE_COUNTRY": "Land wählen",
     "EMAIL": "E-Mail",
     "INVALID_EMAIL": "Das E-Mail-Format ist ungültig. Verwende Gmail, Hotmail, Outlook oder Yahoo.",
     "PASSWORD": "Passwort",
@@ -284,6 +298,7 @@
   "PRIVACY": "Datenschutz",
   "ABOUT_US": "Über uns",
   "BASIC_INFO": "Grundlegende Informationen",
+  "SETTINGS_TITLE": "Einstellungen",
   "APPOINTMENT_HISTORY": "Terminverlauf",
   "SUBSCRIPTIONS": "Abonnements",
   "LEGAL_RESIDENCE": "Wenn du außerhalb der USA wohnst, gelten diese Bedingungen. Wenn du in den USA wohnst, lies die entsprechenden Nutzungsbedingungen.",
@@ -307,6 +322,8 @@
   "PAY_GO_PREMIUM_TITLE": "Premium werden",
   "PAY_GO_PREMIUM_DESC": "Zugang zu allen Funktionen ohne Werbung.",
   "PAY_GO_PREMIUM_BTN": "Zur Zahlung",
+  "PAY_LOAD_ERROR": "Es gab ein Problem, lade den Plan neu.",
+  "PAY_RETRY_BUTTON": "Erneut versuchen",
   "FAQ": {
     "P1": {
       "TITLE": "Wie kann ich ein Konto erstellen?",
@@ -549,7 +566,11 @@
   },
   "PAYMENT": {
     "SELECT_PLAN_FIRST": "Wähle zuerst einen Plan aus",
-    "SUCCESS_PURCHASE": "Kauf erfolgreich abgeschlossen!"
+    "SUCCESS_PURCHASE": "Kauf erfolgreich abgeschlossen!",
+    "NETWORK_ERROR": "Netzwerkfehler. Bitte erneut versuchen.",
+    "INVALID_PURCHASE": "Ungültiger Kauf.",
+    "GENERIC_ERROR": "Fehler bei der Verarbeitung des Kaufs.",
+    "PAY_BUTTON": "{{price}} bezahlen"
   },
   "RESET_PASSWORD": {
     "ERROR_MESSAGE": "Das Passwort konnte nicht zurückgesetzt werden. Bitte versuche es erneut.",
@@ -563,7 +584,9 @@
   "INFO": "Info",
   "PHOTOS": "Fotos",
   "SKETCHES": {
-    "LOADING": "Skizzen werden geladen"
+    "LOADING": "Skizzen werden geladen",
+    "NO_SKETCHES": "Noch keine Skizzen verfügbar",
+    "NO_MATCHING": "Keine Skizzen in diesem Stil"
   },
   "PROPOSE_CHANGE": "Änderung vorschlagen",
   "CANCEL_PROPOSAL": "Vorschlag stornieren",

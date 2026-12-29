@@ -88,13 +88,22 @@
   "EVENTS": {
     "TITLE": "Esdeveniments",
     "NO_EVENTS": "No hi ha esdeveniments disponibles",
-    "NO_ARTISTS": "No hi ha tatuadors en aquest esdeveniment"
+    "NO_ARTISTS": "No hi ha tatuadors en aquest esdeveniment",
+    "CONTACT_CLOSED_SOON": "Ja no es poden enviar consultes: l'esdeveniment està a punt de començar.",
+    "CONTACT_CLOSED_PAST": "Aquest esdeveniment ja ha finalitzat. Aquí tens els tatuadors que hi van assistir."
   },
   "REVIEWS": "Ressenyes",
   "NO_REVIEWS": "Aquest tatuador encara no té ressenyes.",
   "LEAVE_REVIEW": "Deixa la teva ressenya",
+  "LEAVE_REVIEW_SUBTITLE": "Explica'ns com va ser la teva experiència",
+  "RATING_LABEL_1": "Fluix",
+  "RATING_LABEL_2": "Regular",
+  "RATING_LABEL_3": "Bo",
+  "RATING_LABEL_4": "Molt bo",
+  "RATING_LABEL_5": "Excel·lent",
   "WRITE_OPINION": "Escriu la teva opinió...",
   "SELECT_PHOTO": "Seleccionar foto",
+  "ADD_PHOTO": "Afegir foto",
   "SEND_REVIEW": "Enviar Ressenya",
   "NOT_SPECIFIED": "No especificat",
   "LOGIN_REQUIRED": "Has d'iniciar sessió",
@@ -136,9 +145,12 @@
   },
   "APPOINTMENT": {
     "ACCEPT_CONDITIONS": "Has d'acceptar les condicions",
+    "SENDING": "Generant la cita...",
     "SAVED_SUCCESS": "La cita s'ha realitzat, espera que el tatuador respongui.",
     "ERROR_SAVE": "Error en guardar la cita.",
     "MISSING_FIELDS": "Si us plau completa tots els camps obligatoris.",
+    "MONTH_LIMIT_REACHED": "Aquest estudi ja ha arribat al seu límit de cites aquest mes. Tria un altre mes.",
+    "MONTH_FULL_NEXT_DATE": "Aquest mes ja no queden cites disponibles. Propera data lliure: {{fecha}}.",
     "TITLE": "Demanar Cita a {{tienda}}",
     "WORKER": "Treballador",
     "TYPE": "Tipus de cita:",
@@ -218,7 +230,8 @@
     "EMAIL": "Correu",
     "PASSWORD": "Contrasenya",
     "SIGN_IN": "Iniciar sessió",
-    "FORGOT_PASSWORD": "Has oblidat la contrasenya"
+    "FORGOT_PASSWORD": "Has oblidat la contrasenya",
+    "CHANGE_EMAIL": "Canviar correu"
   },
   "AVATAR": {
     "UPLOADING": "Pujant avatar...",
@@ -241,6 +254,7 @@
     "PHONE": "Nº Telèfon",
     "PHONE_PLACEHOLDER": "Posa el teu prefix",
     "INVALID_PHONE": "Escriu un número real.",
+    "CHOOSE_COUNTRY": "Tria el país",
     "EMAIL": "Correu",
     "INVALID_EMAIL": "El format del correu no és vàlid. Utilitza Gmail, Hotmail, Outlook o Yahoo.",
     "PASSWORD": "Contrasenya",
@@ -284,6 +298,7 @@
   "PRIVACY": "Privacitat",
   "ABOUT_US": "Sobre nosaltres",
   "BASIC_INFO": "Informació bàsica",
+  "SETTINGS_TITLE": "Ajustos",
   "APPOINTMENT_HISTORY": "Historial de cites",
   "SUBSCRIPTIONS": "Subscripcions",
   "LEGAL_RESIDENCE": "Si resideixes fora dels EUA, s'aplicaran aquestes condicions. Si resideixes als EUA, consulta les Condicions d'Ús corresponents.",
@@ -307,6 +322,8 @@
   "PAY_GO_PREMIUM_TITLE": "Fes-te Premium",
   "PAY_GO_PREMIUM_DESC": "Accedeix a totes les funcions sense anuncis.",
   "PAY_GO_PREMIUM_BTN": "Anar al pagament",
+  "PAY_LOAD_ERROR": "Hem tingut un problema, recarrega el pla.",
+  "PAY_RETRY_BUTTON": "Reintentar",
   "FAQ": {
     "P1": {
       "TITLE": "Com puc crear un compte?",
@@ -549,7 +566,11 @@
   },
   "PAYMENT": {
     "SELECT_PLAN_FIRST": "Selecciona primer un pla",
-    "SUCCESS_PURCHASE": "Compra realitzada amb èxit!"
+    "SUCCESS_PURCHASE": "Compra realitzada amb èxit!",
+    "NETWORK_ERROR": "Error de xarxa. Torna-ho a provar.",
+    "INVALID_PURCHASE": "Compra no vàlida.",
+    "GENERIC_ERROR": "Error en processar la compra.",
+    "PAY_BUTTON": "Pagar {{price}}"
   },
   "RESET_PASSWORD": {
     "ERROR_MESSAGE": "No s'ha pogut restablir la contrasenya. Torna-ho a provar.",
@@ -563,7 +584,9 @@
   "INFO": "Info",
   "PHOTOS": "Fotos",
   "SKETCHES": {
-    "LOADING": "Carregant esbossos"
+    "LOADING": "Carregant esbossos",
+    "NO_SKETCHES": "Encara no hi ha esbossos disponibles",
+    "NO_MATCHING": "No hi ha esbossos amb aquest estil"
   },
   "PROPOSE_CHANGE": "Proposar canvi",
   "CANCEL_PROPOSAL": "Cancel·lar proposta",

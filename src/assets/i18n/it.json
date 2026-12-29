@@ -88,13 +88,22 @@
   "EVENTS": {
     "TITLE": "Eventi",
     "NO_EVENTS": "Nessun evento disponibile",
-    "NO_ARTISTS": "Nessun tatuatore in questo evento"
+    "NO_ARTISTS": "Nessun tatuatore in questo evento",
+    "CONTACT_CLOSED_SOON": "Non è più possibile inviare richieste: l'evento sta per iniziare.",
+    "CONTACT_CLOSED_PAST": "Questo evento è terminato. Ecco i tatuatori che hanno partecipato."
   },
   "REVIEWS": "Recensioni",
   "NO_REVIEWS": "Questo tatuatore non ha ancora recensioni.",
   "LEAVE_REVIEW": "Lascia la tua recensione",
+  "LEAVE_REVIEW_SUBTITLE": "Raccontaci com'è andata",
+  "RATING_LABEL_1": "Scarso",
+  "RATING_LABEL_2": "Discreto",
+  "RATING_LABEL_3": "Buono",
+  "RATING_LABEL_4": "Molto buono",
+  "RATING_LABEL_5": "Eccellente",
   "WRITE_OPINION": "Scrivi la tua opinione...",
   "SELECT_PHOTO": "Seleziona foto",
+  "ADD_PHOTO": "Aggiungi foto",
   "SEND_REVIEW": "Invia recensione",
   "NOT_SPECIFIED": "Non specificato",
   "LOGIN_REQUIRED": "Devi effettuare l'accesso",
@@ -136,9 +145,12 @@
   },
   "APPOINTMENT": {
     "ACCEPT_CONDITIONS": "Devi accettare le condizioni",
+    "SENDING": "Generazione dell'appuntamento...",
     "SAVED_SUCCESS": "L'appuntamento è stato prenotato, attendi la risposta del tatuatore.",
     "ERROR_SAVE": "Errore durante il salvataggio dell'appuntamento.",
     "MISSING_FIELDS": "Compila tutti i campi obbligatori.",
+    "MONTH_LIMIT_REACHED": "Questo studio ha già raggiunto il limite di appuntamenti per questo mese. Scegli un altro mese.",
+    "MONTH_FULL_NEXT_DATE": "Questo mese non ci sono più appuntamenti disponibili. Prossima data libera: {{fecha}}.",
     "TITLE": "Prenota un appuntamento da {{tienda}}",
     "WORKER": "Operatore",
     "TYPE": "Tipo di appuntamento:",
@@ -218,7 +230,8 @@
     "EMAIL": "Email",
     "PASSWORD": "Password",
     "SIGN_IN": "Accedi",
-    "FORGOT_PASSWORD": "Password dimenticata"
+    "FORGOT_PASSWORD": "Password dimenticata",
+    "CHANGE_EMAIL": "Cambia email"
   },
   "AVATAR": {
     "UPLOADING": "Caricamento avatar...",
@@ -241,6 +254,7 @@
     "PHONE": "N° di telefono",
     "PHONE_PLACEHOLDER": "Inserisci il tuo prefisso",
     "INVALID_PHONE": "Inserisci un numero reale.",
+    "CHOOSE_COUNTRY": "Scegli il paese",
     "EMAIL": "Email",
     "INVALID_EMAIL": "Il formato dell'email non è valido. Usa Gmail, Hotmail, Outlook o Yahoo.",
     "PASSWORD": "Password",
@@ -284,6 +298,7 @@
   "PRIVACY": "Privacy",
   "ABOUT_US": "Chi siamo",
   "BASIC_INFO": "Informazioni di base",
+  "SETTINGS_TITLE": "Impostazioni",
   "APPOINTMENT_HISTORY": "Cronologia appuntamenti",
   "SUBSCRIPTIONS": "Abbonamenti",
   "LEGAL_RESIDENCE": "Se risiedi fuori dagli Stati Uniti, si applicheranno queste condizioni. Se risiedi negli Stati Uniti, consulta i Termini di utilizzo corrispondenti.",
@@ -307,6 +322,8 @@
   "PAY_GO_PREMIUM_TITLE": "Diventa Premium",
   "PAY_GO_PREMIUM_DESC": "Accedi a tutte le funzionalità senza pubblicità.",
   "PAY_GO_PREMIUM_BTN": "Vai al pagamento",
+  "PAY_LOAD_ERROR": "Abbiamo avuto un problema, ricarica il piano.",
+  "PAY_RETRY_BUTTON": "Riprova",
   "FAQ": {
     "P1": {
       "TITLE": "Come posso creare un account?",
@@ -549,7 +566,11 @@
   },
   "PAYMENT": {
     "SELECT_PLAN_FIRST": "Seleziona prima un piano",
-    "SUCCESS_PURCHASE": "Acquisto completato con successo!"
+    "SUCCESS_PURCHASE": "Acquisto completato con successo!",
+    "NETWORK_ERROR": "Errore di rete. Riprova.",
+    "INVALID_PURCHASE": "Acquisto non valido.",
+    "GENERIC_ERROR": "Errore durante l'elaborazione dell'acquisto.",
+    "PAY_BUTTON": "Paga {{price}}"
   },
   "RESET_PASSWORD": {
     "ERROR_MESSAGE": "Impossibile reimpostare la password. Riprova.",
@@ -563,7 +584,9 @@
   "INFO": "Info",
   "PHOTOS": "Foto",
   "SKETCHES": {
-    "LOADING": "Caricamento schizzi"
+    "LOADING": "Caricamento schizzi",
+    "NO_SKETCHES": "Ancora nessuno schizzo disponibile",
+    "NO_MATCHING": "Nessuno schizzo in questo stile"
   },
   "PROPOSE_CHANGE": "Proponi modifica",
   "CANCEL_PROPOSAL": "Annulla proposta",

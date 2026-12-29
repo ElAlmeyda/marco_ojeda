@@ -88,13 +88,22 @@
   "EVENTS": {
     "TITLE": "Événements",
     "NO_EVENTS": "Aucun événement disponible",
-    "NO_ARTISTS": "Aucun tatoueur pour cet événement"
+    "NO_ARTISTS": "Aucun tatoueur pour cet événement",
+    "CONTACT_CLOSED_SOON": "Il n'est plus possible d'envoyer des demandes : l'événement est sur le point de commencer.",
+    "CONTACT_CLOSED_PAST": "Cet événement est terminé. Voici les tatoueurs qui y ont participé."
   },
   "REVIEWS": "Avis",
   "NO_REVIEWS": "Ce tatoueur n'a pas encore d'avis.",
   "LEAVE_REVIEW": "Laissez votre avis",
+  "LEAVE_REVIEW_SUBTITLE": "Racontez-nous votre expérience",
+  "RATING_LABEL_1": "Mauvais",
+  "RATING_LABEL_2": "Moyen",
+  "RATING_LABEL_3": "Bon",
+  "RATING_LABEL_4": "Très bon",
+  "RATING_LABEL_5": "Excellent",
   "WRITE_OPINION": "Écrivez votre opinion...",
   "SELECT_PHOTO": "Sélectionner une photo",
+  "ADD_PHOTO": "Ajouter une photo",
   "SEND_REVIEW": "Envoyer l'avis",
   "NOT_SPECIFIED": "Non spécifié",
   "LOGIN_REQUIRED": "Vous devez vous connecter",
@@ -136,9 +145,12 @@
   },
   "APPOINTMENT": {
     "ACCEPT_CONDITIONS": "Vous devez accepter les conditions",
+    "SENDING": "Création du rendez-vous...",
     "SAVED_SUCCESS": "Le rendez-vous a été pris, attendez la réponse du tatoueur.",
     "ERROR_SAVE": "Erreur lors de l'enregistrement du rendez-vous.",
     "MISSING_FIELDS": "Veuillez remplir tous les champs obligatoires.",
+    "MONTH_LIMIT_REACHED": "Ce studio a déjà atteint sa limite de rendez-vous pour ce mois-ci. Choisissez un autre mois.",
+    "MONTH_FULL_NEXT_DATE": "Il n'y a plus de rendez-vous disponibles ce mois-ci. Prochaine date libre : {{fecha}}.",
     "TITLE": "Prendre rendez-vous chez {{tienda}}",
     "WORKER": "Employé",
     "TYPE": "Type de rendez-vous :",
@@ -218,7 +230,8 @@
     "EMAIL": "E-mail",
     "PASSWORD": "Mot de passe",
     "SIGN_IN": "Se connecter",
-    "FORGOT_PASSWORD": "Mot de passe oublié"
+    "FORGOT_PASSWORD": "Mot de passe oublié",
+    "CHANGE_EMAIL": "Changer d'e-mail"
   },
   "AVATAR": {
     "UPLOADING": "Téléchargement de l'avatar...",
@@ -241,6 +254,7 @@
     "PHONE": "N° de téléphone",
     "PHONE_PLACEHOLDER": "Indiquez votre indicatif",
     "INVALID_PHONE": "Veuillez entrer un vrai numéro.",
+    "CHOOSE_COUNTRY": "Choisissez le pays",
     "EMAIL": "E-mail",
     "INVALID_EMAIL": "Le format de l'e-mail n'est pas valide. Utilisez Gmail, Hotmail, Outlook ou Yahoo.",
     "PASSWORD": "Mot de passe",
@@ -284,6 +298,7 @@
   "PRIVACY": "Confidentialité",
   "ABOUT_US": "À propos de nous",
   "BASIC_INFO": "Informations de base",
+  "SETTINGS_TITLE": "Paramètres",
   "APPOINTMENT_HISTORY": "Historique des rendez-vous",
   "SUBSCRIPTIONS": "Abonnements",
   "LEGAL_RESIDENCE": "Si vous résidez en dehors des États-Unis, ces conditions s'appliqueront. Si vous résidez aux États-Unis, veuillez consulter les Conditions d'utilisation correspondantes.",
@@ -307,6 +322,8 @@
   "PAY_GO_PREMIUM_TITLE": "Passer Premium",
   "PAY_GO_PREMIUM_DESC": "Accédez à toutes les fonctionnalités sans publicités.",
   "PAY_GO_PREMIUM_BTN": "Aller au paiement",
+  "PAY_LOAD_ERROR": "Un problème est survenu, rechargez le forfait.",
+  "PAY_RETRY_BUTTON": "Réessayer",
   "FAQ": {
     "P1": {
       "TITLE": "Comment puis-je créer un compte ?",
@@ -549,7 +566,11 @@
   },
   "PAYMENT": {
     "SELECT_PLAN_FIRST": "Sélectionnez d'abord un forfait",
-    "SUCCESS_PURCHASE": "Achat effectué avec succès !"
+    "SUCCESS_PURCHASE": "Achat effectué avec succès !",
+    "NETWORK_ERROR": "Erreur réseau. Réessayez.",
+    "INVALID_PURCHASE": "Achat invalide.",
+    "GENERIC_ERROR": "Erreur lors du traitement de l'achat.",
+    "PAY_BUTTON": "Payer {{price}}"
   },
   "RESET_PASSWORD": {
     "ERROR_MESSAGE": "Impossible de réinitialiser le mot de passe. Réessayez.",
@@ -563,7 +584,9 @@
   "INFO": "Infos",
   "PHOTOS": "Photos",
   "SKETCHES": {
-    "LOADING": "Chargement des croquis"
+    "LOADING": "Chargement des croquis",
+    "NO_SKETCHES": "Aucun croquis disponible pour le moment",
+    "NO_MATCHING": "Aucun croquis dans ce style"
   },
   "PROPOSE_CHANGE": "Proposer un changement",
   "CANCEL_PROPOSAL": "Annuler la proposition",

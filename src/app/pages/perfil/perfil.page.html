@@ -77,6 +77,10 @@
       <a class="forgot-link" routerLink="/forgot-password">
         {{ 'LOGIN.FORGOT_PASSWORD' | translate }}
       </a>
+
+      <a class="forgot-link" (click)="volverAVerificarCorreo()">
+        {{ 'LOGIN.CHANGE_EMAIL' | translate }}
+      </a>
     </div>
 
     <!-- ── Paso 3: registro ── -->
@@ -92,17 +96,24 @@
       </ion-input>
       <p class="field-error" *ngIf="nombreInvcalido">{{ 'REGISTER.INVALID_NAME' | translate }}</p>
 
-      <ion-input
-        label-placement="floating"
-        fill="outline"
-        class="auth-input"
-        [label]="'REGISTER.PHONE' | translate"
-        type="tel"
-        [(ngModel)]="phone"
-        (ngModelChange)="comprobarNumero()"
-        [ngModelOptions]="{standalone: true}">
-      </ion-input>
-      <p class="field-error" *ngIf="numeroIncorrecto">{{ 'REGISTER.INVALID_PHONE' | translate }}</p>
+      <div class="phone-row">
+        <button type="button" class="country-select-btn" (click)="elegirPais()">
+          <span class="country-flag">{{ paisSeleccionado.bandera }}</span>
+          <span class="country-dial">{{ paisSeleccionado.dial }}</span>
+          <ion-icon name="chevron-down-outline"></ion-icon>
+        </button>
+        <ion-input
+          label-placement="floating"
+          fill="outline"
+          class="auth-input"
+          [label]="'REGISTER.PHONE' | translate"
+          type="tel"
+          [(ngModel)]="numeroNacional"
+          (ngModelChange)="comprobarNumero()"
+          [ngModelOptions]="{standalone: true}">
+        </ion-input>
+      </div>
+      <p class="field-error" *ngIf="numeroIncorrecto && numeroNacional">{{ 'REGISTER.INVALID_PHONE' | translate }}</p>
 
       <ion-input
         label-placement="floating"
@@ -156,7 +167,8 @@
           </ion-icon>
         </div>
         <p class="field-success" *ngIf="codigoDescuento && codigoValido">✅ Código válido</p>
-        <p class="field-error"   *ngIf="codigoDescuento && !codigoValido">❌ Código no válido</p>
+        <p class="field-error"   *ngIf="codigoDescuento && codigoCaducado">⌛ Este código ha caducado</p>
+        <p class="field-error"   *ngIf="codigoDescuento && !codigoValido && !codigoCaducado">❌ Código no válido</p>
       </div>
 
       <ion-button expand="block" class="auth-btn"
@@ -176,6 +188,10 @@
           <a class="privacy-link" [routerLink]="['/ajustes', uid]" [queryParams]="{ isPrivacidad: true }">{{ 'REGISTER.PRIVACY_POLICY' | translate }}</a>.
         </p>
       </div>
+
+      <a class="forgot-link" (click)="volverAVerificarCorreo()">
+        {{ 'LOGIN.CHANGE_EMAIL' | translate }}
+      </a>
     </div>
 
   </div>

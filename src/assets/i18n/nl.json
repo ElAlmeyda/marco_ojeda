@@ -88,13 +88,22 @@
   "EVENTS": {
     "TITLE": "Evenementen",
     "NO_EVENTS": "Geen evenementen beschikbaar",
-    "NO_ARTISTS": "Geen tatoeëerders bij dit evenement"
+    "NO_ARTISTS": "Geen tatoeëerders bij dit evenement",
+    "CONTACT_CLOSED_SOON": "Je kunt geen aanvragen meer sturen: het evenement begint binnenkort.",
+    "CONTACT_CLOSED_PAST": "Dit evenement is al afgelopen. Dit zijn de tatoeëerders die aanwezig waren."
   },
   "REVIEWS": "Beoordelingen",
   "NO_REVIEWS": "Deze tatoeëerder heeft nog geen beoordelingen.",
   "LEAVE_REVIEW": "Laat je beoordeling achter",
+  "LEAVE_REVIEW_SUBTITLE": "Vertel ons hoe je ervaring was",
+  "RATING_LABEL_1": "Matig",
+  "RATING_LABEL_2": "Redelijk",
+  "RATING_LABEL_3": "Goed",
+  "RATING_LABEL_4": "Zeer goed",
+  "RATING_LABEL_5": "Uitstekend",
   "WRITE_OPINION": "Schrijf je mening...",
   "SELECT_PHOTO": "Foto selecteren",
+  "ADD_PHOTO": "Foto toevoegen",
   "SEND_REVIEW": "Beoordeling verzenden",
   "NOT_SPECIFIED": "Niet opgegeven",
   "LOGIN_REQUIRED": "Je moet inloggen",
@@ -136,9 +145,12 @@
   },
   "APPOINTMENT": {
     "ACCEPT_CONDITIONS": "Je moet de voorwaarden accepteren",
+    "SENDING": "Afspraak wordt aangemaakt...",
     "SAVED_SUCCESS": "De afspraak is gemaakt, wacht op de reactie van de tatoeëerder.",
     "ERROR_SAVE": "Fout bij het opslaan van de afspraak.",
     "MISSING_FIELDS": "Vul alle verplichte velden in.",
+    "MONTH_LIMIT_REACHED": "Deze studio heeft deze maand al de afsprakenlimiet bereikt. Kies een andere maand.",
+    "MONTH_FULL_NEXT_DATE": "Deze maand zijn er geen afspraken meer beschikbaar. Eerstvolgende vrije datum: {{fecha}}.",
     "TITLE": "Afspraak maken bij {{tienda}}",
     "WORKER": "Medewerker",
     "TYPE": "Type afspraak:",
@@ -218,7 +230,8 @@
     "EMAIL": "E-mail",
     "PASSWORD": "Wachtwoord",
     "SIGN_IN": "Inloggen",
-    "FORGOT_PASSWORD": "Wachtwoord vergeten"
+    "FORGOT_PASSWORD": "Wachtwoord vergeten",
+    "CHANGE_EMAIL": "E-mail wijzigen"
   },
   "AVATAR": {
     "UPLOADING": "Avatar uploaden...",
@@ -241,6 +254,7 @@
     "PHONE": "Telefoonnummer",
     "PHONE_PLACEHOLDER": "Voer je landcode in",
     "INVALID_PHONE": "Voer een echt nummer in.",
+    "CHOOSE_COUNTRY": "Kies land",
     "EMAIL": "E-mail",
     "INVALID_EMAIL": "Het e-mailformaat is ongeldig. Gebruik Gmail, Hotmail, Outlook of Yahoo.",
     "PASSWORD": "Wachtwoord",
@@ -284,6 +298,7 @@
   "PRIVACY": "Privacy",
   "ABOUT_US": "Over ons",
   "BASIC_INFO": "Basisinformatie",
+  "SETTINGS_TITLE": "Instellingen",
   "APPOINTMENT_HISTORY": "Afspraakgeschiedenis",
   "SUBSCRIPTIONS": "Abonnementen",
   "LEGAL_RESIDENCE": "Als je buiten de VS woont, zijn deze voorwaarden van toepassing. Als je in de VS woont, raadpleeg dan de bijbehorende Gebruiksvoorwaarden.",
@@ -307,6 +322,8 @@
   "PAY_GO_PREMIUM_TITLE": "Word Premium",
   "PAY_GO_PREMIUM_DESC": "Toegang tot alle functies zonder advertenties.",
   "PAY_GO_PREMIUM_BTN": "Naar betaling",
+  "PAY_LOAD_ERROR": "Er ging iets mis, laad het abonnement opnieuw.",
+  "PAY_RETRY_BUTTON": "Opnieuw proberen",
   "FAQ": {
     "P1": {
       "TITLE": "Hoe maak ik een account aan?",
@@ -549,7 +566,11 @@
   },
   "PAYMENT": {
     "SELECT_PLAN_FIRST": "Kies eerst een abonnement",
-    "SUCCESS_PURCHASE": "Aankoop succesvol voltooid!"
+    "SUCCESS_PURCHASE": "Aankoop succesvol voltooid!",
+    "NETWORK_ERROR": "Netwerkfout. Probeer het opnieuw.",
+    "INVALID_PURCHASE": "Ongeldige aankoop.",
+    "GENERIC_ERROR": "Fout bij het verwerken van de aankoop.",
+    "PAY_BUTTON": "{{price}} betalen"
   },
   "RESET_PASSWORD": {
     "ERROR_MESSAGE": "Het wachtwoord kon niet worden gereset. Probeer het opnieuw.",
@@ -563,7 +584,9 @@
   "INFO": "Info",
   "PHOTOS": "Foto's",
   "SKETCHES": {
-    "LOADING": "Schetsen laden"
+    "LOADING": "Schetsen laden",
+    "NO_SKETCHES": "Nog geen schetsen beschikbaar",
+    "NO_MATCHING": "Geen schetsen in deze stijl"
   },
   "PROPOSE_CHANGE": "Wijziging voorstellen",
   "CANCEL_PROPOSAL": "Voorstel annuleren",

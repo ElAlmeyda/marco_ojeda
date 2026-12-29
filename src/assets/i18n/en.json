@@ -88,13 +88,22 @@
   "EVENTS": {
     "TITLE": "Events",
     "NO_EVENTS": "No events available",
-    "NO_ARTISTS": "No artists in this event"
+    "NO_ARTISTS": "No artists in this event",
+    "CONTACT_CLOSED_SOON": "You can no longer send inquiries: the event is about to start.",
+    "CONTACT_CLOSED_PAST": "This event has ended. Here are the artists who attended."
   },
   "REVIEWS": "Reviews",
   "NO_REVIEWS": "This tattoo artist has no reviews yet.",
   "LEAVE_REVIEW": "Leave your review",
+  "LEAVE_REVIEW_SUBTITLE": "Tell us how your experience was",
+  "RATING_LABEL_1": "Poor",
+  "RATING_LABEL_2": "Fair",
+  "RATING_LABEL_3": "Good",
+  "RATING_LABEL_4": "Very good",
+  "RATING_LABEL_5": "Excellent",
   "WRITE_OPINION": "Write your opinion...",
   "SELECT_PHOTO": "Select photo",
+  "ADD_PHOTO": "Add photo",
   "SEND_REVIEW": "Send Review",
   "NOT_SPECIFIED": "Not specified",
   "LOGIN_REQUIRED": "You need to log in",
@@ -136,9 +145,12 @@
   },
   "APPOINTMENT": {
     "ACCEPT_CONDITIONS": "You must accept the conditions",
+    "SENDING": "Generating the appointment...",
     "SAVED_SUCCESS": "The appointment has been made. Wait for the tattoo artist to respond.",
     "ERROR_SAVE": "Error saving the appointment.",
     "MISSING_FIELDS": "Please complete all required fields.",
+    "MONTH_LIMIT_REACHED": "This studio has already reached its appointment limit for this month. Please choose another month.",
+    "MONTH_FULL_NEXT_DATE": "There are no more appointments available this month. Next available date: {{fecha}}.",
     "TITLE": "Book an Appointment at {{tienda}}",
     "WORKER": "Artist",
     "TYPE": "Appointment type:",
@@ -218,7 +230,8 @@
     "EMAIL": "Email",
     "PASSWORD": "Password",
     "SIGN_IN": "Log in",
-    "FORGOT_PASSWORD": "Forgot your password"
+    "FORGOT_PASSWORD": "Forgot your password",
+    "CHANGE_EMAIL": "Change email"
   },
   "AVATAR": {
     "UPLOADING": "Uploading avatar...",
@@ -241,6 +254,7 @@
     "PHONE": "Phone number",
     "PHONE_PLACEHOLDER": "Enter your country code",
     "INVALID_PHONE": "Please enter a real number.",
+    "CHOOSE_COUNTRY": "Choose country",
     "EMAIL": "Email",
     "INVALID_EMAIL": "The email format is not valid. Use Gmail, Hotmail, Outlook or Yahoo.",
     "PASSWORD": "Password",
@@ -284,6 +298,7 @@
   "PRIVACY": "Privacy",
   "ABOUT_US": "About Us",
   "BASIC_INFO": "Basic information",
+  "SETTINGS_TITLE": "Settings",
   "APPOINTMENT_HISTORY": "Appointment history",
   "SUBSCRIPTIONS": "Subscriptions",
   "LEGAL_RESIDENCE": "If you reside outside the US, these conditions will apply. If you reside in the US, please refer to the corresponding Terms of Use.",
@@ -307,6 +322,8 @@
   "PAY_GO_PREMIUM_TITLE": "Go Premium",
   "PAY_GO_PREMIUM_DESC": "Access all features with no ads.",
   "PAY_GO_PREMIUM_BTN": "Go to payment",
+  "PAY_LOAD_ERROR": "We had a problem, please reload the plan.",
+  "PAY_RETRY_BUTTON": "Retry",
   "FAQ": {
     "P1": {
       "TITLE": "How do I create an account?",
@@ -549,7 +566,11 @@
   },
   "PAYMENT": {
     "SELECT_PLAN_FIRST": "Select a plan first",
-    "SUCCESS_PURCHASE": "Purchase completed successfully!"
+    "SUCCESS_PURCHASE": "Purchase completed successfully!",
+    "NETWORK_ERROR": "Network error. Please try again.",
+    "INVALID_PURCHASE": "Invalid purchase.",
+    "GENERIC_ERROR": "Error processing the purchase.",
+    "PAY_BUTTON": "Pay {{price}}"
   },
   "RESET_PASSWORD": {
     "ERROR_MESSAGE": "Could not reset the password. Please try again.",
@@ -563,7 +584,9 @@
   "INFO": "Info",
   "PHOTOS": "Photos",
   "SKETCHES": {
-    "LOADING": "Loading sketches"
+    "LOADING": "Loading sketches",
+    "NO_SKETCHES": "No sketches available yet",
+    "NO_MATCHING": "No sketches in this style"
   },
   "PROPOSE_CHANGE": "Propose change",
   "CANCEL_PROPOSAL": "Cancel proposal",

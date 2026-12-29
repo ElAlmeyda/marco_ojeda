@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { AlertController, LoadingController, ToastController } from '@ionic/angular';
+import { ActionSheetController, AlertController, LoadingController, ToastController } from '@ionic/angular';
 import { UsuariosService } from 'src/app/backend/usuarios.service';
 import { Cita, Usuario } from 'src/app/model';
 import { FirestoreAuthService } from 'src/app/service/firestore-auth.service';
@@ -41,18 +41,35 @@ export class PerfilPage implements OnInit {
   nombre: string='';
   nombreInvcalido=false;
   phone: string='';
+  numeroNacional: string='';
   numeroIncorrecto=false;
+  paises = [
+    { nombre: 'España', dial: '+34', bandera: '🇪🇸' },
+    { nombre: 'Francia', dial: '+33', bandera: '🇫🇷' },
+    { nombre: 'Portugal', dial: '+351', bandera: '🇵🇹' },
+    { nombre: 'Italia', dial: '+39', bandera: '🇮🇹' },
+    { nombre: 'Alemania', dial: '+49', bandera: '🇩🇪' },
+    { nombre: 'Países Bajos', dial: '+31', bandera: '🇳🇱' },
+    { nombre: 'Reino Unido', dial: '+44', bandera: '🇬🇧' },
+    { nombre: 'Estados Unidos', dial: '+1', bandera: '🇺🇸' },
+    { nombre: 'México', dial: '+52', bandera: '🇲🇽' },
+    { nombre: 'Argentina', dial: '+54', bandera: '🇦🇷' },
+    { nombre: 'Suiza', dial: '+41', bandera: '🇨🇭' },
+    { nombre: 'Bélgica', dial: '+32', bandera: '🇧🇪' },
+  ];
+  paisSeleccionado = this.paises[0];
   usuariosBloqueados: Usuario[] = [];
   temaActual: 'dark' | 'light' = 'dark';
 
   codigoDescuento: string = '';
   codigoValido: boolean = false;
+  codigoCaducado: boolean = false;
   codigoTimer: any;
 
   constructor(public auth: FirestoreAuthService, public user: UsuariosService, private alertController: AlertController,
               private themeService: ThemeService, public firestore: FirestoreService, private loadingCtrl: LoadingController, private afAuth: AngularFireAuth, public toast: ToastController,
-              public notificacion: NotificacionService, public translate: TranslateService, public storage: Storage
-  ) { 
+              public notificacion: NotificacionService, public translate: TranslateService, public storage: Storage, private actionSheetCtrl: ActionSheetController
+  ) {
     this.translate.setDefaultLang('es');
     this.temaActual = this.themeService.getTemaActual();
     this.auth.stateAuth().subscribe(async res => {
@@ -79,6 +96,8 @@ export class PerfilPage implements OnInit {
     this.password = '';
     this.nombre = '';
     this.phone = '';
+    this.numeroNacional = '';
+    this.paisSeleccionado = this.paises[0];
     this.registro = false;
     this.correoExistente = false;
     this.correoInvalido = false;
@@ -139,6 +158,14 @@ export class PerfilPage implements OnInit {
     }
   }
 
+  // Vuelve al paso 1 (verificar correo) para poder corregir un correo
+  // mal escrito, tanto desde el login como desde el registro.
+  volverAVerificarCorreo() {
+    this.registro = false;
+    this.correoExistente = false;
+    this.password = '';
+  }
+
   comprobarCorreo(){
     const correo = this.correo.trim().toLowerCase();
     const correoValido = /^[a-zA-Z0-9._%+-]+@(gmail|hotmail|outlook|yahoo)\.(com|es)$/i.test(correo);
@@ -158,9 +185,28 @@ export class PerfilPage implements OnInit {
     }
   }
 
+  async elegirPais() {
+    const sheet = await this.actionSheetCtrl.create({
+      header: this.translate.instant('REGISTER.CHOOSE_COUNTRY'),
+      buttons: [
+        ...this.paises.map(pais => ({
+          text: `${pais.bandera}  ${pais.nombre}  (${pais.dial})`,
+          handler: () => {
+            this.paisSeleccionado = pais;
+            this.comprobarNumero();
+          }
+        })),
+        { text: this.translate.instant('CANCEL'), role: 'cancel' }
+      ]
+    });
+    await sheet.present();
+  }
+
   comprobarNumero() {
-    const phoneRegex = /^\+\d{1,2}[0-9]{9}$/;
-    this.numeroIncorrecto = !phoneRegex.test(this.phone);
+    const numeroLimpio = this.numeroNacional.replace(/[\s-]/g, '');
+    const numeroRegex = /^[0-9]{6,12}$/;
+    this.numeroIncorrecto = !numeroRegex.test(numeroLimpio);
+    this.phone = this.numeroIncorrecto ? '' : `${this.paisSeleccionado.dial}${numeroLimpio}`;
   }
 
   togglePassword() {
@@ -317,6 +363,7 @@ export class PerfilPage implements OnInit {
    */
   verificarCodigoSorteo() {
     this.codigoValido = false;
+    this.codigoCaducado = false;
     clearTimeout(this.codigoTimer);
 
     const codigo = this.codigoDescuento?.trim().toUpperCase();
@@ -327,14 +374,31 @@ export class PerfilPage implements OnInit {
 
     this.codigoTimer = setTimeout(async () => {
       let valido = false;
+      let caducado = false;
+      const hoy = new Date().toISOString().substring(0, 10);
+
       for (const coleccion of ['codigosDescuento', 'codigosSorteo']) {
         try {
           const docs: any[] = await firstValueFrom(this.firestore.getWhere(coleccion, 'codigo', '==', codigo).pipe(take(1)));
-          if (docs?.some(d => d?.activo === true)) { valido = true; break; }
+          const activo = docs?.find(d => d?.activo === true);
+          if (!activo) continue;
+
+          // El sorteo puede llevar fecha límite: pasada esa fecha, el código
+          // deja de valer aunque siga marcado como activo en el admin.
+          if (coleccion === 'codigosSorteo' && activo.fechaLimite && activo.fechaLimite < hoy) {
+            caducado = true;
+            continue;
+          }
+
+          valido = true;
+          break;
         } catch { /* sin permiso o sin conexión: se prueba la siguiente */ }
       }
+
       // Solo vale si el texto no ha cambiado mientras se comprobaba.
-      this.codigoValido = valido && this.codigoDescuento?.trim().toUpperCase() === codigo;
+      const siguePuesto = this.codigoDescuento?.trim().toUpperCase() === codigo;
+      this.codigoValido = valido && siguePuesto;
+      this.codigoCaducado = !valido && caducado && siguePuesto;
     }, 600);
   }
 
