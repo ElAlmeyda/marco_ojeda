@@ -119,3 +119,47 @@
 
   strong { color: #C9A86A; }
 }
+
+.phone-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-input {
+    flex: 1;
+  }
+}
+
+.country-select-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  padding: 0 10px;
+  border: 1px solid #2E2E2E;
+  border-radius: 8px;
+  background: var(--ion-card-background);
+  color: var(--ion-text-color);
+  font-size: 0.95rem;
+  white-space: nowrap;
+
+  .country-flag {
+    font-size: 1.1rem;
+  }
+
+  .country-dial {
+    color: var(--ion-text-color);
+  }
+
+  ion-icon {
+    font-size: 14px;
+    color: #AAAAAA;
+    margin-left: 2px;
+  }
+}
+
+.field-error {
+  color: #e15555;
+  font-size: 0.8rem;
+  margin: 4px 0 0;
+}

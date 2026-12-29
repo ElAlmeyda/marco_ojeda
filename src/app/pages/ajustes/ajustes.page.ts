@@ -9,6 +9,7 @@ import { UsuariosService } from 'src/app/backend/usuarios.service';
 import { TiendaService } from 'src/app/backend/tienda.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Storage } from '@ionic/storage-angular';
+import { PAISES_TELEFONO } from '../perfil/paises-telefono';
 
 @Component({
   selector: 'app-ajustes',
@@ -72,6 +73,14 @@ export class AjustesPage implements OnInit {
 
   isPago: any;
   isPremium: any;
+
+  paises = PAISES_TELEFONO;
+  paisSeleccionado = this.paises[0];
+  numeroNacional = '';
+  numeroIncorrecto = false;
+  mostrarEditarMovil = false;
+  mostrarSelectorPais = false;
+  filtroPais = '';
 
 
   constructor(public firestore: FirestoreService, public user: UsuariosService, private navCtrl: NavController, public auth: FirestoreAuthService, public tiendaService: TiendaService,
@@ -313,35 +322,54 @@ export class AjustesPage implements OnInit {
     await actionSheet.present();
   }
 
-  async showActionSheetMobile(field: string) {
-    const actionSheet = await this.alertController.create({
-      header: this.translate.instant('EDIT_FIELD', { field }),
-      inputs: [
-        {
-          name: 'mobile',
-          type: 'text',
-          placeholder: this.translate.instant('PLACEHOLDER_MOBILE'),
-          value: this.usuarioActual.movil
-        }
-      ],
-      buttons: [
-        {
-          text: this.translate.instant('BUTTON_EDIT'),
-          handler: (data: { mobile: string }) => {
-            if (data.mobile) {
-              this.usuarioActual.movil = data.mobile;
-              this.firestore.updateMovil(this.usuarioActual.movil, this.usuarioActual.uid);
-            }
-          }
-        },
-        {
-          text: this.translate.instant('BUTTON_CANCEL'),
-          role: 'cancel'
-        }
-      ]
-    });
+  abrirEditarMovil() {
+    const movilActual = this.usuarioActual.movil || '';
+    const pais = [...this.paises]
+      .sort((a, b) => b.dial.length - a.dial.length)
+      .find(p => movilActual.startsWith(p.dial));
+    if (pais) {
+      this.paisSeleccionado = pais;
+      this.numeroNacional = movilActual.slice(pais.dial.length);
+    } else {
+      this.paisSeleccionado = this.paises[0];
+      this.numeroNacional = movilActual.replace(/^\+/, '');
+    }
+    this.numeroIncorrecto = false;
+    this.mostrarEditarMovil = true;
+  }
 
-    await actionSheet.present();
+  comprobarNumeroAjustes() {
+    const numeroLimpio = this.numeroNacional.replace(/[\s-]/g, '');
+    const numeroRegex = this.paisSeleccionado.dial === '+34' ? /^[679]\d{8}$/ : /^[0-9]{6,12}$/;
+    this.numeroIncorrecto = !numeroRegex.test(numeroLimpio);
+  }
+
+  get paisesFiltrados() {
+    const filtro = this.filtroPais.trim().toLowerCase();
+    if (!filtro) { return this.paises; }
+    return this.paises.filter(pais =>
+      pais.nombre.toLowerCase().includes(filtro) || pais.dial.includes(filtro)
+    );
+  }
+
+  abrirSelectorPais() {
+    this.filtroPais = '';
+    this.mostrarSelectorPais = true;
+  }
+
+  elegirPais(pais: { nombre: string; dial: string; bandera: string }) {
+    this.paisSeleccionado = pais;
+    this.mostrarSelectorPais = false;
+    this.comprobarNumeroAjustes();
+  }
+
+  guardarMovil() {
+    this.comprobarNumeroAjustes();
+    if (this.numeroIncorrecto) { return; }
+    const numeroLimpio = this.numeroNacional.replace(/[\s-]/g, '');
+    this.usuarioActual.movil = `${this.paisSeleccionado.dial}${numeroLimpio}`;
+    this.firestore.updateMovil(this.usuarioActual.movil, this.usuarioActual.uid);
+    this.mostrarEditarMovil = false;
   }
 
 
@@ -404,35 +432,4 @@ export class AjustesPage implements OnInit {
     this.router.navigate(['/pago']);
   }
 
-  async showActionSheetMovil(campo: string) {
-    const actionSheet = await this.alertController.create({
-      header: this.translate.instant('EDIT_FIELD', { field: this.translate.instant('REGISTER.PHONE') }),
-      inputs: [
-        {
-          name: 'movil',
-          type: 'text',
-          placeholder: this.translate.instant('PLACEHOLDER_MOBILE'),
-          value: this.usuarioActual.movil
-        }
-      ],
-      buttons: [
-        {
-          text: this.translate.instant('BUTTON_EDIT'),
-        handler: (data: { movil: string; }) => {
-          if (data.movil) {
-            this.usuarioActual.movil = data.movil;
-            this.firestore.updateMovil(this.usuarioActual.movil, this.usuarioActual.uid);
-          }
-          }
-        },
-        {
-          text: this.translate.instant('BUTTON_CANCEL'),
-          role: 'cancel'
-        }
-      ]
-    });
-
-    await actionSheet.present();
-  }
-  
 }
