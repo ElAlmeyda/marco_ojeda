@@ -177,6 +177,7 @@
     "BOOK": "Prendre rendez-vous",
     "NEXT": "Suivant",
     "NO_HOURS": "Aucun créneau disponible",
+    "AVAILABILITY_ERROR": "Impossible de charger les disponibilités. Veuillez réessayer.",
     "NO_SCHEDULE": "Ce tatoueur n'a pas encore d'horaires disponibles pour prendre rendez-vous.",
     "USER_NAME": "Votre nom",
     "USER_PHONE": "Votre téléphone",

@@ -177,6 +177,7 @@
     "BOOK": "Termin buchen",
     "NEXT": "Weiter",
     "NO_HOURS": "Keine verfügbaren Zeiten",
+    "AVAILABILITY_ERROR": "Verfügbarkeit konnte nicht geladen werden. Bitte erneut versuchen.",
     "NO_SCHEDULE": "Dieser Tätowierer hat noch keinen verfügbaren Terminplan, um einen Termin zu buchen.",
     "USER_NAME": "Dein Name",
     "USER_PHONE": "Deine Telefonnummer",

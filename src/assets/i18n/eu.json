@@ -177,6 +177,7 @@
     "BOOK": "Hitzordua eskatu",
     "NEXT": "Hurrengoa",
     "NO_HOURS": "Ez dago ordu librerik",
+    "AVAILABILITY_ERROR": "Ezin izan da erabilgarritasuna kargatu. Saiatu berriro.",
     "NO_SCHEDULE": "Tatuatzaile honek oraindik ez du ordutegirik eskuragarri hitzordua eskatzeko.",
     "USER_NAME": "Zure izena",
     "USER_PHONE": "Zure telefonoa",

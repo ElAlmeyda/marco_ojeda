@@ -177,6 +177,7 @@
     "BOOK": "Pedir cita",
     "NEXT": "Siguiente",
     "NO_HOURS": "No hay horas disponibles",
+    "AVAILABILITY_ERROR": "No se pudo cargar la disponibilidad. Inténtalo de nuevo.",
     "NO_SCHEDULE": "Este tatuador todavía no tiene horario disponible para pedir cita.",
     "USER_NAME": "Su nombre",
     "USER_PHONE": "Su teléfono",

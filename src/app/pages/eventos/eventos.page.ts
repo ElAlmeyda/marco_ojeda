@@ -24,7 +24,7 @@ export class EventosPage implements OnInit {
       nombre: '',
       correo: '',
     };
-  cita: Cita = {} as Cita;consultaTrue: any;
+  cita: Cita = {} as Cita;
   datosConsulta = {
     nombre: '',
     diseno: '',
@@ -218,6 +218,8 @@ export class EventosPage implements OnInit {
         console.error(err);
         this.presentToast(this.translate.instant('APPOINTMENT.MISSING_FIELDS'), "danger");
       }
+    } else {
+      this.presentToast(this.translate.instant('APPOINTMENT.MISSING_FIELDS'), "danger");
     }
   }
 

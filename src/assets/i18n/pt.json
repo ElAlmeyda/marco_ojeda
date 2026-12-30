@@ -177,6 +177,7 @@
     "BOOK": "Marcar consulta",
     "NEXT": "Seguinte",
     "NO_HOURS": "Não há horas disponíveis",
+    "AVAILABILITY_ERROR": "Não foi possível carregar a disponibilidade. Tenta novamente.",
     "NO_SCHEDULE": "Este tatuador ainda não tem horário disponível para marcar uma consulta.",
     "USER_NAME": "O seu nome",
     "USER_PHONE": "O seu telefone",

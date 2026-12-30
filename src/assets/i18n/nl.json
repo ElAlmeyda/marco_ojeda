@@ -177,6 +177,7 @@
     "BOOK": "Afspraak maken",
     "NEXT": "Volgende",
     "NO_HOURS": "Geen beschikbare tijden",
+    "AVAILABILITY_ERROR": "Kon beschikbaarheid niet laden. Probeer het opnieuw.",
     "NO_SCHEDULE": "Deze tatoeëerder heeft nog geen beschikbaar rooster om een afspraak te boeken.",
     "USER_NAME": "Uw naam",
     "USER_PHONE": "Uw telefoonnummer",

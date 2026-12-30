@@ -177,6 +177,7 @@
     "BOOK": "Demanar cita",
     "NEXT": "Següent",
     "NO_HOURS": "No hi ha hores disponibles",
+    "AVAILABILITY_ERROR": "No s'ha pogut carregar la disponibilitat. Torna-ho a provar.",
     "NO_SCHEDULE": "Aquest tatuador encara no té horari disponible per demanar cita.",
     "USER_NAME": "El teu nom",
     "USER_PHONE": "El teu telèfon",

@@ -454,6 +454,7 @@ export class PedirCitaPage implements OnInit {
       }
     } else {
       console.warn("⚠️ Faltan campos obligatorios para guardar la cita");
+      this.presentToast(this.translate.instant('APPOINTMENT.MISSING_FIELDS'), "danger");
     }
   }
 
@@ -519,6 +520,8 @@ export class PedirCitaPage implements OnInit {
         await loading.dismiss();
         this.presentToast(this.translate.instant('APPOINTMENT.MISSING_FIELDS'), "danger");
       }
+    } else {
+      this.presentToast(this.translate.instant('APPOINTMENT.MISSING_FIELDS'), "danger");
     }
   }
 
@@ -607,13 +610,15 @@ export class PedirCitaPage implements OnInit {
       
     // 1️⃣ Traer horas bloqueadas
     this.firestore.getHorasBloqueadas(estudioId, trabajadorId, fecha)
-      .subscribe(horasBloqueadas => {
+      .subscribe({
+      next: horasBloqueadas => {
         this.horasBloqueadas = horasBloqueadas;
         console.log(this.horasBloqueadas);
 
         // 2️⃣ Traer todas las citas del día
         this.firestore.getCitasDelDia(estudioId, this.tatuadorSeleccionado.nombre, fecha)
-          .subscribe((citasDelDia: any[]) => {
+          .subscribe({
+          next: (citasDelDia: any[]) => {
 
             // 3️⃣ Calcular rangos ocupados
             const rangosOcupados: { inicio: Date, fin: Date }[] = citasDelDia.map(c => {
@@ -629,7 +634,8 @@ export class PedirCitaPage implements OnInit {
             // 4️⃣ Obtener horas base del tatuador
             this.firestore.getHorasDisponibles(
               estudioId, fecha, this.tatuadorSeleccionado.nombre, horarioBase ?? []
-            ).subscribe(horasDisponibles => {
+            ).subscribe({
+            next: horasDisponibles => {
               const fechaSeleccionadaDate = new Date(fecha);
 
               // Filtrar horas pasadas y quitar la última (cierre)
@@ -673,8 +679,29 @@ export class PedirCitaPage implements OnInit {
 
               this.horasConsultadas = true;
               console.log("Horas libres considerando duración y citas previas:", this.horasLibres);
+            },
+            error: (err) => {
+              console.error('Error al obtener horas disponibles', err);
+              this.horasLibres = [];
+              this.horasConsultadas = true;
+              this.presentToast(this.translate.instant('APPOINTMENT.AVAILABILITY_ERROR'), 'danger');
+            }
             });
+          },
+          error: (err) => {
+            console.error('Error al obtener citas del día', err);
+            this.horasLibres = [];
+            this.horasConsultadas = true;
+            this.presentToast(this.translate.instant('APPOINTMENT.AVAILABILITY_ERROR'), 'danger');
+          }
           });
+      },
+      error: (err) => {
+        console.error('Error al obtener horas bloqueadas', err);
+        this.horasLibres = [];
+        this.horasConsultadas = true;
+        this.presentToast(this.translate.instant('APPOINTMENT.AVAILABILITY_ERROR'), 'danger');
+      }
       });
   }
 

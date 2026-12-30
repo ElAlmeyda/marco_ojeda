@@ -177,6 +177,7 @@
     "BOOK": "Book appointment",
     "NEXT": "Next",
     "NO_HOURS": "No available time slots",
+    "AVAILABILITY_ERROR": "Could not load availability. Please try again.",
     "NO_SCHEDULE": "This tattoo artist doesn't have an available schedule yet to book an appointment.",
     "USER_NAME": "Your name",
     "USER_PHONE": "Your phone number",

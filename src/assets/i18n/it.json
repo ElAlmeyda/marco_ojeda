@@ -177,6 +177,7 @@
     "BOOK": "Prenota appuntamento",
     "NEXT": "Avanti",
     "NO_HOURS": "Nessun orario disponibile",
+    "AVAILABILITY_ERROR": "Impossibile caricare la disponibilità. Riprova.",
     "NO_SCHEDULE": "Questo tatuatore non ha ancora un orario disponibile per prenotare un appuntamento.",
     "USER_NAME": "Il tuo nome",
     "USER_PHONE": "Il tuo telefono",
