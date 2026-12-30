@@ -106,6 +106,11 @@ export class PagoPage implements OnInit {
 
   
   async pagar() {
+      if (!this.usuarioActual.uid) {
+        this.presentToast(this.translate.instant('PAYMENT.LOGIN_REQUIRED'), 'warning');
+        return;
+      }
+
       if (!this.selectedPackage) {
         this.presentToast(this.translate.instant('PAYMENT.SELECT_PLAN_FIRST'), 'warning');
         return;

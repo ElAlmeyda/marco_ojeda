@@ -565,6 +565,7 @@
     "TITLE": "Offerte"
   },
   "PAYMENT": {
+    "LOGIN_REQUIRED": "Devi accedere per effettuare un acquisto",
     "SELECT_PLAN_FIRST": "Seleziona prima un piano",
     "SUCCESS_PURCHASE": "Acquisto completato con successo!",
     "NETWORK_ERROR": "Errore di rete. Riprova.",

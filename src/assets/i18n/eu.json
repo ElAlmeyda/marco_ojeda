@@ -565,6 +565,7 @@
     "TITLE": "Eskaintzak"
   },
   "PAYMENT": {
+    "LOGIN_REQUIRED": "Saioa hasi behar duzu erosketa egiteko",
     "SELECT_PLAN_FIRST": "Aukeratu lehenik plan bat",
     "SUCCESS_PURCHASE": "Erosketa ongi burutu da!",
     "NETWORK_ERROR": "Sareko errorea. Saiatu berriro.",

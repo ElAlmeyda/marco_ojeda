@@ -565,6 +565,7 @@
     "TITLE": "Offres"
   },
   "PAYMENT": {
+    "LOGIN_REQUIRED": "Vous devez vous connecter pour effectuer un achat",
     "SELECT_PLAN_FIRST": "Sélectionnez d'abord un forfait",
     "SUCCESS_PURCHASE": "Achat effectué avec succès !",
     "NETWORK_ERROR": "Erreur réseau. Réessayez.",

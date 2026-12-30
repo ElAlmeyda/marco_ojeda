@@ -565,6 +565,7 @@
     "TITLE": "Ofertes"
   },
   "PAYMENT": {
+    "LOGIN_REQUIRED": "Has d'iniciar sessió per poder comprar",
     "SELECT_PLAN_FIRST": "Selecciona primer un pla",
     "SUCCESS_PURCHASE": "Compra realitzada amb èxit!",
     "NETWORK_ERROR": "Error de xarxa. Torna-ho a provar.",

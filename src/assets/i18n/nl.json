@@ -565,6 +565,7 @@
     "TITLE": "Aanbiedingen"
   },
   "PAYMENT": {
+    "LOGIN_REQUIRED": "Je moet inloggen om een aankoop te doen",
     "SELECT_PLAN_FIRST": "Kies eerst een abonnement",
     "SUCCESS_PURCHASE": "Aankoop succesvol voltooid!",
     "NETWORK_ERROR": "Netwerkfout. Probeer het opnieuw.",

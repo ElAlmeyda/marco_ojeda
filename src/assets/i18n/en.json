@@ -565,6 +565,7 @@
     "TITLE": "Offers"
   },
   "PAYMENT": {
+    "LOGIN_REQUIRED": "You must log in to make a purchase",
     "SELECT_PLAN_FIRST": "Select a plan first",
     "SUCCESS_PURCHASE": "Purchase completed successfully!",
     "NETWORK_ERROR": "Network error. Please try again.",
