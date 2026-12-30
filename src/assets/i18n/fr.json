@@ -206,7 +206,9 @@
     "STYLES": "Styles :",
     "ZONE": "Dans quelle zone :",
     "COMMENTS": "Commentaires supplémentaires :",
-    "SELECT_WORKER": "Choisissez un tatoueur"
+    "SELECT_WORKER": "Choisissez un tatoueur",
+    "LOADING_WORKERS": "Chargement des professionnels...",
+    "NO_WORKERS": "Ce studio n'a pas encore de professionnels disponibles pour prendre rendez-vous. Veuillez réessayer plus tard."
   },
   "NOTICIA": "Actualité",
   "COMMENT_PLACEHOLDER": "Écrivez votre opinion...",

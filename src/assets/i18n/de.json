@@ -206,7 +206,9 @@
     "STYLES": "Stile:",
     "ZONE": "In welcher Zone:",
     "COMMENTS": "Zusätzliche Kommentare:",
-    "SELECT_WORKER": "Wähle einen Tätowierer aus"
+    "SELECT_WORKER": "Wähle einen Tätowierer aus",
+    "LOADING_WORKERS": "Mitarbeiter werden geladen...",
+    "NO_WORKERS": "Dieses Studio hat noch keine verfügbaren Mitarbeiter für Terminbuchungen. Bitte versuche es später erneut."
   },
   "NOTICIA": "Neuigkeit",
   "COMMENT_PLACEHOLDER": "Schreibe deine Meinung...",

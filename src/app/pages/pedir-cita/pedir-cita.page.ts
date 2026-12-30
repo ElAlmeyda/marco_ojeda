@@ -83,6 +83,8 @@ export class PedirCitaPage implements OnInit {
   bocetoFile: File | null = null;
   bocetoPreview: string | null = null;
   trabajadores: Trabajador[] = [];
+  cargandoTrabajadores = true;
+  errorTrabajadores = false;
   horasBloqueadas: string[] = [];
   eventos: any[] = [];
   diasConEventos: { [fecha: string]: any } = {};
@@ -195,8 +197,11 @@ export class PedirCitaPage implements OnInit {
           });
         }
 
-        this.tiendaTatuador.getTrabajadores(this.tatuador.uid).subscribe(trabajadores => {
+        this.tiendaTatuador.getTrabajadores(this.tatuador.uid).subscribe({
+          next: trabajadores => {
           this.trabajadores = trabajadores;
+          this.cargandoTrabajadores = false;
+          this.errorTrabajadores = trabajadores.length === 0;
 
           // Si solo hay un trabajador, lo seleccionamos automáticamente
           if (trabajadores.length === 1) {
@@ -223,10 +228,18 @@ export class PedirCitaPage implements OnInit {
           } else {
             fechaTatuador = fechaDisponibleDesde; // fallback si no hay fecha
           }
+          },
+          error: (err) => {
+            console.error('Error al obtener los trabajadores', err);
+            this.cargandoTrabajadores = false;
+            this.errorTrabajadores = true;
+          }
         });
 
       } else {
         console.warn('No se encontró el tatuador');
+        this.cargandoTrabajadores = false;
+        this.errorTrabajadores = true;
       }
     });
   }

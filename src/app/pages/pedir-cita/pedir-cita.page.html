@@ -3,8 +3,22 @@
 ══════════════════════════════════════════════════════ -->
 <ion-content *ngIf="!consultaTrue">
 
+  <!-- ── Cargando / sin profesionales ───────────────────── -->
+  <div class="worker-select-screen" *ngIf="cargandoTrabajadores">
+    <div class="worker-hero">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>{{ 'APPOINTMENT.LOADING_WORKERS' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="worker-select-screen" *ngIf="!cargandoTrabajadores && errorTrabajadores">
+    <div class="worker-hero">
+      <p>{{ 'APPOINTMENT.NO_WORKERS' | translate }}</p>
+    </div>
+  </div>
+
   <!-- ── Selección de trabajador ──────────────────────── -->
-  <div class="worker-select-screen" *ngIf="trabajadores.length > 1 && !tatuadorSeleccionado">
+  <div class="worker-select-screen" *ngIf="!cargandoTrabajadores && trabajadores.length > 1 && !tatuadorSeleccionado">
     <div class="worker-hero">
       <h1 class="worker-title">{{ 'APPOINTMENT.SELECT_WORKER' | translate }}</h1>
     </div>
@@ -257,8 +271,22 @@
 ══════════════════════════════════════════════════════ -->
 <ion-content *ngIf="consultaTrue">
 
+  <!-- ── Cargando / sin profesionales ───────────────────── -->
+  <div class="worker-select-screen" *ngIf="cargandoTrabajadores">
+    <div class="worker-hero">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>{{ 'APPOINTMENT.LOADING_WORKERS' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="worker-select-screen" *ngIf="!cargandoTrabajadores && errorTrabajadores">
+    <div class="worker-hero">
+      <p>{{ 'APPOINTMENT.NO_WORKERS' | translate }}</p>
+    </div>
+  </div>
+
   <!-- ── Selección de trabajador ──────────────────────── -->
-  <div class="worker-select-screen" *ngIf="trabajadores.length > 1 && !tatuadorSeleccionado">
+  <div class="worker-select-screen" *ngIf="!cargandoTrabajadores && trabajadores.length > 1 && !tatuadorSeleccionado">
     <div class="worker-hero">
       <h1 class="worker-title">{{ 'APPOINTMENT.SELECT_WORKER' | translate }}</h1>
     </div>

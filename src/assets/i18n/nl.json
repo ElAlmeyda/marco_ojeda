@@ -206,7 +206,9 @@
     "STYLES": "Stijlen:",
     "ZONE": "In welke zone:",
     "COMMENTS": "Aanvullende opmerkingen:",
-    "SELECT_WORKER": "Kies een tatoeëerder"
+    "SELECT_WORKER": "Kies een tatoeëerder",
+    "LOADING_WORKERS": "Medewerkers laden...",
+    "NO_WORKERS": "Deze studio heeft nog geen medewerkers beschikbaar om een afspraak te maken. Probeer het later opnieuw."
   },
   "NOTICIA": "Nieuws",
   "COMMENT_PLACEHOLDER": "Schrijf je mening...",

@@ -206,7 +206,9 @@
     "STYLES": "Estiloak:",
     "ZONE": "Zein eremutan:",
     "COMMENTS": "Iruzkin gehigarriak:",
-    "SELECT_WORKER": "Aukeratu tatuatzaile bat"
+    "SELECT_WORKER": "Aukeratu tatuatzaile bat",
+    "LOADING_WORKERS": "Profesionalak kargatzen...",
+    "NO_WORKERS": "Estudio honek oraindik ez du zita eskatzeko profesionalik eskuragarri. Saiatu berriro geroago."
   },
   "NOTICIA": "Albistea",
   "COMMENT_PLACEHOLDER": "Idatzi zure iritzia...",

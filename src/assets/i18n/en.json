@@ -206,7 +206,9 @@
     "STYLES": "Styles:",
     "ZONE": "Which zone:",
     "COMMENTS": "Additional comments:",
-    "SELECT_WORKER": "Select a tattoo artist"
+    "SELECT_WORKER": "Select a tattoo artist",
+    "LOADING_WORKERS": "Loading workers...",
+    "NO_WORKERS": "This studio doesn't have any workers available for booking yet. Please try again later."
   },
   "NOTICIA": "News",
   "COMMENT_PLACEHOLDER": "Write your opinion...",
