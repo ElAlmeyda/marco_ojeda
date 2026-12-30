@@ -605,5 +605,7 @@
   "RESCHEDULE_REASON_LABEL": "Aldaketaren arrazoia",
   "RESCHEDULE_REASON_PLACEHOLDER": "Esaiozu tatuatzaileari zergatik behar duzun hitzordua aldatu...",
   "RESCHEDULE_SUBMIT": "Proposamena bidali",
-  "RESCHEDULE_REASON_REQUIRED": "Hautatu ordu bat eta adierazi aldaketaren arrazoia"
+  "RESCHEDULE_REASON_REQUIRED": "Hautatu ordu bat eta adierazi aldaketaren arrazoia",
+  "RESCHEDULE_LOADING": "Zure hitzordua kargatzen...",
+  "RESCHEDULE_NOT_FOUND": "Ezin izan da hitzordu hau aurkitu. Agian ez da existitzen edo ez duzu horretarako sarbiderik."
 }

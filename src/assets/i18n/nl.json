@@ -605,5 +605,7 @@
   "RESCHEDULE_REASON_LABEL": "Reden voor de wijziging",
   "RESCHEDULE_REASON_PLACEHOLDER": "Vertel de tatoeëerder waarom je de afspraak moet wijzigen...",
   "RESCHEDULE_SUBMIT": "Voorstel verzenden",
-  "RESCHEDULE_REASON_REQUIRED": "Selecteer een tijd en geef de reden voor de wijziging op"
+  "RESCHEDULE_REASON_REQUIRED": "Selecteer een tijd en geef de reden voor de wijziging op",
+  "RESCHEDULE_LOADING": "Je afspraak wordt geladen...",
+  "RESCHEDULE_NOT_FOUND": "Deze afspraak kon niet worden gevonden. Mogelijk bestaat deze niet meer of heb je er geen toegang toe."
 }

@@ -605,5 +605,7 @@
   "RESCHEDULE_REASON_LABEL": "Grund für die Änderung",
   "RESCHEDULE_REASON_PLACEHOLDER": "Erkläre dem Tätowierer, warum du den Termin ändern musst...",
   "RESCHEDULE_SUBMIT": "Vorschlag senden",
-  "RESCHEDULE_REASON_REQUIRED": "Wähle eine Uhrzeit und gib den Grund für die Änderung an"
+  "RESCHEDULE_REASON_REQUIRED": "Wähle eine Uhrzeit und gib den Grund für die Änderung an",
+  "RESCHEDULE_LOADING": "Dein Termin wird geladen...",
+  "RESCHEDULE_NOT_FOUND": "Dieser Termin konnte nicht gefunden werden. Möglicherweise existiert er nicht mehr oder du hast keinen Zugriff darauf."
 }

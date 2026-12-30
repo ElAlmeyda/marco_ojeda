@@ -605,5 +605,7 @@
   "RESCHEDULE_REASON_LABEL": "Motivo da alteração",
   "RESCHEDULE_REASON_PLACEHOLDER": "Explique ao tatuador porque precisa de alterar a marcação...",
   "RESCHEDULE_SUBMIT": "Enviar proposta",
-  "RESCHEDULE_REASON_REQUIRED": "Selecione uma hora e indique o motivo da alteração"
+  "RESCHEDULE_REASON_REQUIRED": "Selecione uma hora e indique o motivo da alteração",
+  "RESCHEDULE_LOADING": "A carregar a tua consulta...",
+  "RESCHEDULE_NOT_FOUND": "Não foi possível encontrar esta consulta. Pode já não existir ou podes não ter acesso a ela."
 }

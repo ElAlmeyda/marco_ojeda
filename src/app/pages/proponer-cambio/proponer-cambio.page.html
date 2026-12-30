@@ -1,6 +1,27 @@
 <ion-content>
 
-  <div class="appt-screen" *ngIf="citaEncontrada && cita">
+  <div class="appt-screen" *ngIf="cargandoCita">
+    <div class="no-hours-msg">
+      <ion-spinner name="crescent"></ion-spinner>
+      <span>{{ 'RESCHEDULE_LOADING' | translate }}</span>
+    </div>
+  </div>
+
+  <div class="appt-screen" *ngIf="!cargandoCita && !usuario.uid">
+    <div class="no-hours-msg">
+      <ion-icon name="lock-closed-outline"></ion-icon>
+      <span>{{ 'LOGIN_REQUIRED' | translate }}</span>
+    </div>
+  </div>
+
+  <div class="appt-screen" *ngIf="!cargandoCita && usuario.uid && (errorCargaCita || !citaEncontrada || !cita)">
+    <div class="no-hours-msg">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <span>{{ 'RESCHEDULE_NOT_FOUND' | translate }}</span>
+    </div>
+  </div>
+
+  <div class="appt-screen" *ngIf="!cargandoCita && citaEncontrada && cita">
 
     <!-- Header inline -->
     <div class="appt-header">

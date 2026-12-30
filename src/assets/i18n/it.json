@@ -605,5 +605,7 @@
   "RESCHEDULE_REASON_LABEL": "Motivo della modifica",
   "RESCHEDULE_REASON_PLACEHOLDER": "Spiega al tatuatore perché devi cambiare l'appuntamento...",
   "RESCHEDULE_SUBMIT": "Invia proposta",
-  "RESCHEDULE_REASON_REQUIRED": "Seleziona un orario e indica il motivo della modifica"
+  "RESCHEDULE_REASON_REQUIRED": "Seleziona un orario e indica il motivo della modifica",
+  "RESCHEDULE_LOADING": "Caricamento del tuo appuntamento...",
+  "RESCHEDULE_NOT_FOUND": "Impossibile trovare questo appuntamento. Potrebbe non esistere più o potresti non avervi accesso."
 }

@@ -24,6 +24,8 @@ export class ProponerCambioPage implements OnInit {
   uidCita = '';
   cita: Cita | undefined;
   citaEncontrada = false;
+  cargandoCita = true;
+  errorCargaCita = false;
 
   tatuador: Tatuador = {
     nombre: '',
@@ -69,6 +71,7 @@ export class ProponerCambioPage implements OnInit {
         this.obtenerUsuarioYCita();
       } else {
         this.usuario.uid = '';
+        this.cargandoCita = false;
       }
     });
   }
@@ -81,21 +84,36 @@ export class ProponerCambioPage implements OnInit {
   }
 
   obtenerUsuarioYCita() {
-    this.user.getUsuarios().subscribe(() => {
-      const usuario = this.user.getUsuarioConcreto(this.usuario.uid);
-      if (usuario) {
-        this.usuario = usuario;
-      }
-
-      this.tiendaService.getCitasUsuario(this.usuario.uid).subscribe((citas: any) => {
-        const encontrada = (citas as Cita[]).find(c => c.uidCita === this.uidCita);
-        if (encontrada) {
-          this.cita = encontrada;
-          this.citaEncontrada = true;
-          this.duracionCita = encontrada.duracion;
-          this.cargarTatuadorYTrabajador(encontrada);
+    this.user.getUsuarios().subscribe({
+      next: () => {
+        const usuario = this.user.getUsuarioConcreto(this.usuario.uid);
+        if (usuario) {
+          this.usuario = usuario;
         }
-      });
+
+        this.tiendaService.getCitasUsuario(this.usuario.uid).subscribe({
+          next: (citas: any) => {
+            const encontrada = (citas as Cita[]).find(c => c.uidCita === this.uidCita);
+            if (encontrada) {
+              this.cita = encontrada;
+              this.citaEncontrada = true;
+              this.duracionCita = encontrada.duracion;
+              this.cargarTatuadorYTrabajador(encontrada);
+            }
+            this.cargandoCita = false;
+          },
+          error: (err) => {
+            console.error('Error al obtener las citas del usuario', err);
+            this.errorCargaCita = true;
+            this.cargandoCita = false;
+          }
+        });
+      },
+      error: (err) => {
+        console.error('Error al obtener el usuario', err);
+        this.errorCargaCita = true;
+        this.cargandoCita = false;
+      }
     });
   }
 
@@ -203,11 +221,13 @@ export class ProponerCambioPage implements OnInit {
     });
 
     this.firestore.getHorasBloqueadas(estudioId, trabajadorId, fecha)
-      .subscribe(horasBloqueadas => {
+      .subscribe({
+      next: horasBloqueadas => {
         this.horasBloqueadas = horasBloqueadas;
 
         this.firestore.getCitasDelDia(estudioId, this.tatuadorSeleccionado.nombre, fecha)
-          .subscribe((citasDelDia: any[]) => {
+          .subscribe({
+          next: (citasDelDia: any[]) => {
 
             const rangosOcupados: { inicio: Date, fin: Date }[] = citasDelDia
               .filter(c => c.uidCita !== this.uidCita)
@@ -223,7 +243,8 @@ export class ProponerCambioPage implements OnInit {
 
             this.firestore.getHorasDisponibles(
               estudioId, fecha, this.tatuadorSeleccionado.nombre, horarioBase ?? []
-            ).subscribe(horasDisponibles => {
+            ).subscribe({
+            next: horasDisponibles => {
               const fechaSeleccionadaDate = new Date(fecha);
 
               let horasFiltradas = horasDisponibles
@@ -263,8 +284,29 @@ export class ProponerCambioPage implements OnInit {
               });
 
               this.horasConsultadas = true;
+            },
+            error: (err) => {
+              console.error('Error al obtener horas disponibles', err);
+              this.horasLibres = [];
+              this.horasConsultadas = true;
+              this.presentToast(this.translate.instant('APPOINTMENT.AVAILABILITY_ERROR'), 'danger');
+            }
             });
+          },
+          error: (err) => {
+            console.error('Error al obtener citas del día', err);
+            this.horasLibres = [];
+            this.horasConsultadas = true;
+            this.presentToast(this.translate.instant('APPOINTMENT.AVAILABILITY_ERROR'), 'danger');
+          }
           });
+      },
+      error: (err) => {
+        console.error('Error al obtener horas bloqueadas', err);
+        this.horasLibres = [];
+        this.horasConsultadas = true;
+        this.presentToast(this.translate.instant('APPOINTMENT.AVAILABILITY_ERROR'), 'danger');
+      }
       });
   }
 

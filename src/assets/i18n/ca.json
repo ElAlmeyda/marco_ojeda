@@ -605,5 +605,7 @@
   "RESCHEDULE_REASON_LABEL": "Motiu del canvi",
   "RESCHEDULE_REASON_PLACEHOLDER": "Explica-li al tatuador per què necessites canviar la cita...",
   "RESCHEDULE_SUBMIT": "Enviar proposta",
-  "RESCHEDULE_REASON_REQUIRED": "Selecciona una hora i indica el motiu del canvi"
+  "RESCHEDULE_REASON_REQUIRED": "Selecciona una hora i indica el motiu del canvi",
+  "RESCHEDULE_LOADING": "Carregant la teva cita...",
+  "RESCHEDULE_NOT_FOUND": "No s'ha pogut trobar aquesta cita. Pot ser que ja no existeixi o que no hi tinguis accés."
 }

@@ -605,5 +605,7 @@
   "RESCHEDULE_REASON_LABEL": "Motif du changement",
   "RESCHEDULE_REASON_PLACEHOLDER": "Expliquez au tatoueur pourquoi vous devez changer le rendez-vous...",
   "RESCHEDULE_SUBMIT": "Envoyer la proposition",
-  "RESCHEDULE_REASON_REQUIRED": "Sélectionnez une heure et indiquez le motif du changement"
+  "RESCHEDULE_REASON_REQUIRED": "Sélectionnez une heure et indiquez le motif du changement",
+  "RESCHEDULE_LOADING": "Chargement de votre rendez-vous...",
+  "RESCHEDULE_NOT_FOUND": "Ce rendez-vous est introuvable. Il se peut qu'il n'existe plus ou que vous n'y ayez pas accès."
 }

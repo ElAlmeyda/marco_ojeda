@@ -605,5 +605,7 @@
   "RESCHEDULE_REASON_LABEL": "Reason for the change",
   "RESCHEDULE_REASON_PLACEHOLDER": "Tell the artist why you need to change the appointment...",
   "RESCHEDULE_SUBMIT": "Send proposal",
-  "RESCHEDULE_REASON_REQUIRED": "Select a time and enter the reason for the change"
+  "RESCHEDULE_REASON_REQUIRED": "Select a time and enter the reason for the change",
+  "RESCHEDULE_LOADING": "Loading your appointment...",
+  "RESCHEDULE_NOT_FOUND": "This appointment could not be found. It may no longer exist or you may not have access to it."
 }
