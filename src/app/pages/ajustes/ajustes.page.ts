@@ -25,8 +25,6 @@ export class AjustesPage implements OnInit {
     correo: '',
     token: ''
   };
-  isDarkMode: boolean = false;
-  selectedTheme: string = 'isSystem';
   imagenSeleccionada: string | null = null;
 
   uid='';
@@ -47,7 +45,6 @@ export class AjustesPage implements OnInit {
   estrellaSeleccionada: number = 0;
   mensajeResena: string = '';
 
-  usuariosBloqueados: Usuario[] = [];
   preguntas = [
     { titulo: 'FAQ.P1.TITLE', respuesta: 'FAQ.P1.ANSWER', abierto: false },
     { titulo: 'FAQ.P2.TITLE', respuesta: 'FAQ.P2.ANSWER', abierto: false },
@@ -105,8 +102,6 @@ export class AjustesPage implements OnInit {
       this.isResena = queryParams['isResena']; 
       this.isPago = queryParams['isPago']; 
       this.obtenerUsuario();
-      this.isDarkMode = document.body.classList.contains('dark');
-      this.loadTheme();
     });
   }
 
@@ -389,34 +384,6 @@ export class AjustesPage implements OnInit {
       color: 'success'  // El color del Toast (puede ser 'success', 'danger', 'warning', etc.)
     });
     await toast.present();
-  }
-
-  loadTheme() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      this.selectedTheme = savedTheme;
-      this.applyTheme(savedTheme);
-    }
-  }
-
-  // Cambiar el tema basado en la opción seleccionada
-  onThemeChange(event: any) {
-    const theme = event.detail.value;
-    this.selectedTheme = theme;
-    this.applyTheme(theme);
-    localStorage.setItem('theme', theme); // Guardar la selección del tema
-  }
-
-  // Aplicar el tema al body de la aplicación
-  applyTheme(theme: string) {
-    document.body.classList.remove('dark', 'light');
-
-    if (theme === 'oscuro') {
-      document.body.classList.add('dark');
-    } else if (theme === 'claro') {
-      document.body.classList.add('light');
-    }
-    // Si no es claro ni oscuro, dejamos que el sistema decida (no se pone ninguna clase)
   }
 
   verImagen(foto: string) {

@@ -11,8 +11,6 @@ import { FirestoreAuthService } from 'src/app/service/firestore-auth.service';
 })
 export class FavoritosPage implements OnInit {
 
-  favorito=true;
-  disfavorito=false;
   favoritos!: Tatuador []
   usuario: Usuario = {
     uid: '',
@@ -24,8 +22,6 @@ export class FavoritosPage implements OnInit {
   segmentoSeleccionado: string = 'tatuadores';
   fotosFavoritas: any[] = []; 
   imagenCargada: boolean[] = [];
-  favoritosUsuario: any[] = [];
-  fotosTatuador: { url: string; favorita: boolean }[] = [];
 
   constructor(public tiendaService: TiendaService, public firestroreAuth: FirestoreAuthService, private router: Router) {
     this.firestroreAuth.stateAuth().subscribe(async res => {

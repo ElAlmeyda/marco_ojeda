@@ -90,15 +90,6 @@ export class UsuariosService {
     );
   }
 
-  verificarCorreoExiste(correo: string){
-    const usuarioExistente = this.usuario.find(usuario => usuario.correo === correo);
-    if(usuarioExistente){
-      return false;
-    } else {
-      return true;
-    }
-  }
-
   getUsuarioConcreto(id: string){
     return this.usuario.find(usuario => usuario.uid === id);
   }

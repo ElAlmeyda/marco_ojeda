@@ -3,7 +3,6 @@ import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { PreloadAllModules, Router, RouterModule, Routes } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 import { map, take, tap } from 'rxjs';
-import { RoleguardService } from './service/roleguard.service';
 import { TabsPagePage } from './pages/tabs-page/tabs-page.page';
 
 const routes: Routes = [

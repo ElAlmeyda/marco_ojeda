@@ -48,7 +48,6 @@ export class PerfilPage implements OnInit {
   paisSeleccionado = this.paises[0];
   mostrarSelectorPais = false;
   filtroPais = '';
-  usuariosBloqueados: Usuario[] = [];
   temaActual: 'dark' | 'light' = 'dark';
 
   codigoDescuento: string = '';
@@ -240,43 +239,6 @@ export class PerfilPage implements OnInit {
       // ⚠️ Ocultar carga en caso de error también
       await loading.dismiss();
       // Puedes mostrar aquí un toast o alerta si quieres notificar el fallo
-    }
-  }
-
-   async cambioContrasena(){
-    const user = await this.afAuth.currentUser;
-    if (user) {
-      if (!user.emailVerified) {
-          const alert = await this.alertController.create({
-            header: this.translate.instant('LOGIN.CHANGE_HEADER'),
-            message: this.translate.instant('LOGIN.CHANGE_MESSAGE'),
-            buttons: [
-              {
-                text: this.translate.instant('LOGIN.CANCEL'),
-                role: 'cancel',
-                handler: async () => {
-
-                }
-              },
-              {
-                text: this.translate.instant('LOGIN.ACCEPT'),
-                handler: async () => {
-                    await this.auth.resetPassword(this.correo);
-                    this.presentToast(this.translate.instant('LOGIN.MAIL_SENT'), 'success');
-                  }
-                }
-            ],
-          });
-  
-          await alert.present();
-      }
-    } else {
-      const errorAlert = await this.alertController.create({
-        header: this.translate.instant('LOGIN.ERROR_HEADER'),
-        message: this.translate.instant('LOGIN.ERROR_MESSAGE'),
-        buttons: [this.translate.instant('LOGIN.OK')],
-      });
-      await errorAlert.present();
     }
   }
 

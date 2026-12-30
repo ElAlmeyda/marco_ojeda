@@ -195,45 +195,6 @@ export class MapaPage implements OnInit {
   }
 
 
-  cargarMapa() {
-    navigator.geolocation.getCurrentPosition(async (position) => {
-      const userLocation = {
-        lat: position.coords.latitude,
-        lng: position.coords.longitude,
-      };
-
-      const map = new google.maps.Map(document.getElementById("map") as HTMLElement, {
-        center: userLocation,
-        zoom: 13,
-        disableDefaultUI: true,
-        styles: [{ featureType: "poi", elementType: "all", stylers: [{ visibility: "off" }] }]
-      });
-
-      // marcador del usuario
-      new google.maps.Marker({
-        position: userLocation,
-        map,
-        title: "Tu ubicación",
-        icon: 'http://maps.google.com/mapfiles/ms/icons/blue-dot.png'
-      });
-
-      // geocodifica y marca los tatuadores
-      for (const tatuador of this.tatuadores) {
-        if (tatuador.ciudad) {
-          const coords = await this.geocodeDireccion(tatuador.ciudad);
-          if (coords) {
-            new google.maps.Marker({
-              position: coords,
-              map,
-              title: tatuador.nombre,
-              icon: 'http://maps.google.com/mapfiles/ms/icons/red-dot.png'
-            });
-          }
-        }
-      }
-    });
-  }
-
   mostrarInfoTatuador(tatuador: Tatuador) {
     this.imagenCargada = false; // resetear para que aparezca skeleton
     this.tatuadorSeleccionado = tatuador;

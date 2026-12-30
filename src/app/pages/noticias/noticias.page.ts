@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { Router } from '@angular/router';
-import { AlertController, LoadingController, ToastController } from '@ionic/angular';
+import { AlertController, ToastController } from '@ionic/angular';
 import { TranslateService } from '@ngx-translate/core';
 import { TiendaService } from 'src/app/backend/tienda.service';
 import { UsuariosService } from 'src/app/backend/usuarios.service';
@@ -63,8 +62,8 @@ export class NoticiasPage implements OnInit {
   };
 
   constructor(public auth: FirestoreAuthService, public user: UsuariosService, private alertController: AlertController,
-                public firestore: FirestoreService, public tiendaTatuador: TiendaService, private loadingCtrl: LoadingController, private afAuth: AngularFireAuth, public toast: ToastController,
-                 public notificacion: NotificacionService, public translate: TranslateService, private router: Router) { 
+                public firestore: FirestoreService, public tiendaTatuador: TiendaService, public toast: ToastController,
+                 public notificacion: NotificacionService, public translate: TranslateService, private router: Router) {
      this.auth.stateAuth().subscribe(async res => {
       if (res != null) {
         this.usuario.uid = res.uid;
